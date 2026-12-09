@@ -1,0 +1,30 @@
+name: Validate Detectors
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    name: Validate detector specs and test corpus
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: angryscan-detectors
+      - uses: actions/checkout@v4
+        with:
+          repository: angryscan/angryscan
+          path: angryscan
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: angryscan
+      - name: Validate detector specifications
+        run: |
+          if [ -n "$(find angryscan-detectors/detectors -name '*.yaml' -o -name '*.yml' -print -quit)" ]; then
+            cargo run --manifest-path angryscan/Cargo.toml -p ads-pack --bin ads-pack-dev -- validate --dir angryscan-detectors
+          else
+            echo "No detector YAML files yet; skipping."
+          fi
