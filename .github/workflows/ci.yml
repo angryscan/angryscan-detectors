@@ -10,10 +10,10 @@ jobs:
     name: Validate detector specs and test corpus
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           path: angryscan-detectors
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: angryscan/angryscan
           ref: main # до первого тега релиза
