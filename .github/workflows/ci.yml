@@ -16,6 +16,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: angryscan/angryscan
+          ref: main # до первого тега релиза
           path: angryscan
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
@@ -23,8 +24,8 @@ jobs:
           workspaces: angryscan
       - name: Validate detector specifications
         run: |
-          if [ -n "$(find angryscan-detectors/detectors -name '*.yaml' -o -name '*.yml' -print -quit)" ]; then
-            cargo run --manifest-path angryscan/Cargo.toml -p ads-pack --bin ads-pack-dev -- validate --dir angryscan-detectors
-          else
-            echo "No detector YAML files yet; skipping."
+          if [ -z "$(find angryscan-detectors/detectors \( -name '*.yaml' -o -name '*.yml' \) -print -quit)" ]; then
+            echo "Error: no detector YAML files found in angryscan-detectors/detectors" >&2
+            exit 1
           fi
+          cargo run --manifest-path angryscan/Cargo.toml -p ads-pack --features compiler --bin ads-pack-dev -- validate --dir angryscan-detectors
