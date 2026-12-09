@@ -1,0 +1,25 @@
+# Reference 6- and 8-digit payment card BIN prefixes (synthetic/public test prefixes only)
+# Mir
+220000
+220024
+22002401
+220220
+
+# Visa
+400000
+411111
+427638
+42763800
+427683
+437772
+453201
+
+# Mastercard
+510000
+521324
+546938
+54693800
+553691
+
+# UnionPay
+620000
