@@ -1,0 +1,74 @@
+key: "us.medicare_mbi"
+version: "1.0.0"
+severity: "high"
+category: "pii"
+jurisdiction: "us"
+tags: ["pii", "us", "medicare", "mbi", "healthcare"]
+pattern: '[1-9][AC-HJKMNPQRT-Y][0-9AC-HJKMNPQRT-Y]\d-?[AC-HJKMNPQRT-Y][0-9AC-HJKMNPQRT-Y]\d-?[AC-HJKMNPQRT-Y]{2}\d{2}'
+max_match_bytes: 13
+boundary: "Alnum"
+normalizer: "StripSeparators"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+scoring:
+  prior: -2.0
+  report_threshold: 0.70
+  high_recall_threshold: 0.35
+  pattern_llr: 1.5
+  full_cell_llr: 3.0
+  field_weights:
+    mbi: 5.0
+    medicare_mbi: 5.5
+    medicare_id: 5.0
+    medicare_number: 5.0
+    order_id: -5.0
+    created_at: -6.0
+  field_token_weights:
+    mbi: 5.0
+    medicare: 4.5
+    cms: 3.0
+    beneficiary: 3.0
+    healthcare: 2.5
+    price: -6.0
+    amount: -6.0
+    timestamp: -6.0
+    created: -4.0
+    order: -4.0
+    sku: -5.0
+    id: -3.0
+  context_weights:
+    mbi: 4.5
+    medicare: 4.5
+    beneficiary: 3.5
+    cms: 2.5
+    health insurance: 3.0
+    api_key: -4.0
+    token: -4.0
+    secret: -4.0
+  left_ctx: 48
+  right_ctx: 24
+mask_default:
+  strategy: "PreserveFormat"
+  keep_first: 2
+  keep_last: 2
+  mask_char: "*"
+tests:
+  tp:
+    - text: "Medicare MBI: 1EG4-TE5-MK72"
+      context: "Medicare"
+    - text: "2AC9DF4GH73"
+      field: "mbi"
+    - text: "1EG4-TE5-MK72"
+      field: ""
+      medium: "cell"
+    - text: "1EG4-TE5-MK72"
+      medium: "text"
+      profile: "high_recall"
+  fp:
+    - text: "1SG4-TE5-MK72"
+    - text: "0EG4-TE5-MK72"
+    - text: "1EG4-TE5-MK72"
+      medium: "text"
+    - text: "1EG4-TE5-MK72"
+      field: "order_timestamp"

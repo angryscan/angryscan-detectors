@@ -1,0 +1,77 @@
+key: "ru.driver_license"
+version: "1.0.0"
+severity: "high"
+category: "pii"
+jurisdiction: "ru"
+tags: ["pii", "ru", "driver-license"]
+pattern: '\d{2}[ ]?(?:\d{2}|[АВЕКМНОРСТУХавекмнорстухABEKMHOPCTYXabekmhopctyx]{2})[ ]?\d{6}'
+max_match_bytes: 14
+boundary: "WordUnicode"
+normalizer: "StripSeparators"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+  - SequenceQuality:
+      min_digits: 6
+scoring:
+  prior: -3.2
+  report_threshold: 0.70
+  high_recall_threshold: 0.45
+  pattern_llr: 0.5
+  full_cell_llr: 0.5
+  field_weights:
+    driver_license: 5.5
+    vu: 5.5
+    ву: 5.5
+    водительское: 5.5
+    водительское_удостоверение: 5.5
+    order_id: -5.0
+    created_at: -6.0
+  field_token_weights:
+    driver: 3.5
+    license: 3.0
+    водительское: 5.0
+    удостоверение: 3.5
+    ву: 5.0
+    гибдд: 3.5
+    price: -6.0
+    amount: -6.0
+    timestamp: -6.0
+    created: -4.0
+    order: -4.0
+    sku: -5.0
+    passport: -5.0
+    паспорт: -5.0
+    id: -3.0
+  context_weights:
+    ву: 5.0
+    водительское: 5.5
+    водительское удостоверение: 5.5
+    driver_license: 5.5
+    driver license: 5.5
+    гибдд: 3.5
+    паспорт: -4.0
+    api_key: -4.0
+    token: -4.0
+    secret: -4.0
+  left_ctx: 64
+  right_ctx: 24
+mask_default:
+  strategy: "PreserveFormat"
+  keep_first: 2
+  keep_last: 2
+  mask_char: "*"
+tests:
+  tp:
+    - text: "Водительское удостоверение: 77 12 345678"
+      context: "Водительское"
+    - text: "77 АА 654321"
+      field: "driver_license"
+    - text: "ВУ 9901 123456"
+      context: "ВУ"
+  fp:
+    - text: "00 00 000000"
+    - text: "77 12 345678"
+      medium: "text"
+    - text: "77 12 345678"
+      field: "order_timestamp"

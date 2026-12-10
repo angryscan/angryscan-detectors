@@ -1,0 +1,75 @@
+key: "ru.osago"
+version: "1.0.0"
+severity: "medium"
+category: "pii"
+jurisdiction: "ru"
+tags: ["pii", "ru", "osago", "insurance", "vehicle"]
+pattern: '(?:ААА|ВВВ|ЕЕЕ|ККК|МММ|ННН|РРР|ССС|ТТТ|ХХХ|AAA|BBB|EEE|KKK|MMM|HHH|PPP|CCC|TTT|XXX|ааа|ввв|еее|ккк|ммм|ннн|ррр|ссс|ттт|ххх|aaa|bbb|eee|kkk|mmm|hhh|ppp|ccc|ttt|xxx)(?:[ ]{0,2}№[ ]{0,2}|[ -]?)\d{10}'
+max_match_bytes: 23
+boundary: "WordUnicode"
+normalizer: "TrimWhitespace"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+  - SequenceQuality:
+      min_unique_chars: 4
+      max_same_char_count: 8
+      min_digits: 10
+scoring:
+  prior: -0.5
+  report_threshold: 0.70
+  high_recall_threshold: 0.40
+  pattern_llr: 2.0
+  full_cell_llr: 1.5
+  field_weights:
+    osago: 4.5
+    осаго: 4.5
+    полис_осаго: 4.5
+    order_id: -5.0
+    created_at: -6.0
+  field_token_weights:
+    osago: 4.5
+    осаго: 4.5
+    полис: 2.5
+    страхование: 2.0
+    price: -6.0
+    amount: -6.0
+    timestamp: -6.0
+    created: -4.0
+    order: -4.0
+    sku: -5.0
+    password: -6.0
+    secret: -6.0
+    token: -6.0
+  context_weights:
+    осаго: 4.0
+    osago: 4.0
+    полис: 2.5
+    страховой полис: 3.0
+    рса: 2.0
+    api_key: -4.0
+    token: -4.0
+    secret: -4.0
+    password: -4.0
+  left_ctx: 48
+  right_ctx: 24
+mask_default:
+  strategy: "PreserveFormat"
+  keep_first: 3
+  keep_last: 2
+  mask_char: "*"
+tests:
+  tp:
+    - text: "Полис ОСАГО: ХХХ 0123456789"
+    - text: "ЕЕЕ1234567890"
+      field: "osago"
+    - text: "ААА № 1928374650"
+      field: ""
+      medium: "cell"
+    - text: "XXX 0123456789"
+  fp:
+    - text: "ХХХ 0000000000"
+    - text: "ЕЕЕ1111111111"
+    - text: "ЯЯЯ 0123456789"
+    - text: "XXX0123456789"
+      context: "password = XXX0123456789"

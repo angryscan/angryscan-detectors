@@ -1,0 +1,80 @@
+key: "us.alien_reg"
+version: "1.0.0"
+severity: "high"
+category: "pii"
+jurisdiction: "us"
+tags: ["pii", "us", "alien-registration", "uscis"]
+pattern: 'A[ -]?\d{7,9}'
+max_match_bytes: 11
+boundary: "Alnum"
+normalizer: "StripSeparators"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+  - SequenceQuality:
+      min_unique_chars: 4
+      max_zero_ratio_bp: 7500
+recognizer:
+  kind: "prefix_anchored"
+  prefixes: ["A"]
+  case_insensitive: false
+scoring:
+  prior: -3.2
+  report_threshold: 0.70
+  high_recall_threshold: 0.45
+  pattern_llr: 0.5
+  full_cell_llr: 0.5
+  field_weights:
+    alien_reg: 5.5
+    alien_number: 5.5
+    a_number: 5.5
+    uscis_a_number: 5.5
+    order_id: -5.0
+    created_at: -6.0
+  field_token_weights:
+    alien: 5.0
+    uscis: 4.5
+    dhs: 3.5
+    i551: 4.0
+    price: -6.0
+    amount: -6.0
+    timestamp: -6.0
+    created: -4.0
+    order: -4.0
+    sku: -5.0
+    passport: -5.0
+    dl: -5.0
+    id: -2.0
+  context_weights:
+    alien: 5.0
+    alien registration: 5.5
+    a-number: 5.5
+    a number: 5.0
+    uscis: 4.5
+    i-551: 4.5
+    dhs: 3.5
+    passport: -4.0
+    api_key: -4.0
+    token: -4.0
+    secret: -4.0
+  left_ctx: 48
+  right_ctx: 24
+mask_default:
+  strategy: "PreserveFormat"
+  keep_first: 2
+  keep_last: 2
+  mask_char: "*"
+tests:
+  tp:
+    - text: "Alien Registration Number: A-094817263"
+      context: "Alien"
+    - text: "A08472915"
+      field: "a_number"
+    - text: "USCIS A-Number: A 74829103"
+      context: "USCIS"
+  fp:
+    - text: "A000000000"
+    - text: "A-094817263"
+      medium: "text"
+    - text: "A094817263"
+      field: "order_timestamp"

@@ -1,0 +1,85 @@
+key: "us.rtn"
+version: "1.0.0"
+severity: "high"
+category: "finance"
+jurisdiction: "us"
+tags: ["finance", "us", "aba", "rtn", "routing"]
+pattern: '(?:0[0-9]|1[0-2]|2[1-9]|3[0-2]|6[1-9]|7[0-2]|80)\d{7}'
+max_match_bytes: 9
+boundary: "Digit"
+normalizer: "DigitsOnly"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+  - WeightedMod:
+      weights: [7, 3, 9, 7, 3, 9, 7, 3]
+      modulus: 10
+      check_digit_index: 8
+scoring:
+  prior: -2.0
+  report_threshold: 0.70
+  high_recall_threshold: 0.35
+  pattern_llr: 1.5
+  full_cell_llr: 3.0
+  field_weights:
+    rtn: 5.0
+    aba: 5.0
+    routing_number: 5.0
+    aba_routing: 5.0
+    order_id: -5.0
+    created_at: -6.0
+  field_token_weights:
+    rtn: 5.0
+    aba: 4.5
+    routing: 4.5
+    transit: 4.0
+    ach: 3.0
+    wire: 2.5
+    bank: 2.0
+    price: -6.0
+    amount: -6.0
+    timestamp: -6.0
+    created: -4.0
+    order: -4.0
+    sku: -5.0
+    ssn: -5.0
+    ein: -5.0
+    id: -3.5
+  context_weights:
+    rtn: 4.5
+    aba: 4.5
+    routing number: 4.5
+    routing: 3.5
+    transit: 3.0
+    ach: 2.5
+    wire: 2.0
+    api_key: -4.0
+    token: -4.0
+    secret: -4.0
+    password: -4.0
+  left_ctx: 48
+  right_ctx: 24
+mask_default:
+  strategy: "PreserveFormat"
+  keep_first: 2
+  keep_last: 2
+  mask_char: "*"
+tests:
+  tp:
+    - text: "ABA Routing: 021000021"
+      context: "ABA"
+    - text: "111000025"
+      field: "routing_number"
+    - text: "071000301"
+      field: ""
+      medium: "cell"
+    - text: "021000021"
+      medium: "text"
+      profile: "high_recall"
+  fp:
+    - text: "021000029"
+    - text: "991000021"
+    - text: "021000021"
+      medium: "text"
+    - text: "021000021"
+      field: "item_price"

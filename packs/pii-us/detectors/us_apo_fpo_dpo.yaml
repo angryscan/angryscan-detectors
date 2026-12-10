@@ -1,0 +1,60 @@
+key: "us.apo_fpo_dpo"
+version: "1.0.0"
+severity: "medium"
+category: "pii"
+jurisdiction: "us"
+tags: ["pii", "us", "apo", "fpo", "dpo", "military-mail"]
+pattern: '(?:APO|FPO|DPO)[ \t]{1,4}(?:AA|AE|AP)[ \t]{1,4}\d{5}(?:-\d{4})?'
+max_match_bytes: 23
+boundary: "WordAscii"
+normalizer: "TrimWhitespace"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+recognizer:
+  kind: "prefix_anchored"
+  prefixes: ["APO", "FPO", "DPO"]
+  case_insensitive: false
+scoring:
+  prior: -0.5
+  report_threshold: 0.70
+  high_recall_threshold: 0.45
+  pattern_llr: 2.5
+  full_cell_llr: 1.5
+  field_weights:
+    apo_fpo_dpo: 4.0
+    military_address: 4.0
+    mailing_address: 3.0
+    address: 2.5
+  field_token_weights:
+    apo: 4.0
+    fpo: 4.0
+    dpo: 4.0
+    military: 2.5
+    address: 2.0
+    order: -4.0
+    sku: -5.0
+  context_weights:
+    psc: 2.0
+    unit: 1.5
+    box: 1.5
+    address: 1.5
+    military: 2.0
+  left_ctx: 48
+  right_ctx: 24
+mask_default:
+  strategy: "KeepFirst"
+  keep_first: 6
+  keep_last: 0
+  mask_char: "*"
+tests:
+  tp:
+    - text: "Unit 2050 Box 4190, APO AE 09132"
+    - text: "FPO AP 96349-0001"
+      field: "military_address"
+    - text: "DPO AA 34021"
+      field: ""
+      medium: "cell"
+  fp:
+    - text: "APO NY 10001"
+    - text: "XYZ AE 09132"

@@ -1,0 +1,66 @@
+key: "ru.certificate_zags"
+version: "1.0.0"
+severity: "high"
+category: "pii"
+jurisdiction: "ru"
+tags: ["pii", "ru", "zags", "certificate"]
+pattern: '[IVXLCDM]{1,5}[ ]?[-–]?[ ]?[А-ЯЁ]{2}[ ,;:№Nn-]{0,4}\d{6}'
+max_match_bytes: 36
+boundary: "WordUnicode"
+normalizer: "TrimWhitespace"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+  - SequenceQuality:
+      max_same_char_count: 5
+      min_digits: 6
+      min_letters: 3
+scoring:
+  prior: -0.5
+  report_threshold: 0.70
+  high_recall_threshold: 0.40
+  pattern_llr: 2.0
+  full_cell_llr: 1.5
+  field_weights:
+    certificate_zags: 4.5
+    zags_certificate: 4.5
+    свидетельство_загс: 4.5
+    свидетельство_о_рождении: 4.5
+    свидетельство_о_браке: 4.5
+    order_id: -5.0
+  field_token_weights:
+    zags: 4.5
+    загс: 4.5
+    свидетельство: 3.0
+    рождении: 2.5
+    браке: 2.5
+    order: -4.0
+    timestamp: -6.0
+    sku: -5.0
+  context_weights:
+    загс: 3.5
+    свидетельство о рождении: 4.0
+    свидетельство о браке: 4.0
+    свидетельство: 2.5
+    актовая запись: 3.0
+    zags: 3.5
+    api_key: -4.0
+    token: -4.0
+  left_ctx: 64
+  right_ctx: 24
+mask_default:
+  strategy: "PreserveFormat"
+  keep_first: 4
+  keep_last: 2
+  mask_char: "*"
+tests:
+  tp:
+    - text: "Свидетельство о рождении: IV-АБ № 123456"
+    - text: "II-МЮ 654321"
+      field: "zags_certificate"
+    - text: "III-ВС № 789012"
+      field: ""
+      medium: "cell"
+  fp:
+    - text: "IV-АБ 000000"
+    - text: "12-АБ 123456"

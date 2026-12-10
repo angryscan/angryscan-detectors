@@ -1,0 +1,58 @@
+key: "ru.security_affiliation"
+version: "1.0.0"
+severity: "medium"
+category: "pii"
+jurisdiction: "ru"
+tags: ["pii", "ru", "security-affiliation", "law-enforcement"]
+pattern: '[А-ЯЁа-яё-]{2,30}(?:[ \t]{1,4}[А-ЯЁа-яё-]{2,30}){0,3}'
+max_match_bytes: 252
+boundary: "WordUnicode"
+normalizer: "TrimWhitespace"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+recognizer:
+  kind: "literal_set"
+  dict_ref: "ru_security_affiliations"
+  case_insensitive: true
+  word_stem_ru: true
+scoring:
+  prior: -0.5
+  report_threshold: 0.70
+  high_recall_threshold: 0.45
+  pattern_llr: 2.0
+  full_cell_llr: 1.5
+  field_weights:
+    security_affiliation: 4.5
+    affiliation: 3.5
+    ведомство: 4.0
+    принадлежность: 4.0
+  field_token_weights:
+    security: 2.5
+    affiliation: 3.5
+    ведомство: 3.5
+    служба: 2.5
+  context_weights:
+    сотрудник: 2.5
+    служащий: 2.5
+    ведомство: 2.5
+    служба: 2.0
+    принадлежность: 2.5
+  left_ctx: 48
+  right_ctx: 24
+mask_default:
+  strategy: "Redact"
+  keep_first: 0
+  keep_last: 0
+  mask_char: "*"
+tests:
+  tp:
+    - text: "Сотрудник ФСБ России"
+    - text: "Министерство внутренних дел"
+      field: "affiliation"
+    - text: "МВД РФ"
+      field: ""
+      medium: "cell"
+  fp:
+    - text: "Московская область (МО)"
+    - text: "Департамент информационных технологий"

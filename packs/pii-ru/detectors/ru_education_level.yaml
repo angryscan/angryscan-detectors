@@ -1,0 +1,53 @@
+key: "ru.education_level"
+version: "1.0.0"
+severity: "low"
+category: "pii"
+jurisdiction: "ru"
+tags: ["pii", "ru", "education", "education-level"]
+pattern: '[А-ЯЁа-яё-]{4,30}(?:[ \t]{1,4}[А-ЯЁа-яё-]{2,30}){0,4}'
+max_match_bytes: 316
+boundary: "WordUnicode"
+normalizer: "TrimWhitespace"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+recognizer:
+  kind: "literal_set"
+  dict_ref: "ru_education_levels"
+  case_insensitive: true
+  word_stem_ru: true
+scoring:
+  prior: -0.5
+  report_threshold: 0.70
+  high_recall_threshold: 0.45
+  pattern_llr: 2.0
+  full_cell_llr: 1.5
+  field_weights:
+    education_level: 4.5
+    education: 3.5
+    уровень_образования: 4.5
+    образование: 4.0
+  field_token_weights:
+    education: 3.5
+    образование: 4.0
+    образования: 4.0
+  context_weights:
+    образование: 2.5
+    уровень образования: 3.0
+    квалификация: 2.0
+  left_ctx: 48
+  right_ctx: 24
+mask_default:
+  strategy: "Redact"
+  keep_first: 0
+  keep_last: 0
+  mask_char: "*"
+tests:
+  tp:
+    - text: "Образование: высшее образование (МГУ)"
+    - text: "Окончил магистратуру по информатике"
+    - text: "среднее профессиональное образование"
+      field: "education_level"
+  fp:
+    - text: "ведущий специалист отдела разработки"
+    - text: "высшее качество обслуживания клиентов"

@@ -1,0 +1,76 @@
+key: "ru.ogrnip"
+version: "1.0.0"
+severity: "medium"
+category: "pii"
+jurisdiction: "ru"
+tags: ["pii", "ru", "ogrnip", "entrepreneur"]
+pattern: '[34]\d{14}'
+max_match_bytes: 15
+boundary: "Digit"
+normalizer: "DigitsOnly"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+  - WeightedMod:
+      weights: [10, 1, 4, 3, 12, 9, 10, 1, 4, 3, 12, 9, 10, 1]
+      modulus: 13
+      secondary_mod: 10
+      check_digit_index: 14
+scoring:
+  prior: -2.0
+  report_threshold: 0.70
+  high_recall_threshold: 0.35
+  pattern_llr: 1.5
+  full_cell_llr: 3.0
+  field_weights:
+    ogrnip: 4.5
+    огрнип: 4.5
+    ogrnip_number: 4.5
+    order_id: -5.0
+    created_at: -6.0
+  field_token_weights:
+    ogrnip: 4.5
+    огрнип: 4.5
+    price: -6.0
+    amount: -6.0
+    timestamp: -6.0
+    created: -4.0
+    order: -4.0
+    sku: -5.0
+    id: -3.5
+  context_weights:
+    огрнип: 4.0
+    ogrnip: 4.0
+    индивидуального предпринимателя: 3.5
+    ип: 2.0
+    инн: 1.5
+    api_key: -4.0
+    token: -4.0
+    secret: -4.0
+    password: -4.0
+  left_ctx: 80
+  right_ctx: 24
+mask_default:
+  strategy: "PreserveFormat"
+  keep_first: 3
+  keep_last: 2
+  mask_char: "*"
+tests:
+  tp:
+    - text: "ОГРНИП: 304500116000157"
+      context: "ОГРНИП"
+    - text: "419774600123450"
+      field: "ogrnip"
+    - text: "304500116000157"
+      field: ""
+      medium: "cell"
+    - text: "304500116000157"
+      medium: "text"
+      profile: "high_recall"
+  fp:
+    - text: "304500116000150"
+    - text: "104500116000157"
+    - text: "304500116000157"
+      medium: "text"
+    - text: "304500116000157"
+      field: "order_timestamp"

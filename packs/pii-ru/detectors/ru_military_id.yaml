@@ -1,0 +1,72 @@
+key: "ru.military_id"
+version: "1.0.0"
+severity: "high"
+category: "pii"
+jurisdiction: "ru"
+tags: ["pii", "ru", "military-id"]
+pattern: '[А-ЯЁ]{2}[ №-]{0,3}\d{7}'
+max_match_bytes: 20
+boundary: "WordUnicode"
+normalizer: "TrimWhitespace"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+  - SequenceQuality:
+      min_unique_chars: 3
+      max_zero_ratio_bp: 6000
+      min_digits: 7
+      min_letters: 2
+scoring:
+  prior: -3.5
+  report_threshold: 0.70
+  high_recall_threshold: 0.50
+  pattern_llr: 0.5
+  full_cell_llr: 0.5
+  field_weights:
+    military_id: 6.0
+    военный_билет: 6.0
+    улв: 5.5
+    order_id: -5.0
+    created_at: -6.0
+  field_token_weights:
+    military: 4.0
+    военный: 5.0
+    билет: 4.0
+    улв: 5.5
+    военнослужащего: 4.5
+    price: -6.0
+    amount: -6.0
+    timestamp: -6.0
+    created: -4.0
+    order: -4.0
+    sku: -5.0
+    id: -3.0
+  context_weights:
+    военный билет: 5.8
+    военного билета: 5.8
+    удостоверение личности военнослужащего: 5.8
+    улв: 5.5
+    военкомат: 4.0
+    military_id: 5.8
+    загс: -4.0
+    api_key: -4.0
+    token: -4.0
+  left_ctx: 80
+  right_ctx: 24
+mask_default:
+  strategy: "PreserveFormat"
+  keep_first: 2
+  keep_last: 2
+  mask_char: "*"
+tests:
+  tp:
+    - text: "Военный билет: АБ № 1234567"
+      context: "Военный билет"
+    - text: "ВГ 7654321"
+      field: "military_id"
+  fp:
+    - text: "АБ 0000000"
+    - text: "АБ 1234567"
+      medium: "text"
+    - text: "АБ 1234567"
+      field: "order_timestamp"

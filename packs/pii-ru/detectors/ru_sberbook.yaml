@@ -1,0 +1,68 @@
+key: "ru.sberbook"
+version: "1.0.0"
+severity: "high"
+category: "pii"
+jurisdiction: "ru"
+tags: ["pii", "ru", "sberbook", "bank-account"]
+pattern: '423\d{2}[ -]?(?:810|643|840|978|156|826|756|392)[ -]?\d[ -]?\d{4}[ -]?\d{7}'
+max_match_bytes: 24
+boundary: "Digit"
+normalizer: "DigitsOnly"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+  - SequenceQuality:
+      min_unique_chars: 3
+      max_zero_ratio_bp: 7500
+scoring:
+  prior: -3.5
+  report_threshold: 0.70
+  high_recall_threshold: 0.50
+  pattern_llr: 0.5
+  full_cell_llr: 0.5
+  field_weights:
+    sberbook: 6.0
+    сберкнижка: 6.0
+    номер_сберкнижки: 6.0
+    order_id: -5.0
+    created_at: -6.0
+  field_token_weights:
+    sberbook: 6.0
+    сберкнижка: 6.0
+    сберегательная: 5.0
+    книжка: 4.5
+    price: -6.0
+    amount: -6.0
+    timestamp: -6.0
+    created: -4.0
+    order: -4.0
+    sku: -5.0
+    id: -3.5
+  context_weights:
+    сберкнижка: 5.5
+    сберкнижки: 5.5
+    сберегательной книжки: 6.0
+    сберегательная книжка: 6.0
+    sberbook: 5.5
+    api_key: -4.0
+    token: -4.0
+    secret: -4.0
+  left_ctx: 64
+  right_ctx: 24
+mask_default:
+  strategy: "PreserveFormat"
+  keep_first: 5
+  keep_last: 4
+  mask_char: "*"
+tests:
+  tp:
+    - text: "Номер сберкнижки: 42301 810 0 0000 1234567"
+      context: "сберкнижки"
+    - text: "42301810000001234567"
+      field: "sberbook"
+  fp:
+    - text: "42301999000001234567"
+    - text: "42301810000001234567"
+      medium: "text"
+    - text: "42301810000001234567"
+      field: "order_timestamp"

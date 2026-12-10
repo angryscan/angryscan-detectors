@@ -1,0 +1,57 @@
+key: "ru.military_rank"
+version: "1.0.0"
+severity: "low"
+category: "pii"
+jurisdiction: "ru"
+tags: ["pii", "ru", "military-rank"]
+pattern: '[А-ЯЁа-яё0-9-]{3,25}(?:[ \t]{1,4}[А-ЯЁа-яё0-9-]{1,25}){0,3}'
+max_match_bytes: 212
+boundary: "WordUnicode"
+normalizer: "TrimWhitespace"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+recognizer:
+  kind: "literal_set"
+  dict_ref: "ru_military_ranks"
+  case_insensitive: true
+  word_stem_ru: true
+scoring:
+  prior: -0.5
+  report_threshold: 0.70
+  high_recall_threshold: 0.45
+  pattern_llr: 2.0
+  full_cell_llr: 1.5
+  field_weights:
+    military_rank: 4.5
+    rank: 3.5
+    воинское_звание: 4.5
+    звание: 4.0
+  field_token_weights:
+    rank: 3.5
+    military: 3.0
+    звание: 4.0
+    воинское: 4.5
+    чин: 3.5
+  context_weights:
+    воинское звание: 3.0
+    звание: 2.5
+    чин: 2.0
+    военнослужащий: 2.0
+    служба: 1.5
+  left_ctx: 48
+  right_ctx: 24
+mask_default:
+  strategy: "Redact"
+  keep_first: 0
+  keep_last: 0
+  mask_char: "*"
+tests:
+  tp:
+    - text: "Воинское звание: подполковник запаса"
+    - text: "Старшего лейтенанта Петрова наградили"
+    - text: "капитан 1-го ранга"
+      field: "military_rank"
+  fp:
+    - text: "инженер-программист первой категории"
+    - text: "менеджер отдела продаж"

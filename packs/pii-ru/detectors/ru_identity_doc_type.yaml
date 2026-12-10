@@ -1,0 +1,58 @@
+key: "ru.identity_doc_type"
+version: "1.0.0"
+severity: "low"
+category: "pii"
+jurisdiction: "ru"
+tags: ["pii", "ru", "identity-document", "document-type"]
+pattern: '[А-ЯЁа-яё-]{3,30}(?:[ \t]{1,4}[А-ЯЁа-яё-]{1,30}){0,4}'
+max_match_bytes: 316
+boundary: "WordUnicode"
+normalizer: "TrimWhitespace"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+recognizer:
+  kind: "literal_set"
+  dict_ref: "ru_identity_doc_types"
+  case_insensitive: true
+  word_stem_ru: true
+scoring:
+  prior: -0.5
+  report_threshold: 0.70
+  high_recall_threshold: 0.45
+  pattern_llr: 2.0
+  full_cell_llr: 1.5
+  field_weights:
+    identity_doc_type: 4.5
+    doc_type: 3.5
+    вид_документа: 4.5
+    тип_документа: 4.5
+  field_token_weights:
+    document: 2.5
+    doc: 2.5
+    документ: 3.0
+    документа: 3.0
+    личность: 3.0
+  context_weights:
+    документ: 2.0
+    удостоверяющий личность: 3.0
+    вид документа: 2.5
+    тип документа: 2.5
+  left_ctx: 48
+  right_ctx: 24
+mask_default:
+  strategy: "Redact"
+  keep_first: 0
+  keep_last: 0
+  mask_char: "*"
+tests:
+  tp:
+    - text: "Вид документа: паспорт гражданина РФ"
+    - text: "свидетельство о рождении"
+      field: "doc_type"
+    - text: "загранпаспорт"
+      field: ""
+      medium: "cell"
+  fp:
+    - text: "договор аренды помещения"
+    - text: "счет-фактура на оплату"

@@ -1,0 +1,88 @@
+key: "ru.inn.12"
+version: "1.0.0"
+severity: "high"
+category: "pii"
+jurisdiction: "ru"
+tags: ["pii", "ru", "inn", "tax", "individual"]
+pattern: '(?:\d{12}|\d{2} \d{2} \d{6} \d{2}|\d{4} \d{6} \d{2}|\d{4} \d{8})'
+max_match_bytes: 15
+boundary: "Digit"
+normalizer: "DigitsOnly"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+  - WeightedMod:
+      weights: [7, 2, 4, 10, 3, 5, 9, 4, 6, 8]
+      modulus: 11
+      secondary_mod: 10
+      check_digit_index: 10
+  - WeightedMod:
+      weights: [3, 7, 2, 4, 10, 3, 5, 9, 4, 6, 8]
+      modulus: 11
+      secondary_mod: 10
+      check_digit_index: 11
+scoring:
+  prior: -2.0
+  report_threshold: 0.70
+  high_recall_threshold: 0.35
+  pattern_llr: 1.5
+  full_cell_llr: 3.0
+  field_weights:
+    inn: 4.5
+    инн: 4.5
+    inn_fl: 4.5
+    tax_id: 3.5
+    order_id: -5.0
+    created_at: -6.0
+  field_token_weights:
+    inn: 4.5
+    инн: 4.5
+    tax: 2.5
+    налог: 2.5
+    price: -6.0
+    amount: -6.0
+    timestamp: -6.0
+    created: -4.0
+    order: -4.0
+    sku: -5.0
+    id: -3.5
+  context_weights:
+    инн: 4.0
+    inn: 4.0
+    налогоплательщик: 2.5
+    физлицо: 2.0
+    ип: 1.5
+    паспорт: 1.5
+    снилс: 1.5
+    api_key: -4.0
+    token: -4.0
+    secret: -4.0
+    password: -4.0
+  left_ctx: 48
+  right_ctx: 24
+mask_default:
+  strategy: "PreserveFormat"
+  keep_first: 2
+  keep_last: 2
+  mask_char: "*"
+tests:
+  tp:
+    - text: "ИНН: 500100732259"
+      context: "ИНН"
+    - text: "772756377869"
+      field: "inn_fl"
+    - text: "500100732259"
+      field: ""
+      medium: "cell"
+    - text: "500100732259"
+      medium: "text"
+      profile: "high_recall"
+  fp:
+    - text: "500100732250"
+    - text: "000000000000"
+    - text: "500100732259"
+      medium: "text"
+    - text: "500100732259"
+      field: "order_timestamp"
+    - text: "500100732259"
+      field: "item_price"

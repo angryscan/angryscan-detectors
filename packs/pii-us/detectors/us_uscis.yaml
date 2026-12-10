@@ -1,0 +1,77 @@
+key: "us.uscis"
+version: "1.0.0"
+severity: "high"
+category: "pii"
+jurisdiction: "us"
+tags: ["pii", "us", "uscis", "immigration"]
+pattern: '(?:EAC|WAC|LIN|SRC|NBC|MSC|IOE)\d{10}'
+max_match_bytes: 13
+boundary: "Alnum"
+normalizer: "Raw"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+  - SequenceQuality:
+      min_unique_chars: 4
+      max_zero_ratio_bp: 7500
+recognizer:
+  kind: "prefix_anchored"
+  prefixes: ["EAC", "WAC", "LIN", "SRC", "NBC", "MSC", "IOE"]
+  case_insensitive: false
+scoring:
+  prior: -0.5
+  report_threshold: 0.70
+  high_recall_threshold: 0.40
+  pattern_llr: 2.5
+  full_cell_llr: 1.5
+  field_weights:
+    uscis: 4.0
+    uscis_number: 4.5
+    receipt_number: 4.0
+    case_number: 3.5
+    order_id: -5.0
+    created_at: -6.0
+  field_token_weights:
+    uscis: 4.5
+    receipt: 3.0
+    immigration: 3.0
+    price: -6.0
+    amount: -6.0
+    timestamp: -6.0
+    created: -4.0
+    order: -4.0
+    sku: -5.0
+    password: -6.0
+    secret: -6.0
+    token: -6.0
+  context_weights:
+    uscis: 3.5
+    receipt: 2.5
+    i-797: 3.0
+    immigration: 2.5
+    api_key: -4.0
+    token: -4.0
+    secret: -4.0
+    password: -4.0
+  left_ctx: 48
+  right_ctx: 24
+mask_default:
+  strategy: "PreserveFormat"
+  keep_first: 3
+  keep_last: 3
+  mask_char: "*"
+tests:
+  tp:
+    - text: "USCIS Case Receipt: IOE9123456789"
+    - text: "WAC2490123456"
+      field: "uscis_number"
+    - text: "EAC1987654321"
+      field: ""
+      medium: "cell"
+  fp:
+    - text: "XYZ9123456789"
+    - text: "IOE0000000000"
+    - text: "IOE9123456789"
+      field: "order_id"
+    - text: "IOE9123456789"
+      context: "password = IOE9123456789"

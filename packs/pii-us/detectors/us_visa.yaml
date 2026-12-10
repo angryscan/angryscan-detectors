@@ -1,0 +1,86 @@
+key: "us.visa"
+version: "1.0.0"
+severity: "high"
+category: "pii"
+jurisdiction: "us"
+tags: ["pii", "us", "visa", "immigration"]
+pattern: '(?:[A-Z]\d{7}|\d{8})'
+max_match_bytes: 8
+boundary: "Alnum"
+normalizer: "Raw"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+  - SequenceQuality:
+      min_digits: 7
+scoring:
+  prior: -4.2
+  report_threshold: 0.70
+  high_recall_threshold: 0.50
+  pattern_llr: 0.0
+  full_cell_llr: 0.0
+  field_weights:
+    us_visa: 6.0
+    visa: 5.8
+    visa_number: 6.0
+    visa_foil: 6.0
+    order_id: -5.0
+    created_at: -6.0
+  field_token_weights:
+    visa: 5.8
+    foil: 4.0
+    immigration: 3.0
+    card: -6.0
+    credit: -6.0
+    debit: -6.0
+    payment: -6.0
+    pan: -6.0
+    price: -6.0
+    amount: -6.0
+    timestamp: -6.0
+    created: -4.0
+    order: -4.0
+    sku: -5.0
+    passport: -5.0
+    id: -3.0
+  context_weights:
+    us_visa: 6.0
+    us visa: 6.0
+    visa number: 6.0
+    visa: 5.5
+    visa foil: 5.8
+    nonimmigrant visa: 5.8
+    immigrant visa: 5.8
+    card: -6.0
+    credit card: -6.0
+    debit card: -6.0
+    payment: -6.0
+    pan: -6.0
+    cvv: -6.0
+    карта: -6.0
+    api_key: -4.0
+    token: -4.0
+    secret: -4.0
+  left_ctx: 48
+  right_ctx: 24
+mask_default:
+  strategy: "PreserveFormat"
+  keep_first: 2
+  keep_last: 2
+  mask_char: "*"
+tests:
+  tp:
+    - text: "US Visa: K4829103"
+      context: "Visa"
+    - text: "84920175"
+      field: "us_visa"
+    - text: "Visa Number: 84920175"
+      context: "Visa Number"
+  fp:
+    - text: "00000000"
+    - text: "K4829103"
+      medium: "text"
+    - text: "Visa credit card ref 84920175"
+      context: "credit card"
+    - text: "84920175"
+      field: "order_timestamp"

@@ -1,0 +1,84 @@
+key: "ru.passport"
+version: "1.0.0"
+severity: "critical"
+category: "pii"
+jurisdiction: "ru"
+tags: ["pii", "ru", "passport", "identity-document"]
+pattern: '\d{2}[ -]?\d{2}[ №-]{0,3}\d{6}'
+max_match_bytes: 20
+boundary: "Digit"
+normalizer: "DigitsOnly"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+  - NumericRange:
+      selector:
+        mode: "slice"
+        start: 0
+        end: 2
+      min: 1
+      max: 98
+  - SequenceQuality:
+      max_same_char_count: 7
+scoring:
+  prior: -3.0
+  report_threshold: 0.70
+  high_recall_threshold: 0.45
+  pattern_llr: 1.0
+  full_cell_llr: 1.0
+  field_weights:
+    passport: 5.5
+    паспорт: 5.5
+    passport_number: 5.5
+    серия_номер_паспорта: 5.5
+    order_id: -5.0
+    created_at: -6.0
+  field_token_weights:
+    passport: 5.5
+    паспорт: 5.5
+    серия: 2.5
+    price: -6.0
+    amount: -6.0
+    timestamp: -6.0
+    created: -4.0
+    order: -4.0
+    sku: -5.0
+    phone: -5.0
+    inn: -5.0
+    id: -3.5
+  context_weights:
+    паспорт: 4.5
+    passport: 4.5
+    серия: 2.5
+    выдан: 3.0
+    кем выдан: 3.5
+    уфмс: 3.0
+    мвд: 2.0
+    код подразделения: 3.5
+    водительское: -4.0
+    инн: -4.0
+    api_key: -4.0
+    token: -4.0
+    secret: -4.0
+  left_ctx: 64
+  right_ctx: 48
+mask_default:
+  strategy: "PreserveFormat"
+  keep_first: 2
+  keep_last: 2
+  mask_char: "*"
+tests:
+  tp:
+    - text: "Паспорт: 45 12 345678, выдан ОВД"
+      context: "Паспорт"
+    - text: "4512345678"
+      field: "passport"
+    - text: "Паспорт 4512 № 345678"
+      context: "Паспорт"
+  fp:
+    - text: "99 99 123456"
+    - text: "00 12 345678"
+    - text: "4512345678"
+      medium: "text"
+    - text: "4512345678"
+      field: "order_timestamp"

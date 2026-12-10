@@ -1,0 +1,75 @@
+key: "ru.okpo.8"
+version: "1.0.0"
+severity: "medium"
+category: "pii"
+jurisdiction: "ru"
+tags: ["pii", "ru", "okpo", "legal-entity"]
+pattern: '\d{8}'
+max_match_bytes: 8
+boundary: "Digit"
+normalizer: "DigitsOnly"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+  - WeightedMod:
+      weights: [1, 2, 3, 4, 5, 6, 7]
+      modulus: 11
+      fallback_weights: [3, 4, 5, 6, 7, 8, 9]
+      fallback_trigger: 10
+      secondary_mod: 10
+      check_digit_index: 7
+scoring:
+  prior: -3.5
+  report_threshold: 0.70
+  high_recall_threshold: 0.50
+  pattern_llr: 0.5
+  full_cell_llr: 0.5
+  field_weights:
+    okpo: 5.5
+    окпо: 5.5
+    okpo_code: 5.5
+    код_окпо: 5.5
+    order_id: -5.0
+    created_at: -6.0
+  field_token_weights:
+    okpo: 5.5
+    окпо: 5.5
+    price: -6.0
+    amount: -6.0
+    timestamp: -6.0
+    created: -4.0
+    order: -4.0
+    sku: -5.0
+    date: -5.0
+    id: -3.5
+  context_weights:
+    окпо: 5.0
+    okpo: 5.0
+    код окпо: 5.5
+    классификатор предприятий: 4.0
+    api_key: -4.0
+    token: -4.0
+    secret: -4.0
+    password: -4.0
+  left_ctx: 64
+  right_ctx: 24
+mask_default:
+  strategy: "PreserveFormat"
+  keep_first: 2
+  keep_last: 2
+  mask_char: "*"
+tests:
+  tp:
+    - text: "ОКПО: 54321982"
+      context: "ОКПО"
+    - text: "10000062"
+      field: "okpo"
+    - text: "Код ОКПО 10293842"
+      context: "ОКПО"
+  fp:
+    - text: "54321980"
+    - text: "00000000"
+    - text: "54321982"
+      medium: "text"
+    - text: "54321982"
+      field: "order_timestamp"

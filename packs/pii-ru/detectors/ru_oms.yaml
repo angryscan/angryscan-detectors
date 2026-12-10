@@ -1,0 +1,90 @@
+key: "ru.oms"
+version: "1.0.0"
+severity: "high"
+category: "pii"
+jurisdiction: "ru"
+tags: ["pii", "ru", "oms", "medical-insurance"]
+pattern: '\d{4}[ -]?\d{4}[ -]?\d{4}[ -]?\d{4}'
+max_match_bytes: 19
+boundary: "Digit"
+normalizer: "DigitsOnly"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+  - "Luhn"
+scoring:
+  prior: -3.5
+  report_threshold: 0.70
+  high_recall_threshold: 0.55
+  pattern_llr: 0.5
+  full_cell_llr: 1.5
+  field_weights:
+    oms: 6.5
+    омс: 6.5
+    oms_number: 6.5
+    полис_омс: 6.5
+    полис: 5.5
+    order_id: -5.0
+    created_at: -6.0
+  field_token_weights:
+    oms: 6.0
+    омс: 6.0
+    полис: 5.0
+    медицинский: 3.0
+    страховка: 3.5
+    card: -6.0
+    pan: -6.0
+    карта: -6.0
+    price: -6.0
+    amount: -6.0
+    timestamp: -6.0
+    created: -4.0
+    order: -4.0
+    sku: -5.0
+    id: -3.5
+  context_weights:
+    омс: 5.5
+    oms: 5.5
+    полис омс: 6.0
+    полис: 4.5
+    страховой полис: 5.0
+    медицинский полис: 5.0
+    карта: -5.0
+    карте: -5.0
+    карты: -5.0
+    картой: -5.0
+    card: -5.0
+    pan: -5.0
+    visa: -5.0
+    mastercard: -5.0
+    мир: -5.0
+    cvv: -5.0
+    api_key: -4.0
+    token: -4.0
+    secret: -4.0
+  left_ctx: 64
+  right_ctx: 32
+mask_default:
+  strategy: "PreserveFormat"
+  keep_first: 4
+  keep_last: 4
+  mask_char: "*"
+tests:
+  tp:
+    - text: "Полис ОМС: 7712 3456 7890 1235"
+      context: "Полис ОМС"
+    - text: "5029876543210982"
+      field: "oms"
+    - text: "Полис ОМС 4276380012345679"
+      context: "Полис ОМС"
+  fp:
+    - text: "7712 3456 7890 1230"
+    - text: "4276 3800 1234 5679"
+      medium: "text"
+    - text: "Оплата по карте 4276 3800 1234 5679"
+      context: "карте"
+    - text: "7712345678901235"
+      field: ""
+      medium: "cell"
+    - text: "7712345678901235"
+      field: "order_timestamp"

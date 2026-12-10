@@ -1,0 +1,73 @@
+key: "ru.cadastral"
+version: "1.0.0"
+severity: "medium"
+category: "pii"
+jurisdiction: "ru"
+tags: ["pii", "ru", "cadastral", "real-estate"]
+pattern: '\d{2}:\d{2}:\d{6,7}:\d{1,6}'
+max_match_bytes: 20
+boundary: "Alnum"
+normalizer: "Raw"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+  - NumericRange:
+      selector:
+        mode: "split_index"
+        sep: ":"
+        index: 0
+      min: 1
+      max: 91
+scoring:
+  prior: -0.5
+  report_threshold: 0.70
+  high_recall_threshold: 0.40
+  pattern_llr: 2.5
+  full_cell_llr: 1.5
+  field_weights:
+    cadastral: 4.5
+    cadastral_number: 4.5
+    кадастровый_номер: 4.5
+    кадастр: 4.0
+    order_id: -5.0
+  field_token_weights:
+    cadastral: 4.5
+    кадастровый: 4.5
+    кадастр: 4.0
+    участок: 2.5
+    недвижимость: 2.5
+    timestamp: -6.0
+    time: -5.0
+    mac: -5.0
+    version: -5.0
+    order: -4.0
+    sku: -5.0
+  context_weights:
+    кадастровый: 4.0
+    кадастр: 4.0
+    cadastral: 4.0
+    росреестр: 3.0
+    недвижимость: 2.5
+    участок: 2.0
+    кн: 2.5
+    время: -4.0
+    mac: -4.0
+  left_ctx: 48
+  right_ctx: 24
+mask_default:
+  strategy: "PreserveFormat"
+  keep_first: 5
+  keep_last: 2
+  mask_char: "*"
+tests:
+  tp:
+    - text: "Кадастровый номер: 77:01:0004012:1234"
+    - text: "50:21:0100105:42"
+      field: "cadastral_number"
+    - text: "78:32:0001234:567"
+      field: ""
+      medium: "cell"
+  fp:
+    - text: "00:01:0004012:1234"
+    - text: "95:01:0004012:1234"
+    - text: "12:34:56"

@@ -1,0 +1,95 @@
+key: "ru.birth_date"
+version: "1.0.0"
+severity: "medium"
+category: "pii"
+jurisdiction: "ru"
+tags: ["pii", "ru", "birth-date", "date"]
+pattern: '(?:(?:[12]\d|3[01]|0?[1-9])[./-](?:1[0-2]|0?[1-9])[./-](?:19|20)\d{2}|(?:19|20)\d{2}[./-](?:1[0-2]|0?[1-9])[./-](?:[12]\d|3[01]|0?[1-9]))'
+max_match_bytes: 10
+boundary: "Digit"
+normalizer: "Raw"
+normalizer_version: 1
+validators:
+  - AnyOf:
+      validators:
+        - CalendarDateRange:
+            selector:
+              mode: "full"
+            format: "dmy"
+            min_year: 1900
+            max_year: 2026
+        - CalendarDateRange:
+            selector:
+              mode: "full"
+            format: "ymd"
+            min_year: 1900
+            max_year: 2026
+scoring:
+  prior: -4.5
+  report_threshold: 0.70
+  high_recall_threshold: 0.50
+  pattern_llr: 0.0
+  full_cell_llr: 0.0
+  field_weights:
+    birth_date: 6.0
+    birthdate: 6.0
+    dob: 6.0
+    date_of_birth: 6.0
+    дата_рождения: 6.0
+    др: 5.5
+    order_id: -5.0
+    created_at: -6.0
+  field_token_weights:
+    birth: 4.5
+    birthdate: 6.0
+    dob: 6.0
+    рождения: 5.5
+    родился: 5.5
+    date: 1.5
+    death: -6.0
+    смерти: -6.0
+    created: -6.0
+    updated: -6.0
+    timestamp: -6.0
+    order: -5.0
+  context_weights:
+    дата рождения: 6.0
+    д.р.: 5.8
+    д/р: 5.8
+    рождения: 5.0
+    родился: 5.8
+    родилась: 5.8
+    birth_date: 6.0
+    date of birth: 6.0
+    dob: 5.8
+    birthday: 5.8
+    дата смерти: -6.0
+    умер: -6.0
+    скончался: -6.0
+    created_at: -6.0
+    договор: -4.0
+    счет: -4.0
+  left_ctx: 48
+  right_ctx: 24
+mask_default:
+  strategy: "PreserveFormat"
+  keep_first: 0
+  keep_last: 4
+  mask_char: "*"
+tests:
+  tp:
+    - text: "Дата рождения: 15.05.1990"
+      context: "Дата рождения"
+    - text: "1988-11-23"
+      field: "birth_date"
+    - text: "Родился 04.07.1975 в Москве"
+      context: "Родился"
+  fp:
+    - text: "30.02.1990"
+    - text: "Договор от 15.05.2024 подписан"
+      medium: "text"
+    - text: "15.05.2024"
+      field: ""
+      medium: "cell"
+    - text: "Дата смерти: 15.05.2020"
+      context: "Дата смерти"

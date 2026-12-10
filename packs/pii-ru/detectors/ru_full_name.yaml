@@ -1,0 +1,100 @@
+key: "ru.full_name"
+version: "1.0.0"
+severity: "high"
+category: "pii"
+jurisdiction: "ru"
+tags: ["pii", "ru", "full-name", "fio"]
+pattern: '(?:[А-ЯЁ]\.|[А-ЯЁ][а-яА-ЯёЁ]{1,31})(?:[ \t\r\n]{0,16}(?:[А-ЯЁ]\.|[А-ЯЁ][а-яА-ЯёЁ]{1,31})){1,2}'
+max_match_bytes: 224
+boundary: "WordUnicode"
+normalizer: "TrimWhitespace"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+  - TokenStats:
+      min_tokens: 2
+      max_tokens: 3
+      min_unique_tokens: 2
+  - SequenceQuality:
+      min_letters: 4
+recognizer:
+  kind: "token_sequence"
+  alphabet: "cyrillic_title"
+  word_counts: [2, 3]
+  min_word_len: 2
+  max_word_len: 32
+  token_rules:
+    - op: "suffix_any"
+      suffixes: ["ов", "ова", "ев", "ева", "ёв", "ёва", "ин", "ина", "ын", "ына", "ский", "ская", "цкий", "цкая", "ой", "ая", "их", "ых", "ко", "енко", "ук", "юк", "чак", "чук", "ик", "ар", "ер", "ман", "берг", "штейн", "ович", "евич", "ич", "овна", "евна", "ична", "инична"]
+    - op: "dict"
+      dict_ref: "ru_first_names"
+    - op: "suffix_any"
+      suffixes: ["ович", "евич", "ич", "овна", "евна", "ична", "инична", "ов", "ова", "ев", "ева", "ёв", "ёва", "ин", "ина", "ын", "ына", "ский", "ская", "цкий", "цкая", "ой", "ая", "их", "ых", "ко", "енко", "ук", "юк"]
+  stop_dict_ref: "ru_stop_words"
+  allow_all_caps: true
+  allow_initials: true
+scoring:
+  prior: -0.5
+  report_threshold: 0.70
+  high_recall_threshold: 0.40
+  pattern_llr: 2.0
+  full_cell_llr: 1.5
+  field_weights:
+    fio: 4.0
+    full_name: 4.0
+    фио: 4.0
+    name: 3.0
+    клиент: 3.0
+    сотрудник: 3.0
+    order_id: -5.0
+  field_token_weights:
+    fio: 4.0
+    фио: 4.0
+    name: 2.5
+    клиент: 2.5
+    сотрудник: 2.5
+    company: -4.0
+    organization: -4.0
+    улица: -4.0
+    адрес: -4.0
+    timestamp: -6.0
+    order: -4.0
+    sku: -5.0
+  context_weights:
+    фио: 3.5
+    ф.и.о.: 3.5
+    клиент: 2.0
+    сотрудник: 2.0
+    получатель: 2.0
+    плательщик: 2.0
+    заявитель: 2.0
+    пациент: 2.0
+    гражданин: 2.0
+    улица: -4.0
+    проспект: -4.0
+  left_ctx: 48
+  right_ctx: 24
+mask_default:
+  strategy: "KeepFirst"
+  keep_first: 2
+  keep_last: 0
+  mask_char: "*"
+tests:
+  tp:
+    - text: "Клиент: Петров Никита Сергеевич"
+    - text: "Кузнецов Илья Игоревич"
+    - text: "Смирнов Игорь Петрович"
+    - text: "Сидорова Ольга Николаевна"
+    - text: "Волкова Мария Алексеевна"
+    - text: "ИВАНОВ ИВАН ИВАНОВИЧ"
+      field: "fio"
+    - text: "Иванов И.И."
+    - text: "А. С. Пушкин"
+  fp:
+    - text: "Договор Поставки Товаров"
+    - text: "Красная Площадь"
+    - text: "Совет Федерации России"
+    - text: "Министерство Финансов"
+    - text: "Иванов Иванов"
+    - text: "Т. Д."
+    - text: "И. Т. Д."

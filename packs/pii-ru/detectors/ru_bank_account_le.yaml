@@ -1,0 +1,84 @@
+key: "ru.bank_account_le"
+version: "1.0.0"
+severity: "high"
+category: "pii"
+jurisdiction: "ru"
+tags: ["pii", "ru", "bank-account", "legal-entity", "finance"]
+pattern: '(?:40[1-7]\d{2}|30[12]\d{2}|40802)(?:810|643|840|978|156|826|756|392|933|980|398|036|124)\d{12}'
+max_match_bytes: 20
+boundary: "Digit"
+normalizer: "DigitsOnly"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+  - SequenceQuality:
+      min_unique_chars: 3
+      max_zero_ratio_bp: 7500
+scoring:
+  prior: -2.0
+  report_threshold: 0.70
+  high_recall_threshold: 0.35
+  pattern_llr: 1.5
+  full_cell_llr: 3.0
+  field_weights:
+    bank_account_le: 4.5
+    settlement_account: 4.5
+    rasschet_schet: 4.5
+    rs: 4.0
+    р_с: 4.5
+    расчетный_счет: 4.5
+    order_id: -5.0
+    created_at: -6.0
+  field_token_weights:
+    account: 3.5
+    settlement: 3.5
+    расчетный: 4.0
+    расчётный: 4.0
+    счет: 3.5
+    счёт: 3.5
+    корр: 3.5
+    price: -6.0
+    amount: -6.0
+    timestamp: -6.0
+    created: -4.0
+    order: -4.0
+    sku: -5.0
+    id: -3.5
+  context_weights:
+    расчетный счет: 4.0
+    расчётный счёт: 4.0
+    р/с: 4.0
+    к/с: 3.5
+    корр. счет: 4.0
+    бик: 3.0
+    инн: 2.0
+    огрн: 2.0
+    account: 3.0
+    api_key: -4.0
+    token: -4.0
+    secret: -4.0
+  left_ctx: 48
+  right_ctx: 24
+mask_default:
+  strategy: "PreserveFormat"
+  keep_first: 5
+  keep_last: 4
+  mask_char: "*"
+tests:
+  tp:
+    - text: "Р/с: 40702810900000123456"
+      context: "Р/с"
+    - text: "40702643000000987654"
+      field: "settlement_account"
+    - text: "30101810400000000225"
+      field: ""
+      medium: "cell"
+    - text: "40702810900000123456"
+      medium: "text"
+      profile: "high_recall"
+  fp:
+    - text: "40702999000000123456"
+    - text: "40702810900000123456"
+      medium: "text"
+    - text: "40702810900000123456"
+      field: "order_timestamp"

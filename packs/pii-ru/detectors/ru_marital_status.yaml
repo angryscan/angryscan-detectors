@@ -1,0 +1,59 @@
+key: "ru.marital_status"
+version: "1.0.0"
+severity: "low"
+category: "pii"
+jurisdiction: "ru"
+tags: ["pii", "ru", "marital-status"]
+pattern: '[А-ЯЁа-яё-]{1,25}(?:[ \t]{1,4}[А-ЯЁа-яё-]{1,25}){0,4}'
+max_match_bytes: 266
+boundary: "WordUnicode"
+normalizer: "TrimWhitespace"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+recognizer:
+  kind: "literal_set"
+  dict_ref: "ru_marital_status"
+  case_insensitive: true
+  word_stem_ru: true
+scoring:
+  prior: -2.0
+  report_threshold: 0.70
+  high_recall_threshold: 0.40
+  pattern_llr: 1.5
+  full_cell_llr: 2.5
+  field_weights:
+    marital_status: 4.5
+    family_status: 4.5
+    семейное_положение: 4.5
+    семейный_статус: 4.5
+  field_token_weights:
+    marital: 4.5
+    семейное: 4.5
+    положение: 3.5
+    статус: 2.0
+  context_weights:
+    семейное положение: 4.5
+    семейный статус: 4.5
+    брак: 2.5
+    анкета: 2.0
+  left_ctx: 48
+  right_ctx: 24
+mask_default:
+  strategy: "Redact"
+  keep_first: 0
+  keep_last: 0
+  mask_char: "*"
+tests:
+  tp:
+    - text: "Семейное положение: холост"
+      context: "Семейное положение"
+    - text: "замужем"
+      field: "семейное_положение"
+    - text: "состоит в браке"
+      field: ""
+      medium: "cell"
+  fp:
+    - text: "Он был холост в то время"
+      medium: "text"
+    - text: "неизвестно"

@@ -1,0 +1,94 @@
+key: "us.phone"
+version: "1.0.0"
+severity: "medium"
+category: "pii"
+jurisdiction: "us"
+tags: ["pii", "us", "phone", "contact"]
+pattern: '(?:\+?1[-.\s]?)?\(?[2-9]\d{2}\)?[-.\s]?[2-9]\d{2}[-.\s]?\d{4}'
+max_match_bytes: 17
+boundary: "WordAscii"
+normalizer: "DigitsOnly"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+  - SequenceQuality:
+      min_unique_chars: 3
+      max_zero_ratio_bp: 7000
+scoring:
+  prior: -1.8
+  report_threshold: 0.70
+  high_recall_threshold: 0.38
+  pattern_llr: 1.5
+  full_cell_llr: 3.0
+  field_weights:
+    phone: 4.5
+    us_phone: 4.5
+    phone_number: 4.5
+    mobile: 4.0
+    cell: 3.5
+    telephone: 4.5
+    tel: 4.0
+    fax: 3.5
+    order_id: -5.0
+    created_at: -6.0
+  field_token_weights:
+    phone: 4.5
+    mobile: 4.0
+    tel: 4.0
+    telephone: 4.5
+    fax: 3.5
+    contact: 2.0
+    price: -6.0
+    amount: -6.0
+    timestamp: -6.0
+    created: -4.0
+    order: -4.0
+    sku: -5.0
+    ssn: -5.0
+    ein: -5.0
+    rtn: -5.0
+    npi: -5.0
+    id: -3.5
+  context_weights:
+    phone: 4.0
+    telephone: 4.0
+    tel: 3.5
+    mobile: 3.5
+    cell: 3.0
+    call: 2.5
+    fax: 3.0
+    contact: 2.0
+    телефон: 3.5
+    ssn: -4.0
+    ein: -4.0
+    rtn: -4.0
+    api_key: -4.0
+    token: -4.0
+    secret: -4.0
+  left_ctx: 48
+  right_ctx: 24
+mask_default:
+  strategy: "PreserveFormat"
+  keep_first: 0
+  keep_last: 4
+  mask_char: "*"
+tests:
+  tp:
+    - text: "Phone: +1 (415) 890-2345"
+      context: "Phone"
+    - text: "212-555-0199"
+      field: "phone_number"
+    - text: "(650) 341-7890"
+      field: ""
+      medium: "cell"
+    - text: "415-890-2345"
+      medium: "text"
+      profile: "high_recall"
+  fp:
+    - text: "111-111-1111"
+    - text: "415-890-2345"
+      medium: "text"
+    - text: "415-890-2345"
+      field: "item_price"
+    - text: "4158902345"
+      field: "order_timestamp"
