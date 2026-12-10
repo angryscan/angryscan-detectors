@@ -1,0 +1,97 @@
+key: "pii.vin"
+version: "1.0.0"
+severity: "medium"
+category: "pii"
+jurisdiction: "global"
+tags: ["pii", "vehicle", "vin", "iso3779"]
+pattern: '[A-HJ-NPR-Z0-9]{17}'
+max_match_bytes: 17
+boundary: "Alnum"
+normalizer: "Raw"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+  - SequenceQuality:
+      min_unique_chars: 5
+      min_digits: 2
+      min_letters: 2
+  - WeightedMod:
+      weights: [8, 7, 6, 5, 4, 3, 2, 10, 0, 9, 8, 7, 6, 5, 4, 3, 2]
+      modulus: 11
+      check_digit_index: 8
+      char_map: "iso3779_vin"
+      check_alphabet: "0123456789X"
+scoring:
+  prior: -2.0
+  report_threshold: 0.70
+  high_recall_threshold: 0.35
+  pattern_llr: 1.5
+  full_cell_llr: 2.0
+  field_weights:
+    vin: 4.5
+    vehicle_vin: 4.5
+    vin_number: 4.5
+    вин: 4.5
+    order_id: -5.0
+  field_token_weights:
+    vin: 4.5
+    vehicle: 2.0
+    hash: -6.0
+    token: -6.0
+    secret: -6.0
+    order: -4.0
+    timestamp: -6.0
+    sku: -5.0
+    password: -6.0
+    passwd: -6.0
+    pwd: -6.0
+    key: -5.0
+    api: -4.0
+    tcn: -6.0
+    transportation: -5.0
+    shipment: -4.0
+  context_weights:
+    vin: 3.5
+    vehicle: 2.0
+    chassis: 2.0
+    кузов: 2.0
+    вин: 3.5
+    api_key: -4.0
+    token: -4.0
+    password: -4.0
+    secret: -4.0
+    tcn: -4.0
+    transportation control: -4.0
+  left_ctx: 48
+  right_ctx: 32
+mask_default:
+  strategy: "PreserveFormat"
+  keep_first: 4
+  keep_last: 4
+  mask_char: "*"
+tests:
+  tp:
+    - text: "VIN: 1M8GDM9AXKP042788"
+      context: "VIN"
+    - text: "WVWZZZ1J2ZXW00001"
+      field: "vin"
+    - text: "1M8GDM9AXKP042788"
+      field: ""
+      medium: "cell"
+    - text: "1M8GDM9AXKP042788"
+      medium: "text"
+      profile: "high_recall"
+  fp:
+    - text: "1M8GDM9A0KP042788"
+    - text: "1I8GDM9AXKP042788"
+    - text: "1M8GDM9AXKP042788"
+      medium: "text"
+    - text: "1M8GDM9AXKP042788"
+      field: "order_id"
+    - text: 'api_key = "1M8GDM9AXKP042788"'
+      context: "api_key"
+      profile: "high_recall"
+    - text: "HKR0627116X001XXX"
+      field: "tcn"
+    - text: "1M8GDM9AXKP042788"
+      field: "service_api_key"

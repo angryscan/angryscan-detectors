@@ -1,0 +1,85 @@
+key: "pii.geo_coords"
+version: "1.0.0"
+severity: "medium"
+category: "pii"
+jurisdiction: "global"
+tags: ["pii", "geo", "location"]
+pattern: '-?(?:90(?:\.0{1,8})?|[1-8]?\d\.\d{3,8}),[ \t]{0,3}-?(?:180(?:\.0{1,8})?|1[0-7]\d\.\d{3,8}|[1-9]?\d\.\d{3,8})'
+max_match_bytes: 29
+boundary: "Alnum"
+normalizer: "TrimWhitespace"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+  - SequenceQuality:
+      min_unique_chars: 5
+      reject_periodic_max_period: 3
+scoring:
+  prior: -2.0
+  report_threshold: 0.70
+  high_recall_threshold: 0.35
+  pattern_llr: 1.5
+  full_cell_llr: 2.0
+  field_weights:
+    coords: 4.5
+    coordinates: 4.5
+    geo: 4.5
+    geolocation: 4.5
+    lat_lon: 4.5
+    gps: 4.5
+    location: 3.5
+    координаты: 4.5
+  field_token_weights:
+    coords: 4.0
+    coordinates: 4.0
+    geo: 4.0
+    gps: 4.0
+    lat: 2.5
+    lon: 2.5
+    price: -6.0
+    amount: -6.0
+    version: -6.0
+    rate: -5.0
+    ratio: -5.0
+    score: -5.0
+  context_weights:
+    coords: 3.5
+    coordinates: 3.5
+    geo: 3.5
+    geolocation: 3.5
+    lat: 3.0
+    latitude: 3.5
+    lon: 3.0
+    longitude: 3.5
+    gps: 3.5
+    location: 2.5
+    координаты: 3.5
+    геолокация: 3.5
+    широта: 3.5
+    долгота: 3.5
+    price: -4.0
+    version: -4.0
+    цена: -4.0
+    версия: -4.0
+  left_ctx: 48
+  right_ctx: 32
+mask_default:
+  strategy: "Redact"
+  keep_first: 0
+  keep_last: 0
+  mask_char: "*"
+tests:
+  tp:
+    - text: "GPS coordinates: 55.755800, 37.617300"
+      context: "GPS"
+    - text: "-33.868820, 151.209296"
+      field: "geolocation"
+    - text: "55.755800, 37.617300"
+      field: ""
+      medium: "cell"
+  fp:
+    - text: "price: 12.50, 19.99"
+    - text: "0.000, 0.000"
+    - text: "95.1234, 37.6173"
+    - text: "55.755800, 37.617300"
+      field: "price"

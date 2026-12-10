@@ -1,0 +1,62 @@
+key: "it.pem_certificate"
+version: "1.0.0"
+severity: "medium"
+category: "it"
+jurisdiction: "global"
+tags: ["certificate", "pem", "x509"]
+pattern: '-----BEGIN (?:X509 |TRUSTED )?CERTIFICATE-----(?:[A-Za-z0-9+/=\r\n ]{64}){0,58}[A-Za-z0-9+/=\r\n ]{1,64}-----END (?:X509 |TRUSTED )?CERTIFICATE-----'
+max_match_bytes: 3848
+boundary: "None"
+normalizer: "TrimWhitespace"
+normalizer_version: 1
+validators:
+  - "PemBlock"
+recognizer:
+  kind: "prefix_anchored"
+  prefixes:
+    - "-----BEGIN CERTIFICATE-----"
+    - "-----BEGIN X509 CERTIFICATE-----"
+    - "-----BEGIN TRUSTED CERTIFICATE-----"
+scoring:
+  prior: -0.5
+  report_threshold: 0.70
+  high_recall_threshold: 0.45
+  pattern_llr: 3.5
+  full_cell_llr: 1.0
+  field_weights:
+    certificate: 3.0
+    pem_cert: 3.5
+    tls_cert: 3.5
+  context_weights:
+    certificate: 1.5
+    x509: 1.5
+    сертификат: 1.5
+  left_ctx: 48
+  right_ctx: 32
+mask_default:
+  strategy: "KeepFirst"
+  keep_first: 27
+  keep_last: 0
+  mask_char: "*"
+tests:
+  tp:
+    - text: |
+        -----BEGIN CERTIFICATE-----
+        U1lOVEhFVElDX1g1MDlfVEVTVF9DRVJUSUZJQ0FURV9QQVlMT0FEX1NZTlRIRVRJQ19YNTA5X1RF
+        U1RfQ0VSVElGSUNBVEVfUEFZTE9BRF9TWU5USEVUSUNfWDUwOV9URVNUX0NFUlRJRklDQVRFX1BB
+        WUxPQURf
+        -----END CERTIFICATE-----
+    - text: |
+        -----BEGIN X509 CERTIFICATE-----
+        U1lOVEhFVElDX1g1MDlfVEVTVF9DRVJUSUZJQ0FURV9QQVlMT0FEX1NZTlRIRVRJQ19YNTA5X1RF
+        -----END X509 CERTIFICATE-----
+      field: "tls_cert"
+  fp:
+    - text: |
+        -----BEGIN CERTIFICATE-----
+        NOT_VALID_BASE64_!!!
+        -----END CERTIFICATE-----
+    - text: |
+        -----BEGIN CERTIFICATE-----
+        U1lOVEhFVElDX1g1MDlfVEVTVF9DRVJUSUZJQ0FURV9QQVlMT0FEXw==
+        -----END PRIVATE KEY-----

@@ -1,0 +1,91 @@
+key: "pii.social_user_id"
+version: "1.0.0"
+severity: "medium"
+category: "pii"
+jurisdiction: "global"
+tags: ["pii", "social", "handle", "profile"]
+pattern: '(?:(?:[vV][kK]\.[cC][oO][mM]|[tT]\.[mM][eE]|[gG][iI][tT][hH][uU][bB]\.[cC][oO][mM]|[lL][iI][nN][kK][eE][dD][iI][nN]\.[cC][oO][mM]/[iI][nN]|[xX]\.[cC][oO][mM]|[iI][nN][sS][tT][aA][gG][rR][aA][mM]\.[cC][oO][mM]|[oO][kK]\.[rR][uU])/@?[A-Za-z0-9_][A-Za-z0-9_.-]{1,62}[A-Za-z0-9_]|@[A-Za-z][A-Za-z0-9_]{2,31})'
+max_match_bytes: 81
+boundary: "WordAscii"
+normalizer: "AsciiLower"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+recognizer:
+  kind: "prefix_anchored"
+  prefixes:
+    - "vk.com/"
+    - "t.me/"
+    - "github.com/"
+    - "linkedin.com/in/"
+    - "x.com/"
+    - "instagram.com/"
+    - "ok.ru/"
+    - "@"
+  case_insensitive: true
+scoring:
+  prior: -2.0
+  report_threshold: 0.70
+  high_recall_threshold: 0.25
+  pattern_llr: 0.5
+  full_cell_llr: 0.0
+  field_weights:
+    social_id: 4.0
+    social_profile: 4.0
+    telegram: 4.0
+    tg_handle: 4.0
+    vk: 4.0
+    github: 4.0
+    linkedin: 4.0
+  field_token_weights:
+    social: 3.5
+    telegram: 4.0
+    vk: 4.0
+    github: 3.5
+    linkedin: 3.5
+    handle: 3.0
+    profile: 2.0
+    css: -6.0
+    style: -6.0
+  context_weights:
+    vk.com: 3.0
+    t.me: 3.0
+    github.com: 3.0
+    linkedin.com: 3.0
+    x.com: 3.0
+    instagram.com: 3.0
+    ok.ru: 3.0
+    telegram: 3.0
+    tg: 2.5
+    vk: 3.0
+    github: 2.5
+    linkedin: 2.5
+    instagram: 2.5
+    twitter: 2.5
+    social: 2.5
+    телеграм: 3.0
+    вк: 3.0
+    соцсети: 2.5
+    профиль: 2.5
+  left_ctx: 64
+  right_ctx: 48
+mask_default:
+  strategy: "KeepFirst"
+  keep_first: 4
+  keep_last: 0
+  mask_char: "*"
+tests:
+  tp:
+    - text: "https://vk.com/id123456"
+    - text: "t.me/ivan_dev"
+    - text: "github.com/octocat"
+    - text: "linkedin.com/in/jane-doe"
+    - text: "Telegram: @ivan_dev"
+      context: "Telegram"
+    - text: "@ivan_dev"
+      field: "telegram"
+  fp:
+    - text: "https://example.com/users/profile"
+    - text: "@media screen and (min-width: 768px)"
+    - text: "@admin"
+    - text: "user@example.com"

@@ -1,0 +1,84 @@
+key: "us.driver_license"
+version: "1.0.0"
+severity: "high"
+category: "pii"
+jurisdiction: "us"
+tags: ["pii", "us", "driver-license"]
+pattern: '(?:[A-Z]\d{3}-\d{3}-\d{2}-\d{3}-\d|[A-Z]-\d{3}-\d{3}-\d{3}-\d{3}|[A-Z]\d{3}-\d{4}-\d{4}-\d{2}|[A-Z]{3}\*\*[A-Z]{2}\d{3}[A-Z]\d|[A-Z]{3}-\d{2}-\d{4}|[A-Z]{2}\d{6}[A-Z]|[A-Z]\d{7,14}|\d{2}-\d{3}-\d{4})'
+max_match_bytes: 17
+boundary: "Alnum"
+normalizer: "Raw"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+  - SequenceQuality:
+      min_unique_chars: 3
+      max_zero_ratio_bp: 7000
+      min_digits: 4
+scoring:
+  prior: -3.2
+  report_threshold: 0.70
+  high_recall_threshold: 0.45
+  pattern_llr: 0.5
+  full_cell_llr: 0.5
+  field_weights:
+    driver_license: 5.5
+    drivers_license: 5.5
+    dl_number: 5.5
+    dl: 5.0
+    license_number: 4.5
+    order_id: -5.0
+    created_at: -6.0
+  field_token_weights:
+    driver: 3.5
+    drivers: 3.5
+    license: 3.0
+    dl: 4.5
+    dmv: 3.5
+    price: -6.0
+    amount: -6.0
+    timestamp: -6.0
+    created: -4.0
+    order: -4.0
+    sku: -5.0
+    passport: -5.0
+    visa: -5.0
+    ssn: -5.0
+    ein: -5.0
+    id: -2.0
+  context_weights:
+    driver_license: 5.0
+    driver license: 5.0
+    drivers license: 5.0
+    driving license: 5.0
+    dl: 4.5
+    license: 3.5
+    dmv: 3.5
+    passport: -4.0
+    visa: -4.0
+    api_key: -4.0
+    token: -4.0
+    secret: -4.0
+  left_ctx: 48
+  right_ctx: 24
+mask_default:
+  strategy: "PreserveFormat"
+  keep_first: 2
+  keep_last: 2
+  mask_char: "*"
+tests:
+  tp:
+    - text: "driver_license: D1234567"
+      context: "driver_license"
+    - text: "S123-456-78-901-2"
+      field: "dl"
+    - text: "Driver License: AB123456C"
+      context: "Driver License"
+    - text: "DL: J525-4209-0465-05"
+      context: "DL"
+  fp:
+    - text: "A0000000"
+    - text: "D1234567"
+      medium: "text"
+    - text: "D1234567"
+      field: "order_timestamp"

@@ -1,0 +1,128 @@
+key: "card.cvv"
+version: "1.0.0"
+severity: "critical"
+category: "finance"
+jurisdiction: "global"
+tags: ["payment", "pci-dss", "cvv"]
+pattern: '\d{3,4}'
+max_match_bytes: 4
+boundary: "Alnum"
+normalizer: "DigitsOnly"
+normalizer_version: 1
+validators: []
+scoring:
+  prior: -4.5
+  report_threshold: 0.75
+  high_recall_threshold: 0.50
+  pattern_llr: 0.0
+  full_cell_llr: 0.0
+  field_weights:
+    cvv: 6.0
+    cvc: 6.0
+    cvv2: 6.0
+    cvc2: 6.0
+    cav: 6.0
+    cav2: 6.0
+    cid: 5.8
+    csc: 6.0
+    security_code: 6.0
+    card_cvv: 6.0
+    код_безопасности: 6.0
+    order_id: -5.0
+  field_token_weights:
+    cvv: 6.0
+    cvc: 6.0
+    cvv2: 6.0
+    cvc2: 6.0
+    cav: 6.0
+    cav2: 6.0
+    csc: 6.0
+    security: 3.5
+    code: 2.2
+    card: 1.8
+    price: -6.0
+    amount: -6.0
+    port: -6.0
+    year: -6.0
+    age: -6.0
+    count: -6.0
+    timestamp: -6.0
+    order: -4.0
+    id: -4.0
+  context_weights:
+    cvv: 6.0
+    cvc: 6.0
+    cvv2: 6.0
+    cvc2: 6.0
+    cav: 6.0
+    cav2: 6.0
+    csc: 6.0
+    security code: 6.0
+    card verification: 6.0
+    код безопасности: 6.0
+    код проверки: 6.0
+    цвс: 6.0
+    цвв: 6.0
+    свс: 6.0
+    свв: 6.0
+    код с оборота: 6.0
+    код на обороте: 6.0
+    suite: -4.5
+    apt: -4.5
+    room: -4.5
+    office: -4.5
+    street: -4.0
+    zip: -4.0
+    postal: -4.0
+  peer_detector_weights:
+    card.pan: 6.0
+  left_ctx: 36
+  right_ctx: 10
+mask_default:
+  strategy: "Redact"
+  keep_first: 0
+  keep_last: 0
+  mask_char: "*"
+tests:
+  tp:
+    - text: "CVV: 742"
+      context: "CVV"
+    - text: "742"
+      field: "cvv"
+    - text: "CAV2: 742"
+      context: "CAV2"
+    - text: "цвс 774"
+      context: "цвс"
+    - text: "код с оборота 774"
+      medium: "text"
+    - text: "код на обороте: 774"
+      medium: "text"
+    - text: "код безопасности: 742"
+      medium: "text"
+    - text: "код проверки: 742"
+      medium: "text"
+    - text: "742"
+      field: "cid"
+    - text: "742"
+      field: "card_security_code"
+    - text: "7429"
+      field: ""
+      medium: "cell"
+      peers:
+        - name: ""
+          value: "4276 3800 1234 5679"
+  fp:
+    - text: "Order number 742 shipped with 1200 items"
+      medium: "text"
+    - text: "ID12345"
+    - text: "742"
+      field: "price"
+    - text: "742"
+      field: ""
+      medium: "cell"
+    - text: "742"
+      field: "order_timestamp"
+    - text: "Voldemort643s"
+      context: "cvv"
+    - text: "CVV verified. Address: Suite 476"
+      medium: "text"

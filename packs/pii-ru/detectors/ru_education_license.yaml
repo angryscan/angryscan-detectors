@@ -1,0 +1,54 @@
+key: "ru.education_license"
+version: "1.0.0"
+severity: "low"
+category: "pii"
+jurisdiction: "ru"
+tags: ["pii", "ru", "education", "license"]
+pattern: '[ЛLлl][ ]?035[ ]?[-–—][ ]?\d{5}[ ]?[-–—][ ]?\d{2}[ ]?/[ ]?\d{8}'
+max_match_bytes: 38
+boundary: "WordUnicode"
+normalizer: "TrimWhitespace"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+  - SequenceQuality:
+      min_unique_chars: 4
+      max_zero_ratio_bp: 6500
+recognizer:
+  kind: "prefix_anchored"
+  prefixes: ["Л035", "Л 035", "L035", "L 035"]
+  case_insensitive: true
+scoring:
+  prior: -0.5
+  report_threshold: 0.70
+  high_recall_threshold: 0.45
+  pattern_llr: 2.5
+  full_cell_llr: 1.5
+  field_weights:
+    education_license: 4.5
+    лицензия: 3.5
+  field_token_weights:
+    license: 3.0
+    лицензия: 3.5
+    рособрнадзор: 4.0
+    образовательная: 3.0
+  context_weights:
+    лицензия: 2.5
+    рособрнадзор: 3.0
+    образовательной: 2.0
+    л035: 2.0
+  left_ctx: 48
+  right_ctx: 24
+mask_default:
+  strategy: "PreserveFormat"
+  keep_first: 4
+  keep_last: 4
+  mask_char: "*"
+tests:
+  tp:
+    - text: "Лицензия Рособрнадзора Л035-01298-77/00180123"
+    - text: "Л 035-12345-77 / 12345678"
+      field: "education_license"
+  fp:
+    - text: "Л035-00000-00/00000000"
+    - text: "Л036-01298-77/00180123"

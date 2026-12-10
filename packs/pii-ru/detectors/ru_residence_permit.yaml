@@ -1,0 +1,74 @@
+key: "ru.residence_permit"
+version: "1.0.0"
+severity: "high"
+category: "pii"
+jurisdiction: "ru"
+tags: ["pii", "ru", "residence-permit", "vnzh"]
+pattern: '8\d[ №-]{0,3}\d{7}'
+max_match_bytes: 18
+boundary: "Digit"
+normalizer: "DigitsOnly"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+  - SequenceQuality:
+      min_unique_chars: 3
+      max_zero_ratio_bp: 7000
+scoring:
+  prior: -3.5
+  report_threshold: 0.70
+  high_recall_threshold: 0.50
+  pattern_llr: 0.5
+  full_cell_llr: 0.5
+  field_weights:
+    residence_permit: 6.0
+    vnzh: 6.0
+    внж: 6.0
+    вид_на_жительство: 6.0
+    order_id: -5.0
+    created_at: -6.0
+  field_token_weights:
+    residence: 4.0
+    permit: 3.5
+    внж: 6.0
+    жительство: 5.0
+    price: -6.0
+    amount: -6.0
+    timestamp: -6.0
+    created: -4.0
+    order: -4.0
+    sku: -5.0
+    phone: -5.0
+    паспорт: -5.0
+    id: -3.0
+  context_weights:
+    внж: 5.5
+    вид на жительство: 6.0
+    вида на жительство: 6.0
+    residence_permit: 6.0
+    residence permit: 6.0
+    паспорт: -4.0
+    api_key: -4.0
+    token: -4.0
+    secret: -4.0
+  left_ctx: 64
+  right_ctx: 24
+mask_default:
+  strategy: "PreserveFormat"
+  keep_first: 2
+  keep_last: 2
+  mask_char: "*"
+tests:
+  tp:
+    - text: "ВНЖ: 82 № 1234567"
+      context: "ВНЖ"
+    - text: "83 7654321"
+      field: "residence_permit"
+    - text: "Вид на жительство 82-4918273"
+      context: "Вид на жительство"
+  fp:
+    - text: "82 0000000"
+    - text: "82 № 1234567"
+      medium: "text"
+    - text: "821234567"
+      field: "order_timestamp"

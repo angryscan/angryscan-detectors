@@ -1,0 +1,82 @@
+key: "us.tcn"
+version: "1.0.0"
+severity: "medium"
+category: "pii"
+jurisdiction: "us"
+tags: ["pii", "us", "tcn", "transportation", "defense"]
+pattern: '[A-Z0-9]{17}'
+max_match_bytes: 17
+boundary: "Alnum"
+normalizer: "Raw"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+  - SequenceQuality:
+      min_unique_chars: 4
+      min_digits: 2
+scoring:
+  prior: -4.2
+  report_threshold: 0.70
+  high_recall_threshold: 0.50
+  pattern_llr: 0.0
+  full_cell_llr: 0.0
+  field_weights:
+    tcn: 6.0
+    transportation_control: 6.0
+    transportation_control_number: 6.0
+    vin: -6.0
+    order_id: -5.0
+    created_at: -6.0
+  field_token_weights:
+    tcn: 6.0
+    transportation: 4.0
+    shipment: 3.0
+    dts: 3.0
+    vin: -6.0
+    vehicle: -5.0
+    hash: -6.0
+    token: -6.0
+    secret: -6.0
+    price: -6.0
+    amount: -6.0
+    timestamp: -6.0
+    created: -4.0
+    order: -4.0
+    sku: -5.0
+  context_weights:
+    tcn: 5.8
+    transportation_control: 6.0
+    transportation control: 6.0
+    shipment: 3.0
+    vin: -4.0
+    vehicle: -4.0
+    chassis: -4.0
+    кузов: -4.0
+    вин: -4.0
+    api_key: -4.0
+    token: -4.0
+    secret: -4.0
+    password: -4.0
+  left_ctx: 48
+  right_ctx: 24
+mask_default:
+  strategy: "PreserveFormat"
+  keep_first: 4
+  keep_last: 4
+  mask_char: "*"
+tests:
+  tp:
+    - text: "TCN: HKR0627116X001XXX"
+      context: "TCN"
+    - text: "W12AB3456C789D012"
+      field: "transportation_control"
+  fp:
+    - text: "00000000000000000"
+    - text: "HKR0627116X001XXX"
+      medium: "text"
+    - text: "VIN: 1M8GDM9AXKP042788"
+      context: "VIN"
+    - text: "1M8GDM9AXKP042788"
+      field: "vin"
+    - text: "HKR0627116X001XXX"
+      field: "order_timestamp"

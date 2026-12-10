@@ -1,0 +1,54 @@
+key: "crypto.bip39_seed"
+version: "1.0.0"
+severity: "critical"
+category: "crypto"
+jurisdiction: "global"
+tags: ["crypto", "bip39", "seed", "mnemonic"]
+pattern: '[a-z]{3,8}(?:[ \t\r\n]{1,16}[a-z]{3,8}){11}(?:(?:[ \t\r\n]{1,16}[a-z]{3,8}){3}){0,4}'
+max_match_bytes: 560
+boundary: "WordAscii"
+normalizer: "TrimWhitespace"
+normalizer_version: 1
+validators:
+  - Bip39Checksum:
+      dict_ref: "bip39_en"
+recognizer:
+  kind: "token_sequence"
+  alphabet: "ascii_lower"
+  word_counts: [12, 15, 18, 21, 24]
+  min_word_len: 3
+  max_word_len: 8
+  token_rules:
+    - op: "dict"
+      dict_ref: "bip39_en"
+scoring:
+  prior: -0.5
+  report_threshold: 0.70
+  high_recall_threshold: 0.40
+  pattern_llr: 3.5
+  full_cell_llr: 1.5
+  field_weights:
+    seed_phrase: 3.5
+    mnemonic: 3.5
+    recovery_phrase: 3.5
+  context_weights:
+    seed: 1.5
+    mnemonic: 2.0
+    bip39: 2.0
+    recovery phrase: 2.0
+    сид-фраза: 2.0
+  left_ctx: 48
+  right_ctx: 32
+mask_default:
+  strategy: "Redact"
+  keep_first: 0
+  keep_last: 0
+  mask_char: "*"
+tests:
+  tp:
+    - text: "seed: abandon amount liar amount expire adjust cage candy arch gather drum buyer"
+    - text: "abandon amount liar amount expire adjust cage candy arch gather drum bullet absurd math era live bid rhythm alien crouch range attend journey unaware"
+      field: "mnemonic"
+  fp:
+    - text: "abandon amount liar amount expire adjust cage candy arch gather drum buzz"
+    - text: "this is twelve normal english words that are not valid bip39 seed phrase"

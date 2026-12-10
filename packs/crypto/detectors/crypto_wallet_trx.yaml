@@ -1,0 +1,45 @@
+key: "crypto.wallet.trx"
+version: "1.0.0"
+severity: "high"
+category: "crypto"
+jurisdiction: "global"
+tags: ["crypto", "tron", "trx", "wallet"]
+pattern: 'T[1-9A-HJ-NP-Za-km-z]{33}'
+max_match_bytes: 34
+boundary: "Alnum"
+normalizer: "Raw"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+  - "Base58Check"
+scoring:
+  prior: -0.5
+  report_threshold: 0.70
+  high_recall_threshold: 0.45
+  pattern_llr: 2.5
+  full_cell_llr: 1.5
+  field_weights:
+    trx_address: 3.5
+    tron_address: 3.5
+    trc20_address: 3.5
+    wallet: 2.5
+  context_weights:
+    trx: 2.0
+    tron: 2.0
+    trc20: 2.0
+    wallet: 1.5
+  left_ctx: 48
+  right_ctx: 32
+mask_default:
+  strategy: "PreserveFormat"
+  keep_first: 5
+  keep_last: 4
+  mask_char: "*"
+tests:
+  tp:
+    - text: "TRC20 wallet: TA4Y62o6YC2Zsck9rZVGTvqW1AQ7X9zTnj"
+    - text: "TA4Y62o6YC2Zsck9rZVGTvqW1AQ7X9zTnj"
+      field: "trx_address"
+  fp:
+    - text: "TA4Y62o6YC2Zsck9rZVGTvqW1AQ7X9zTnk"
+    - text: "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"

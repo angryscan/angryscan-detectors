@@ -1,0 +1,82 @@
+key: "us.ein"
+version: "1.0.0"
+severity: "medium"
+category: "pii"
+jurisdiction: "us"
+tags: ["pii", "us", "ein", "tax"]
+pattern: '(?:0[1-7]|1[0-6]|2[0-7]|[35]\d|[468][0-8]|7[1-7]|9[0-589])-\d{7}'
+max_match_bytes: 10
+boundary:
+  left:
+    CustomClass: "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-"
+  right:
+    CustomClass: "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-"
+normalizer: "DigitsOnly"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+  - NumericRange:
+      selector:
+        mode: "slice"
+        start: 0
+        end: 2
+      min: 1
+      max: 99
+scoring:
+  prior: -3.0
+  report_threshold: 0.70
+  high_recall_threshold: 0.45
+  pattern_llr: 0.5
+  full_cell_llr: 0.5
+  field_weights:
+    ein: 5.5
+    fein: 5.5
+    tax_id: 4.5
+    employer_id: 5.0
+    order_id: -5.0
+    created_at: -6.0
+  field_token_weights:
+    ein: 5.5
+    fein: 5.5
+    tax: 3.5
+    employer: 3.0
+    irs: 3.5
+    price: -6.0
+    amount: -6.0
+    timestamp: -6.0
+    created: -4.0
+    order: -4.0
+    sku: -5.0
+    id: -3.0
+  context_weights:
+    ein: 5.0
+    fein: 5.0
+    employer identification: 5.0
+    federal tax: 4.5
+    tax id: 4.5
+    irs: 3.5
+    api_key: -4.0
+    token: -4.0
+    secret: -4.0
+  left_ctx: 48
+  right_ctx: 24
+mask_default:
+  strategy: "PreserveFormat"
+  keep_first: 2
+  keep_last: 2
+  mask_char: "*"
+tests:
+  tp:
+    - text: "EIN: 12-8473920"
+      context: "EIN"
+    - text: "47-8192034"
+      field: "fein"
+    - text: "Federal Tax ID 82-4501928"
+      context: "Federal Tax"
+  fp:
+    - text: "00-1234567"
+    - text: "89-1234567"
+    - text: "47-8192034"
+      medium: "text"
+    - text: "47-8192034"
+      field: "order_id"

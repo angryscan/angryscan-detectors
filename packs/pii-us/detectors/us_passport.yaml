@@ -1,0 +1,81 @@
+key: "us.passport"
+version: "1.0.0"
+severity: "critical"
+category: "pii"
+jurisdiction: "us"
+tags: ["pii", "us", "passport"]
+pattern: '(?:[A-Z]\d{8}|\d{9})'
+max_match_bytes: 9
+boundary: "Alnum"
+normalizer: "Raw"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+  - SequenceQuality:
+      min_digits: 8
+scoring:
+  prior: -4.2
+  report_threshold: 0.70
+  high_recall_threshold: 0.50
+  pattern_llr: 0.0
+  full_cell_llr: 0.0
+  field_weights:
+    us_passport: 6.0
+    passport: 5.8
+    passport_number: 6.0
+    passport_no: 6.0
+    order_id: -5.0
+    created_at: -6.0
+  field_token_weights:
+    passport: 5.8
+    price: -6.0
+    amount: -6.0
+    timestamp: -6.0
+    created: -4.0
+    order: -4.0
+    sku: -5.0
+    ssn: -6.0
+    rtn: -6.0
+    ein: -6.0
+    visa: -6.0
+    dl: -6.0
+    driver: -6.0
+    id: -3.0
+  context_weights:
+    us_passport: 6.0
+    us passport: 6.0
+    passport: 5.5
+    passport number: 5.8
+    passport no: 5.8
+    pass no: 5.5
+    visa: -5.0
+    ssn: -5.0
+    driver: -5.0
+    routing: -5.0
+    api_key: -4.0
+    token: -4.0
+    secret: -4.0
+  left_ctx: 48
+  right_ctx: 24
+mask_default:
+  strategy: "PreserveFormat"
+  keep_first: 2
+  keep_last: 2
+  mask_char: "*"
+tests:
+  tp:
+    - text: "US Passport: C12345678"
+      context: "Passport"
+    - text: "584920137"
+      field: "us_passport"
+    - text: "Passport No: 584920137"
+      context: "Passport No"
+  fp:
+    - text: "000000000"
+    - text: "C12345678"
+      medium: "text"
+    - text: "584920137"
+      field: ""
+      medium: "cell"
+    - text: "584920137"
+      field: "order_timestamp"

@@ -1,0 +1,85 @@
+key: "ru.vehicle_reg"
+version: "1.0.0"
+severity: "medium"
+category: "pii"
+jurisdiction: "ru"
+tags: ["pii", "ru", "vehicle", "license-plate"]
+pattern: '[АВЕКМНОРСТУХавекмнорстухABEKMHOPCTYXabekmhopctyx][ ]?\d{3}[ ]?[АВЕКМНОРСТУХавекмнорстухABEKMHOPCTYXabekmhopctyx]{2}[ ]?(?:[1279]\d{2}|0[1-9]|[1-9]\d)'
+max_match_bytes: 15
+boundary: "WordUnicode"
+normalizer: "Raw"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+  - SequenceQuality:
+      min_digits: 5
+      min_letters: 3
+scoring:
+  prior: -1.0
+  report_threshold: 0.70
+  high_recall_threshold: 0.40
+  pattern_llr: 2.0
+  full_cell_llr: 1.5
+  field_weights:
+    vehicle_reg: 4.5
+    plate: 4.0
+    license_plate: 4.5
+    госномер: 4.5
+    грз: 4.5
+    номер_тс: 4.5
+    order_id: -5.0
+  field_token_weights:
+    vehicle: 3.0
+    plate: 3.5
+    госномер: 4.5
+    грз: 4.5
+    авто: 2.5
+    тс: 2.5
+    sku: -5.0
+    part: -4.0
+    model: -4.0
+    serial: -4.0
+    hash: -6.0
+    token: -6.0
+    order: -4.0
+    timestamp: -6.0
+    password: -6.0
+    secret: -6.0
+  context_weights:
+    госномер: 4.0
+    гос. номер: 4.0
+    грз: 4.0
+    номер тс: 3.5
+    автомобиль: 2.5
+    машина: 2.0
+    птс: 2.5
+    стс: 2.5
+    vehicle: 2.5
+    plate: 3.0
+    api_key: -4.0
+    token: -4.0
+    secret: -4.0
+    password: -4.0
+    sku: -4.0
+  left_ctx: 48
+  right_ctx: 24
+mask_default:
+  strategy: "PreserveFormat"
+  keep_first: 1
+  keep_last: 2
+  mask_char: "*"
+tests:
+  tp:
+    - text: "Автомобиль А123ВС77 припаркован у дома"
+    - text: "А123ВС197"
+      field: "plate"
+    - text: "A123BC 777"
+      field: ""
+      medium: "cell"
+  fp:
+    - text: "А000АА00"
+    - text: "А123ВС00"
+    - text: "А123ВС77"
+      field: "sku"
+    - text: "A123BC77"
+      context: "password = A123BC77"

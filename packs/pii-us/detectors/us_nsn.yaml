@@ -1,0 +1,70 @@
+key: "us.nsn"
+version: "1.0.0"
+severity: "medium"
+category: "pii"
+jurisdiction: "us"
+tags: ["pii", "us", "nsn", "nato", "defense"]
+pattern: '\d{4}-\d{2}-\d{3}-\d{4}'
+max_match_bytes: 16
+boundary: "Digit"
+normalizer: "DigitsOnly"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+  - SequenceQuality:
+      min_unique_chars: 3
+      max_zero_ratio_bp: 7000
+scoring:
+  prior: -2.8
+  report_threshold: 0.70
+  high_recall_threshold: 0.45
+  pattern_llr: 0.5
+  full_cell_llr: 1.0
+  field_weights:
+    nsn: 5.5
+    stock_number: 5.5
+    nato_stock_number: 5.5
+    niin: 4.5
+    order_id: -5.0
+    created_at: -6.0
+  field_token_weights:
+    nsn: 5.5
+    stock: 3.5
+    nato: 4.0
+    niin: 4.5
+    fsc: 3.0
+    price: -6.0
+    amount: -6.0
+    timestamp: -6.0
+    created: -4.0
+    order: -4.0
+    sku: -5.0
+    id: -2.5
+  context_weights:
+    nsn: 5.0
+    national stock number: 5.5
+    nato stock number: 5.5
+    stock number: 4.5
+    niin: 4.0
+    api_key: -4.0
+    token: -4.0
+    secret: -4.0
+  left_ctx: 48
+  right_ctx: 24
+mask_default:
+  strategy: "PreserveFormat"
+  keep_first: 4
+  keep_last: 4
+  mask_char: "*"
+tests:
+  tp:
+    - text: "NSN: 5305-01-234-5678"
+      context: "NSN"
+    - text: "5305-01-234-5678"
+      field: "stock_number"
+  fp:
+    - text: "0000-00-000-0000"
+    - text: "5305-01-234-5678"
+      medium: "text"
+    - text: "5305-01-234-5678"
+      field: "order_timestamp"

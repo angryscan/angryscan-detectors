@@ -1,0 +1,78 @@
+key: "ru.legal_entity_name"
+version: "1.0.0"
+severity: "low"
+category: "pii"
+jurisdiction: "ru"
+tags: ["pii", "ru", "legal-entity", "organization"]
+pattern: '(?:ООО|ПАО|АО|ЗАО|ОАО|НКО|ФГУП|МУП|ГБУ|ТСЖ|СНТ|ИП)[ \t]{1,4}(?:«[^«»\r\n]{2,120}»|"[^"\r\n]{2,120}"|\x27[^\x27\r\n]{2,120}\x27|[А-ЯЁA-Z][А-ЯЁа-яёA-Za-z0-9-]{1,40}(?:[ \t]{1,3}(?:[А-ЯЁA-Z][А-ЯЁа-яёA-Za-z0-9-]{0,40}|[А-ЯЁ]\.)){0,4})'
+max_match_bytes: 512
+boundary: "WordUnicode"
+normalizer: "TrimWhitespace"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+  - TokenStats:
+      min_tokens: 2
+      max_tokens: 8
+      min_unique_tokens: 2
+recognizer:
+  kind: "prefix_anchored"
+  prefixes: ["ООО", "ПАО", "АО", "ЗАО", "ОАО", "НКО", "ФГУП", "МУП", "ГБУ", "ТСЖ", "СНТ", "ИП"]
+  case_insensitive: false
+scoring:
+  prior: -0.5
+  report_threshold: 0.70
+  high_recall_threshold: 0.45
+  pattern_llr: 2.5
+  full_cell_llr: 1.5
+  field_weights:
+    legal_entity_name: 4.0
+    company: 3.5
+    organization: 3.5
+    организация: 3.5
+    наименование_юл: 4.0
+    контрагент: 3.5
+  field_token_weights:
+    company: 3.0
+    organization: 3.0
+    организация: 3.0
+    контрагент: 3.0
+    юл: 3.0
+    url: -4.0
+    path: -4.0
+    timestamp: -6.0
+  context_weights:
+    организация: 2.0
+    юрлицо: 2.5
+    контрагент: 2.0
+    наименование: 2.0
+    инн: 1.5
+    огрн: 1.5
+    компания: 1.5
+  left_ctx: 48
+  right_ctx: 24
+mask_default:
+  strategy: "KeepFirst"
+  keep_first: 4
+  keep_last: 0
+  mask_char: "*"
+tests:
+  tp:
+    - text: "Договор с ООО «Ромашка» заключен"
+    - text: 'ООО "Вектор Плюс" ИНН 7707083893'
+    - text: "АО 'Техносервис'"
+      field: "company"
+    - text: "ПАО Сбербанк"
+      field: ""
+      medium: "cell"
+    - text: "ПАО Сбербанк. Вчера подписали договор"
+      field: ""
+      medium: "text"
+    - text: "ПАО Сбербанк выдал кредит клиенту"
+      field: ""
+      medium: "text"
+    - text: "ИП Иванов Иван Иванович"
+  fp:
+    - text: "ООО «»"
+    - text: "ип адрес 192.168.1.1"
+    - text: "АО"

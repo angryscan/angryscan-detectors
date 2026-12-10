@@ -1,0 +1,44 @@
+key: "crypto.wallet.ltc_legacy"
+version: "1.0.0"
+severity: "high"
+category: "crypto"
+jurisdiction: "global"
+tags: ["crypto", "litecoin", "wallet"]
+pattern: '[LM][1-9A-HJ-NP-Za-km-z]{26,34}'
+max_match_bytes: 35
+boundary: "Alnum"
+normalizer: "Raw"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+  - "Base58Check"
+scoring:
+  prior: -0.5
+  report_threshold: 0.70
+  high_recall_threshold: 0.45
+  pattern_llr: 2.5
+  full_cell_llr: 1.5
+  field_weights:
+    ltc_address: 3.5
+    litecoin_address: 3.5
+    wallet: 2.5
+  context_weights:
+    ltc: 2.0
+    litecoin: 2.0
+    wallet: 1.5
+  left_ctx: 48
+  right_ctx: 32
+mask_default:
+  strategy: "PreserveFormat"
+  keep_first: 5
+  keep_last: 4
+  mask_char: "*"
+tests:
+  tp:
+    - text: "LTC: LKKHMBjCU89fyFNgSRprDoD8Jb25N8uWvd"
+      context: "LTC"
+    - text: "M7zVKQKmtV5Rc7erVGVVC3khZbXxsS5HEX"
+      field: "ltc_address"
+  fp:
+    - text: "LKKHMBjCU89fyFNgSRprDoD8Jb25N8uWve"
+    - text: "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"

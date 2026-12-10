@@ -22,10 +22,33 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: angryscan
+      - name: Build angryscan CLI
+        run: cargo build --manifest-path angryscan/Cargo.toml -p ads-cli
       - name: Validate detector specifications
         run: |
-          if [ -z "$(find angryscan-detectors/detectors \( -name '*.yaml' -o -name '*.yml' \) -print -quit)" ]; then
-            echo "Error: no detector YAML files found in angryscan-detectors/detectors" >&2
+          set -euo pipefail
+          if [ -z "$(find angryscan-detectors/packs/*/detectors \( -name '*.yaml' -o -name '*.yml' \) -print -quit)" ]; then
+            echo "Error: no detector YAML files found in angryscan-detectors/packs/*/detectors" >&2
             exit 1
           fi
-          cargo run --manifest-path angryscan/Cargo.toml -p ads-pack --features compiler --bin ads-pack-dev -- validate --dir angryscan-detectors
+          angryscan/target/debug/angryscan pack validate --dir angryscan-detectors/packs
+      - name: Build signed .adspack bundles and run quality corpus
+        run: |
+          set -euo pipefail
+          TMP_PACKS=$(mktemp -d)
+          trap 'rm -rf "$TMP_PACKS"' EXIT
+          angryscan/target/debug/angryscan pack keygen \
+            --signing-key-out "$TMP_PACKS/ci.key" \
+            --pubkey-out "$TMP_PACKS/ci.pub"
+          for manifest in angryscan-detectors/packs/*/pack.toml; do
+            pack_dir="$(dirname "$manifest")"
+            name="$(basename "$pack_dir")"
+            angryscan/target/debug/angryscan pack build \
+              --dir "$pack_dir" \
+              --out "$TMP_PACKS/$name.adspack" \
+              --signing-key "$TMP_PACKS/ci.key"
+          done
+          angryscan/target/debug/angryscan pack test \
+            --packs "$TMP_PACKS"/*.adspack \
+            --pubkey "$TMP_PACKS/ci.pub" \
+            --corpus angryscan-detectors/corpus

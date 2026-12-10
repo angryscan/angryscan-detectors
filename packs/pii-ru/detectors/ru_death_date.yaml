@@ -1,0 +1,83 @@
+key: "ru.death_date"
+version: "1.0.0"
+severity: "medium"
+category: "pii"
+jurisdiction: "ru"
+tags: ["pii", "ru", "death-date", "date"]
+pattern: '(?:(?:[12]\d|3[01]|0?[1-9])[./-](?:1[0-2]|0?[1-9])[./-](?:19|20)\d{2}|(?:19|20)\d{2}[./-](?:1[0-2]|0?[1-9])[./-](?:[12]\d|3[01]|0?[1-9]))'
+max_match_bytes: 10
+boundary: "Digit"
+normalizer: "Raw"
+normalizer_version: 1
+validators:
+  - AnyOf:
+      validators:
+        - CalendarDateRange:
+            selector:
+              mode: "full"
+            format: "dmy"
+            min_year: 1900
+            max_year: 2026
+        - CalendarDateRange:
+            selector:
+              mode: "full"
+            format: "ymd"
+            min_year: 1900
+            max_year: 2026
+scoring:
+  prior: -4.5
+  report_threshold: 0.70
+  high_recall_threshold: 0.50
+  pattern_llr: 0.0
+  full_cell_llr: 0.0
+  field_weights:
+    death_date: 6.0
+    date_of_death: 6.0
+    дата_смерти: 6.0
+    order_id: -5.0
+    created_at: -6.0
+  field_token_weights:
+    death: 5.5
+    смерти: 6.0
+    кончины: 6.0
+    умер: 5.5
+    birth: -6.0
+    рождения: -6.0
+    dob: -6.0
+    created: -6.0
+    timestamp: -6.0
+    order: -5.0
+  context_weights:
+    дата смерти: 6.0
+    дата кончины: 6.0
+    умер: 5.8
+    умерла: 5.8
+    скончался: 5.8
+    скончалась: 5.8
+    death_date: 6.0
+    date of death: 6.0
+    дата рождения: -6.0
+    родился: -6.0
+    birth_date: -6.0
+    dob: -6.0
+  left_ctx: 48
+  right_ctx: 24
+mask_default:
+  strategy: "PreserveFormat"
+  keep_first: 0
+  keep_last: 4
+  mask_char: "*"
+tests:
+  tp:
+    - text: "Дата смерти: 12.03.2021"
+      context: "Дата смерти"
+    - text: "2020-09-14"
+      field: "death_date"
+    - text: "Скончался 01.12.2019"
+      context: "Скончался"
+  fp:
+    - text: "31.04.2021"
+    - text: "Счет выставлен 12.03.2021"
+      medium: "text"
+    - text: "Дата рождения: 12.03.1980"
+      context: "Дата рождения"

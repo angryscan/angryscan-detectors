@@ -1,0 +1,109 @@
+key: "finance.lei"
+version: "1.0.0"
+severity: "medium"
+category: "finance"
+jurisdiction: "global"
+tags: ["finance", "lei", "iso17442"]
+pattern: '[0-9A-Z]{18}\d{2}'
+max_match_bytes: 20
+boundary: "Alnum"
+normalizer: "Raw"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+  - SequenceQuality:
+      min_unique_chars: 4
+      min_digits: 2
+  - Iso7064Mod97:
+      rotate_prefix: 0
+      expected_rem: 1
+scoring:
+  prior: -2.0
+  report_threshold: 0.70
+  high_recall_threshold: 0.35
+  pattern_llr: 1.5
+  full_cell_llr: 2.0
+  field_weights:
+    lei: 4.5
+    legal_entity_identifier: 4.5
+    lei_code: 4.5
+    код_lei: 4.5
+    order_id: -5.0
+  field_token_weights:
+    lei: 4.5
+    entity: 1.5
+    hash: -6.0
+    sha: -6.0
+    token: -6.0
+    secret: -6.0
+    price: -6.0
+    amount: -6.0
+    timestamp: -6.0
+    order: -4.0
+    id: -3.0
+    aws: -6.0
+    key: -5.0
+    account: -5.0
+    bank: -4.0
+    settlement: -5.0
+    счет: -5.0
+    счёт: -5.0
+    лицевой: -5.0
+    расчетный: -5.0
+    расчётный: -5.0
+    sberbook: -5.0
+    сберкнижка: -5.0
+    сберкнижки: -5.0
+  context_weights:
+    lei: 3.5
+    legal entity identifier: 3.5
+    код lei: 3.5
+    эмитент: 1.5
+    aws: -4.0
+    access_key: -4.0
+    aws_access_key_id: -4.0
+    token: -3.0
+    secret: -3.0
+    лицевой счет: -4.0
+    лицевой счёт: -4.0
+    расчетный счет: -4.0
+    расчётный счёт: -4.0
+    р/с: -4.0
+    сберкнижка: -4.0
+    сберкнижки: -4.0
+  left_ctx: 64
+  right_ctx: 48
+mask_default:
+  strategy: "PreserveFormat"
+  keep_first: 4
+  keep_last: 2
+  mask_char: "*"
+tests:
+  tp:
+    - text: "LEI: 5493006MHB84DD0ZWV18"
+      context: "LEI"
+    - text: "7ZW8QJWVPR4P1J1KQY45"
+      field: "lei"
+    - text: "5493006MHB84DD0ZWV18"
+      field: ""
+      medium: "cell"
+    - text: "5493006MHB84DD0ZWV18"
+      medium: "text"
+      profile: "high_recall"
+  fp:
+    - text: "5493006MHB84DD0ZWV19"
+    - text: "5493006MHB84DD0ZWVAM"
+    - text: "INTERNALCONFIGURATION"
+    - text: "5493006MHB84DD0ZWV18"
+      medium: "text"
+    - text: "5493006MHB84DD0ZWV18"
+      field: "order_id"
+    - text: "aws_access_key_id = AKIA4K9M2N7P5Q8R3T04"
+      context: "aws_access_key_id"
+      profile: "high_recall"
+    - text: "40702810900000123447"
+      field: "settlement_account"
+    - text: "AKIA4K9M2N7P5Q8R3T04"
+      field: "aws_access_key"
+    - text: "42301810000001234549"
+      field: "номер_сберкнижки"

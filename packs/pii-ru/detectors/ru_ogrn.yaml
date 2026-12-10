@@ -1,0 +1,80 @@
+key: "ru.ogrn"
+version: "1.0.0"
+severity: "medium"
+category: "pii"
+jurisdiction: "ru"
+tags: ["pii", "ru", "ogrn", "legal-entity"]
+pattern: '[125]\d{12}'
+max_match_bytes: 13
+boundary: "Digit"
+normalizer: "DigitsOnly"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+  - WeightedMod:
+      weights: [10, 1, 10, 1, 10, 1, 10, 1, 10, 1, 10, 1]
+      modulus: 11
+      secondary_mod: 10
+      check_digit_index: 12
+scoring:
+  prior: -2.0
+  report_threshold: 0.70
+  high_recall_threshold: 0.35
+  pattern_llr: 1.5
+  full_cell_llr: 3.0
+  field_weights:
+    ogrn: 4.5
+    огрн: 4.5
+    ogrn_number: 4.5
+    order_id: -5.0
+    created_at: -6.0
+  field_token_weights:
+    ogrn: 4.5
+    огрн: 4.5
+    price: -6.0
+    amount: -6.0
+    timestamp: -6.0
+    created: -4.0
+    order: -4.0
+    sku: -5.0
+    id: -3.5
+  context_weights:
+    огрн: 4.0
+    ogrn: 4.0
+    государственный регистрационный номер: 3.5
+    юрлицо: 2.0
+    инн: 1.5
+    кпп: 1.5
+    реквизиты: 1.5
+    поставщик: 1.5
+    организация: 1.5
+    api_key: -4.0
+    token: -4.0
+    secret: -4.0
+    password: -4.0
+  left_ctx: 80
+  right_ctx: 24
+mask_default:
+  strategy: "PreserveFormat"
+  keep_first: 3
+  keep_last: 2
+  mask_char: "*"
+tests:
+  tp:
+    - text: "ОГРН: 1027700132195"
+      context: "ОГРН"
+    - text: "5077746891239"
+      field: "ogrn"
+    - text: "1027700132195"
+      field: ""
+      medium: "cell"
+    - text: "1027700132195"
+      medium: "text"
+      profile: "high_recall"
+  fp:
+    - text: "1027700132190"
+    - text: "9027700132195"
+    - text: "1027700132195"
+      medium: "text"
+    - text: "1027700132195"
+      field: "order_timestamp"

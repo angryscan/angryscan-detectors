@@ -1,0 +1,113 @@
+key: "us.npi"
+version: "1.0.0"
+severity: "high"
+category: "pii"
+jurisdiction: "us"
+tags: ["pii", "us", "npi", "healthcare"]
+pattern: '[12]\d{9}'
+max_match_bytes: 10
+boundary: "Digit"
+normalizer: "DigitsOnly"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+  - LuhnMod10:
+      prefix: "80840"
+scoring:
+  prior: -2.0
+  report_threshold: 0.70
+  high_recall_threshold: 0.35
+  pattern_llr: 1.5
+  full_cell_llr: 3.0
+  field_weights:
+    npi: 5.0
+    npi_number: 5.0
+    provider_id: 4.5
+    order_id: -5.0
+    created_at: -6.0
+  field_token_weights:
+    npi: 5.0
+    provider: 3.5
+    cms: 3.0
+    medicare: 3.0
+    healthcare: 2.5
+    physician: 3.0
+    price: -6.0
+    amount: -6.0
+    timestamp: -6.0
+    created: -4.0
+    order: -4.0
+    sku: -5.0
+    phone: -5.0
+    inn: -5.0
+    id: -3.5
+    dod: -6.0
+    edipi: -6.0
+    deers: -5.0
+    cac: -5.0
+    mobile: -5.0
+    telephone: -5.0
+    tel: -5.0
+    cell: -5.0
+    fax: -5.0
+    passport: -6.0
+    паспорт: -6.0
+    паспорта: -6.0
+    driver: -6.0
+    license: -6.0
+    водительское: -6.0
+    ву: -6.0
+  context_weights:
+    npi: 4.5
+    national provider: 4.5
+    provider: 3.0
+    medicare: 3.0
+    cms: 2.5
+    healthcare: 2.0
+    api_key: -4.0
+    token: -4.0
+    secret: -4.0
+    password: -4.0
+    dod: -4.0
+    edipi: -4.0
+    deers: -4.0
+    department of defense: -4.0
+    phone: -4.0
+    mobile: -4.0
+    tel: -4.0
+    passport: -4.0
+    паспорт: -4.0
+    inn: -4.0
+    инн: -4.0
+  left_ctx: 48
+  right_ctx: 24
+mask_default:
+  strategy: "PreserveFormat"
+  keep_first: 2
+  keep_last: 2
+  mask_char: "*"
+tests:
+  tp:
+    - text: "NPI: 1487654323"
+      context: "NPI"
+    - text: "2156789010"
+      field: "npi"
+    - text: "1487654323"
+      field: ""
+      medium: "cell"
+    - text: "1487654323"
+      medium: "text"
+      profile: "high_recall"
+  fp:
+    - text: "1487654320"
+    - text: "3487654323"
+    - text: "1487654323"
+      medium: "text"
+    - text: "1487654323"
+      field: "order_timestamp"
+    - text: "1482930579"
+      field: "edipi"
+    - text: "2125550196"
+      field: "mobile"
+    - text: "2482930080"
+      field: "серия_номер_паспорта"

@@ -1,0 +1,80 @@
+key: "it.hash.md5"
+version: "1.0.0"
+severity: "low"
+category: "it"
+jurisdiction: "global"
+tags: ["hash", "md5"]
+pattern: '[0-9A-Fa-f]{32}'
+max_match_bytes: 32
+boundary: "Alnum"
+normalizer: "AsciiLower"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+  - SequenceQuality:
+      min_unique_chars: 6
+      max_zero_ratio_bp: 5000
+      reject_periodic_max_period: 4
+      reject_palindrome: true
+      min_digits: 1
+      min_letters: 1
+scoring:
+  prior: -3.0
+  report_threshold: 0.70
+  high_recall_threshold: 0.15
+  pattern_llr: 1.5
+  full_cell_llr: 2.5
+  field_weights:
+    md5: 4.5
+    md5_hash: 4.5
+    file_md5: 4.5
+    hash: 3.5
+    checksum: 3.5
+    digest: 3.5
+    order_id: -5.0
+  field_token_weights:
+    md5: 4.5
+    hash: 3.5
+    checksum: 3.5
+    digest: 3.5
+    trace: -5.0
+    span: -5.0
+    request: -4.0
+    session: -4.0
+    correlation: -4.0
+    uuid: -5.0
+    guid: -5.0
+    id: -3.0
+    order: -4.0
+    timestamp: -6.0
+  context_weights:
+    md5: 4.0
+    hash: 3.0
+    checksum: 3.0
+    digest: 3.0
+    хеш: 3.0
+    хэш: 3.0
+    контрольная сумма: 3.5
+  left_ctx: 48
+  right_ctx: 32
+mask_default:
+  strategy: "PreserveFormat"
+  keep_first: 4
+  keep_last: 4
+  mask_char: "*"
+tests:
+  tp:
+    - text: "md5: d41d8cd98f00b204e9800998ecf8427e"
+      context: "md5"
+    - text: "9e107d9d372bb6826bd81d3542a419d6"
+      field: "md5"
+    - text: "d41d8cd98f00b204e9800998ecf8427e"
+      field: ""
+      medium: "cell"
+  fp:
+    - text: "00000000000000000000000000000000"
+    - text: "12345678901234567890123456789012"
+    - text: "d41d8cd98f00b204e9800998ecf8427e"
+      medium: "text"
+    - text: "d41d8cd98f00b204e9800998ecf8427e"
+      field: "trace_id"

@@ -1,0 +1,82 @@
+key: "cn.rin"
+version: "1.0.0"
+severity: "critical"
+category: "pii"
+jurisdiction: "cn"
+tags: ["pii", "china", "rin", "national-id"]
+pattern: '[1-8]\d{5}(?:19|20)\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])\d{3}[0-9Xx]'
+max_match_bytes: 18
+boundary: "Alnum"
+normalizer: "Raw"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+  - CalendarDateRange:
+      selector:
+        mode: "slice"
+        start: 6
+        end: 14
+      format: "ymd"
+      min_year: 1900
+      max_year: 2026
+  - WeightedMod:
+      weights: [7, 9, 10, 5, 8, 4, 2, 1, 6, 3, 7, 9, 10, 5, 8, 4, 2]
+      modulus: 11
+      check_digit_index: 17
+      check_alphabet: "10X98765432"
+scoring:
+  prior: -0.5
+  report_threshold: 0.70
+  high_recall_threshold: 0.45
+  pattern_llr: 2.5
+  full_cell_llr: 1.5
+  field_weights:
+    rin: 4.0
+    cn_rin: 4.5
+    resident_id: 4.0
+    national_id: 3.5
+    id_number: 3.0
+    order_id: -5.0
+    created_at: -6.0
+  field_token_weights:
+    rin: 4.0
+    resident: 2.5
+    price: -6.0
+    amount: -6.0
+    timestamp: -6.0
+    created: -4.0
+    order: -4.0
+    sku: -5.0
+    id: -2.0
+  context_weights:
+    rin: 3.5
+    chinese id: 3.5
+    resident id: 3.5
+    tin china: 3.5
+    китайский идентификационный номер: 3.5
+    身份证: 3.5
+    api_key: -4.0
+    token: -4.0
+    secret: -4.0
+    password: -4.0
+  left_ctx: 80
+  right_ctx: 32
+mask_default:
+  strategy: "PreserveFormat"
+  keep_first: 4
+  keep_last: 2
+  mask_char: "*"
+tests:
+  tp:
+    - text: "Chinese ID: 110105199003070017"
+      context: "Chinese ID"
+    - text: "11010519900307005X"
+      field: ""
+      medium: "cell"
+    - text: "Resident ID 11010519900307005x verified"
+  fp:
+    - text: "11010519900307001X"
+    - text: "110105200002300015"
+    - text: "110105199003070018"
+    - text: "110105199003070017"
+      field: "order_timestamp"

@@ -1,0 +1,75 @@
+key: "us.itin"
+version: "1.0.0"
+severity: "high"
+category: "pii"
+jurisdiction: "us"
+tags: ["pii", "us", "itin", "tax"]
+pattern: '9\d{2}[- ]?(?:5\d|6[0-5]|7\d|8[0-8]|9[0-24-9])[- ]?\d{4}'
+max_match_bytes: 11
+boundary:
+  left:
+    CustomClass: "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-"
+  right:
+    CustomClass: "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-"
+normalizer: "DigitsOnly"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+scoring:
+  prior: -3.2
+  report_threshold: 0.70
+  high_recall_threshold: 0.45
+  pattern_llr: 0.5
+  full_cell_llr: 0.5
+  field_weights:
+    itin: 5.5
+    tax_id: 4.5
+    irs_itin: 5.5
+    order_id: -5.0
+    created_at: -6.0
+  field_token_weights:
+    itin: 5.5
+    tax: 3.5
+    taxpayer: 4.0
+    irs: 3.5
+    price: -6.0
+    amount: -6.0
+    timestamp: -6.0
+    created: -4.0
+    order: -4.0
+    sku: -5.0
+    phone: -5.0
+    id: -3.0
+  context_weights:
+    itin: 5.0
+    individual taxpayer: 5.0
+    taxpayer: 4.0
+    tax id: 4.5
+    tax: 3.5
+    irs: 3.5
+    phone: -4.0
+    tel: -4.0
+    api_key: -4.0
+    token: -4.0
+    secret: -4.0
+  left_ctx: 48
+  right_ctx: 24
+mask_default:
+  strategy: "PreserveFormat"
+  keep_first: 0
+  keep_last: 4
+  mask_char: "*"
+tests:
+  tp:
+    - text: "ITIN: 912-74-5821"
+      context: "ITIN"
+    - text: "912-83-4019"
+      field: "tax_id"
+    - text: "912745821"
+      field: "itin"
+  fp:
+    - text: "912-69-5821"
+    - text: "912-74-5821"
+      medium: "text"
+    - text: "912-74-5821"
+      field: "order_timestamp"

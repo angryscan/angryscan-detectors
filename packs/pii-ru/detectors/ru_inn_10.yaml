@@ -1,0 +1,129 @@
+key: "ru.inn.10"
+version: "1.0.0"
+severity: "high"
+category: "pii"
+jurisdiction: "ru"
+tags: ["pii", "ru", "inn", "tax", "legal-entity"]
+pattern: '\d{10}'
+max_match_bytes: 10
+boundary: "Digit"
+normalizer: "DigitsOnly"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+  - WeightedMod:
+      weights: [2, 4, 10, 3, 5, 9, 4, 6, 8]
+      modulus: 11
+      secondary_mod: 10
+      check_digit_index: 9
+scoring:
+  prior: -2.0
+  report_threshold: 0.70
+  high_recall_threshold: 0.35
+  pattern_llr: 1.5
+  full_cell_llr: 3.0
+  field_weights:
+    inn: 4.5
+    инн: 4.5
+    inn_ul: 4.5
+    tax_id: 3.5
+    order_id: -5.0
+    created_at: -6.0
+  field_token_weights:
+    inn: 4.5
+    инн: 4.5
+    tax: 2.5
+    налог: 2.5
+    price: -6.0
+    amount: -6.0
+    timestamp: -6.0
+    created: -4.0
+    order: -4.0
+    sku: -5.0
+    phone: -5.0
+    id: -3.5
+    passport: -6.0
+    паспорт: -6.0
+    паспорта: -6.0
+    driver: -6.0
+    license: -6.0
+    водительское: -6.0
+    ву: -6.0
+    vu: -6.0
+    dod: -6.0
+    edipi: -6.0
+    deers: -6.0
+    npi: -5.0
+    okpo: -5.0
+    окпо: -5.0
+    mobile: -5.0
+    telephone: -5.0
+    tel: -5.0
+  context_weights:
+    инн: 4.0
+    инном: 4.0
+    инну: 4.0
+    inn: 4.0
+    реквизиты: 1.5
+    налогоплательщик: 2.5
+    кпп: 2.0
+    огрн: 2.0
+    юрлицо: 2.0
+    организация: 1.5
+    окпо: -4.0
+    api_key: -4.0
+    token: -4.0
+    secret: -4.0
+    password: -4.0
+    паспорт: -4.0
+    passport: -4.0
+    водительское: -4.0
+    ву: -4.0
+    driver_license: -4.0
+    driver license: -4.0
+    dod: -4.0
+    edipi: -4.0
+    deers: -4.0
+    department of defense: -4.0
+    npi: -4.0
+    okpo: -4.0
+    телефон: -4.0
+    phone: -4.0
+    tel: -4.0
+  left_ctx: 48
+  right_ctx: 24
+mask_default:
+  strategy: "PreserveFormat"
+  keep_first: 2
+  keep_last: 2
+  mask_char: "*"
+tests:
+  tp:
+    - text: "ИНН: 7707083893"
+      context: "ИНН"
+    - text: "7728168971"
+      field: "inn"
+    - text: "7707083893"
+      field: ""
+      medium: "cell"
+    - text: "7707083893"
+      medium: "text"
+      profile: "high_recall"
+  fp:
+    - text: "7707083890"
+    - text: "0000000000"
+    - text: "7707083893"
+      medium: "text"
+    - text: "7707083893"
+      field: "order_timestamp"
+    - text: "7707083893"
+      field: "item_price"
+    - text: "4512345679"
+      field: "passport"
+    - text: "Паспорт: 4512345679"
+      context: "Паспорт"
+      profile: "high_recall"
+    - text: "2482930080"
+      field: "deers"
+    - text: "2482930080"
+      field: "серия_номер_паспорта"

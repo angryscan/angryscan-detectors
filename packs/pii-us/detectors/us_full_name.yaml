@@ -1,0 +1,106 @@
+key: "us.full_name"
+version: "1.0.0"
+severity: "high"
+category: "pii"
+jurisdiction: "us"
+tags: ["pii", "us", "full-name", "name"]
+pattern: '(?:[A-Z]\.|[A-Z][A-Za-z]{1,23})(?:[ \t\r\n]{0,16}(?:[A-Z]\.|[A-Z][A-Za-z]{1,23})){1,2}'
+max_match_bytes: 104
+boundary: "WordAscii"
+normalizer: "TrimWhitespace"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+  - TokenStats:
+      min_tokens: 2
+      max_tokens: 3
+      min_unique_tokens: 2
+  - AnyOf:
+      validators:
+        - TokenSetCheck:
+            dict_ref: "us_last_names"
+            match_mode: "all"
+            token_indices: [1]
+            case_fold: true
+        - TokenSetCheck:
+            dict_ref: "us_last_names"
+            match_mode: "all"
+            token_indices: [2]
+            case_fold: true
+recognizer:
+  kind: "token_sequence"
+  alphabet: "latin_title"
+  word_counts: [2, 3]
+  min_word_len: 2
+  max_word_len: 24
+  token_rules:
+    - op: "dict"
+      dict_ref: "us_first_names"
+    - op: "any_word"
+    - op: "dict"
+      dict_ref: "us_last_names"
+  stop_dict_ref: "us_stop_words"
+  allow_all_caps: true
+  allow_initials: true
+scoring:
+  prior: -0.5
+  report_threshold: 0.70
+  high_recall_threshold: 0.40
+  pattern_llr: 2.0
+  full_cell_llr: 1.5
+  field_weights:
+    full_name: 4.0
+    name: 3.0
+    customer_name: 4.0
+    employee_name: 4.0
+    first_last_name: 4.0
+    order_id: -5.0
+  field_token_weights:
+    name: 2.5
+    customer: 2.0
+    employee: 2.0
+    person: 2.5
+    company: -4.0
+    organization: -4.0
+    city: -4.0
+    street: -4.0
+    address: -3.5
+    timestamp: -6.0
+    order: -4.0
+    sku: -5.0
+  context_weights:
+    name: 2.0
+    customer: 1.5
+    employee: 1.5
+    contact: 1.5
+    applicant: 2.0
+    patient: 2.0
+    author: 1.5
+    street: -4.0
+    avenue: -4.0
+    server: -4.0
+  left_ctx: 48
+  right_ctx: 24
+mask_default:
+  strategy: "KeepFirst"
+  keep_first: 2
+  keep_last: 0
+  mask_char: "*"
+tests:
+  tp:
+    - text: "Customer: John Smith"
+    - text: "JOHN SMITH"
+      field: "full_name"
+    - text: "John A. Smith"
+    - text: "J. R. Miller"
+    - text: "Alice Johnson"
+      field: ""
+      medium: "cell"
+  fp:
+    - text: "New York"
+    - text: "Los Angeles"
+    - text: "Monday Morning"
+    - text: "Database Server"
+    - text: "John John"
+    - text: "Grant Permission"
+    - text: "Grace Period"

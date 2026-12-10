@@ -1,0 +1,47 @@
+key: "crypto.wallet.btc_bech32"
+version: "1.0.0"
+severity: "high"
+category: "crypto"
+jurisdiction: "global"
+tags: ["crypto", "bitcoin", "bech32", "wallet"]
+pattern: '(?:(?:bc1|tb1)[qpzry9x8gf2tvdw0s3jn54khce6mua7l]{39,59}|(?:BC1|TB1)[QPZRY9X8GF2TVDW0S3JN54KHCE6MUA7L]{39,59})'
+max_match_bytes: 62
+boundary: "Alnum"
+normalizer: "AsciiLower"
+normalizer_version: 1
+validators:
+  - "Bech32"
+recognizer:
+  kind: "prefix_anchored"
+  prefixes: ["bc1", "tb1"]
+  case_insensitive: true
+scoring:
+  prior: -0.5
+  report_threshold: 0.70
+  high_recall_threshold: 0.45
+  pattern_llr: 3.0
+  full_cell_llr: 1.5
+  field_weights:
+    btc_address: 3.5
+    bitcoin_address: 3.5
+    wallet: 2.5
+  context_weights:
+    btc: 2.0
+    bitcoin: 2.0
+    wallet: 1.5
+    bech32: 1.5
+  left_ctx: 48
+  right_ctx: 32
+mask_default:
+  strategy: "PreserveFormat"
+  keep_first: 6
+  keep_last: 4
+  mask_char: "*"
+tests:
+  tp:
+    - text: "send to bc1qqypqxpq9qcrsszg2pvxq6rs0zqg3yyc5fcj4z3"
+    - text: "bc1pqypqxpq9qcrsszg2pvxq6rs0zqg3yyc5z5tpwxqergd3c8g7rusqwk0jyn"
+      field: "btc_address"
+  fp:
+    - text: "bc1qqypqxpq9qcrsszg2pvxq6rs0zqg3yyc5fcj4z4"
+    - text: "BC1qqypqxpq9qcrsszg2pvxq6rs0zqg3yyc5fcj4z3"

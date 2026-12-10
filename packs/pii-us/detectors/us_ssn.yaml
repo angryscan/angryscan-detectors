@@ -1,0 +1,121 @@
+key: "us.ssn"
+version: "1.0.0"
+severity: "critical"
+category: "pii"
+jurisdiction: "us"
+tags: ["pii", "us", "ssn"]
+pattern: '(?:\d{3}-\d{2}-\d{4}|\d{9})'
+max_match_bytes: 11
+boundary:
+  left:
+    CustomClass: "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-"
+  right:
+    CustomClass: "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-"
+normalizer: "DigitsOnly"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+  - NumericRange:
+      selector:
+        mode: "slice"
+        start: 0
+        end: 3
+      min: 1
+      max: 899
+  - NumericRange:
+      selector:
+        mode: "slice"
+        start: 0
+        end: 3
+      min: 666
+      max: 666
+      negate: true
+  - NumericRange:
+      selector:
+        mode: "slice"
+        start: 3
+        end: 5
+      min: 1
+      max: 99
+  - NumericRange:
+      selector:
+        mode: "slice"
+        start: 5
+        end: 9
+      min: 1
+      max: 9999
+scoring:
+  prior: -2.0
+  report_threshold: 0.70
+  high_recall_threshold: 0.35
+  pattern_llr: 1.5
+  full_cell_llr: 2.5
+  field_weights:
+    ssn: 5.0
+    social_security: 5.0
+    ssn_number: 5.0
+    tax_id: 2.5
+    order_id: -5.0
+    created_at: -6.0
+  field_token_weights:
+    ssn: 5.0
+    social: 3.0
+    security: 2.5
+    price: -6.0
+    amount: -6.0
+    timestamp: -6.0
+    created: -4.0
+    order: -4.0
+    sku: -5.0
+    phone: -5.0
+    passport: -6.0
+    dod: -6.0
+    edipi: -6.0
+    rtn: -6.0
+    aba: -6.0
+    routing: -6.0
+    id: -3.5
+  context_weights:
+    ssn: 4.5
+    social security: 5.0
+    ss#: 4.5
+    taxpayer: 2.0
+    passport: -5.0
+    us passport: -5.0
+    dod: -5.0
+    edipi: -5.0
+    rtn: -5.0
+    aba: -5.0
+    api_key: -4.0
+    token: -4.0
+    secret: -4.0
+    password: -4.0
+  left_ctx: 48
+  right_ctx: 24
+mask_default:
+  strategy: "PreserveFormat"
+  keep_first: 0
+  keep_last: 4
+  mask_char: "*"
+tests:
+  tp:
+    - text: "SSN: 412-58-7391"
+      context: "SSN"
+    - text: "412587391"
+      field: "ssn"
+    - text: "742-19-8304"
+      field: ""
+      medium: "cell"
+    - text: "412-58-7391"
+      medium: "text"
+      profile: "high_recall"
+  fp:
+    - text: "000-12-3456"
+    - text: "666-12-3456"
+    - text: "900-12-3456"
+    - text: "412-00-7391"
+    - text: "412-58-0000"
+    - text: "412587391"
+      field: "order_id"
+    - text: "412-58-7391"
+      field: "order_timestamp"

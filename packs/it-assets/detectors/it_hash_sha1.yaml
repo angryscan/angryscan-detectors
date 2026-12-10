@@ -1,0 +1,77 @@
+key: "it.hash.sha1"
+version: "1.0.0"
+severity: "low"
+category: "it"
+jurisdiction: "global"
+tags: ["hash", "sha1"]
+pattern: '[0-9A-Fa-f]{40}'
+max_match_bytes: 40
+boundary: "Alnum"
+normalizer: "AsciiLower"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+  - SequenceQuality:
+      min_unique_chars: 6
+      max_zero_ratio_bp: 5000
+      reject_periodic_max_period: 4
+      reject_palindrome: true
+      min_digits: 1
+      min_letters: 1
+scoring:
+  prior: -2.5
+  report_threshold: 0.70
+  high_recall_threshold: 0.20
+  pattern_llr: 1.5
+  full_cell_llr: 2.5
+  field_weights:
+    sha1: 4.5
+    sha1_hash: 4.5
+    hash: 3.5
+    checksum: 3.5
+    digest: 3.5
+    fingerprint: 3.5
+    order_id: -5.0
+  field_token_weights:
+    sha1: 4.5
+    hash: 3.5
+    checksum: 3.5
+    digest: 3.5
+    commit: -3.5
+    git: -3.5
+    trace: -5.0
+    id: -3.0
+    order: -4.0
+    timestamp: -6.0
+  context_weights:
+    sha1: 4.0
+    sha-1: 4.0
+    hash: 3.0
+    checksum: 3.0
+    digest: 3.0
+    fingerprint: 3.0
+    хеш: 3.0
+    хэш: 3.0
+  left_ctx: 48
+  right_ctx: 32
+mask_default:
+  strategy: "PreserveFormat"
+  keep_first: 4
+  keep_last: 4
+  mask_char: "*"
+tests:
+  tp:
+    - text: "sha1: da39a3ee5e6b4b0d3255bfef95601890afd80709"
+      context: "sha1"
+    - text: "2fd4e1c67a2d28fced849ee1bb76e7391b93eb12"
+      field: "sha1"
+    - text: "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+      field: ""
+      medium: "cell"
+  fp:
+    - text: "0000000000000000000000000000000000000000"
+    - text: "1234567890123456789012345678901234567890"
+    - text: "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+      medium: "text"
+    - text: "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+      field: "git_commit"

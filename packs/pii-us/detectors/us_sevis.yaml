@@ -1,0 +1,69 @@
+key: "us.sevis"
+version: "1.0.0"
+severity: "high"
+category: "pii"
+jurisdiction: "us"
+tags: ["pii", "us", "sevis", "student-visa"]
+pattern: '[N]\d{10}'
+max_match_bytes: 11
+boundary: "Alnum"
+normalizer: "Raw"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+  - SequenceQuality:
+      min_unique_chars: 4
+      max_zero_ratio_bp: 7500
+scoring:
+  prior: -3.2
+  report_threshold: 0.70
+  high_recall_threshold: 0.45
+  pattern_llr: 0.5
+  full_cell_llr: 0.5
+  field_weights:
+    sevis: 5.5
+    sevis_id: 5.5
+    sevis_number: 5.5
+    order_id: -5.0
+    created_at: -6.0
+  field_token_weights:
+    sevis: 5.5
+    i20: 4.0
+    ds2019: 4.0
+    student: 2.5
+    price: -6.0
+    amount: -6.0
+    timestamp: -6.0
+    created: -4.0
+    order: -4.0
+    sku: -5.0
+    id: -2.0
+  context_weights:
+    sevis: 5.0
+    sevis id: 5.5
+    i-20: 4.0
+    ds-2019: 4.0
+    f-1: 2.5
+    j-1: 2.5
+    api_key: -4.0
+    token: -4.0
+    secret: -4.0
+  left_ctx: 48
+  right_ctx: 24
+mask_default:
+  strategy: "PreserveFormat"
+  keep_first: 2
+  keep_last: 2
+  mask_char: "*"
+tests:
+  tp:
+    - text: "SEVIS ID: N0012345678"
+      context: "SEVIS"
+    - text: "N0029481756"
+      field: "sevis_id"
+  fp:
+    - text: "N0000000000"
+    - text: "N0029481756"
+      medium: "text"
+    - text: "N0029481756"
+      field: "order_id"
