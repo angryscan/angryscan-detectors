@@ -1,0 +1,90 @@
+key: "auth.login"
+version: "1.0.0"
+severity: "medium"
+category: "auth"
+jurisdiction: "global"
+tags: ["auth", "credentials", "login"]
+pattern: '[A-Za-z0-9._@-][A-Za-z0-9._@-]{2,63}'
+max_match_bytes: 64
+boundary: "WordAscii"
+normalizer: "Raw"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+  - SecretQuality:
+      min_char_classes: 1
+      reject_placeholders: true
+recognizer:
+  kind: "key_value_assign"
+  keys:
+    - "login"
+    - "username"
+    - "user"
+    - "логин"
+    - "пользователь"
+  operators: [":", "="]
+  allow_quoted: true
+  max_gap_bytes: 16
+  also_cell_only: true
+scoring:
+  prior: -3.5
+  report_threshold: 0.70
+  high_recall_threshold: 0.40
+  pattern_llr: 0.0
+  full_cell_llr: 0.0
+  field_weights:
+    login: 4.5
+    username: 4.5
+    user_login: 4.5
+    user: 4.5
+    логин: 4.5
+    пользователь: 4.5
+    order_id: -5.0
+  field_token_weights:
+    login: 4.5
+    username: 4.5
+    user: 2.0
+    логин: 4.5
+    price: -6.0
+    amount: -6.0
+    timestamp: -6.0
+    order: -4.0
+    id: -3.0
+  context_weights:
+    login: 4.5
+    username: 4.5
+    user: 4.5
+    логин: 4.5
+    пользователь: 4.5
+  peer_detector_weights:
+    auth.password: 4.5
+  left_ctx: 48
+  right_ctx: 16
+mask_default:
+  strategy: "KeepFirst"
+  keep_first: 2
+  keep_last: 0
+  mask_char: "*"
+tests:
+  tp:
+    - text: 'login: "ivan_petrov"'
+    - text: "логин = svc_deploy"
+    - text: "user: alice_ops"
+    - text: "alice_ops"
+      field: "user"
+    - text: "jdoe"
+      field: "username"
+    - text: "alice_ops"
+      field: ""
+      medium: "cell"
+      peers:
+        - name: "password"
+          value: "Tr0ub4dor&3!"
+  fp:
+    - text: "логин для входа в личный кабинет"
+    - text: "login: changeme"
+    - text: "alice_ops"
+      field: "order_id"
+    - text: "alice_ops"
+      field: ""
+      medium: "cell"

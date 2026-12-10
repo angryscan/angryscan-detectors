@@ -1,0 +1,46 @@
+key: "crypto.wallet.ton"
+version: "1.0.0"
+severity: "high"
+category: "crypto"
+jurisdiction: "global"
+tags: ["crypto", "ton", "wallet"]
+pattern: '(?:EQ|UQ|kQ|0Q)[A-Za-z0-9+/_-]{46}'
+max_match_bytes: 48
+boundary: "Alnum"
+normalizer: "Raw"
+normalizer_version: 1
+validators:
+  - Crc16Checksum:
+      variant: "xmodem_base64_ton"
+recognizer:
+  kind: "prefix_anchored"
+  prefixes: ["EQ", "UQ", "kQ", "0Q"]
+scoring:
+  prior: -0.5
+  report_threshold: 0.70
+  high_recall_threshold: 0.45
+  pattern_llr: 3.0
+  full_cell_llr: 1.5
+  field_weights:
+    ton_address: 3.5
+    ton_wallet: 3.5
+    wallet: 2.5
+  context_weights:
+    ton: 2.0
+    toncoin: 2.0
+    wallet: 1.5
+  left_ctx: 48
+  right_ctx: 32
+mask_default:
+  strategy: "PreserveFormat"
+  keep_first: 4
+  keep_last: 4
+  mask_char: "*"
+tests:
+  tp:
+    - text: "TON: EQABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fIP8B"
+    - text: "UQABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fIKLE"
+      field: "ton_address"
+  fp:
+    - text: "EQABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fIP8C"
+    - text: "EQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"

@@ -1,0 +1,60 @@
+key: "pii.email"
+version: "1.0.0"
+severity: "medium"
+category: "pii"
+jurisdiction: "global"
+tags: ["pii", "email", "contact"]
+pattern: '[A-Za-z0-9][A-Za-z0-9._%+-]{0,63}@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?){0,6}\.[A-Za-z]{2,24}'
+max_match_bytes: 537
+boundary: "WordAscii"
+normalizer: "AsciiLower"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+scoring:
+  prior: -0.5
+  report_threshold: 0.70
+  high_recall_threshold: 0.40
+  pattern_llr: 2.5
+  full_cell_llr: 1.5
+  field_weights:
+    email: 3.5
+    e_mail: 3.5
+    mail: 3.0
+    user_email: 3.5
+    contact_email: 3.5
+    почта: 3.5
+  field_token_weights:
+    email: 3.5
+    mail: 2.5
+    contact: 1.0
+    package: -4.0
+    version: -5.0
+    commit: -5.0
+  context_weights:
+    email: 1.5
+    e-mail: 1.5
+    mail: 1.0
+    contact: 1.0
+    почта: 1.5
+  left_ctx: 48
+  right_ctx: 32
+mask_default:
+  strategy: "KeepFirst"
+  keep_first: 2
+  keep_last: 0
+  mask_char: "*"
+tests:
+  tp:
+    - text: "Contact: ivan.petrov@example.com for details"
+    - text: "user+alerts@sub.corp.local"
+      field: "email"
+    - text: "alex@domain.org"
+      field: ""
+      medium: "cell"
+  fp:
+    - text: "admin@localhost"
+    - text: "release@1.2.3"
+    - text: "invalid@.example.com"
+    - text: "ivan.petrov@example.com"
+      field: "git_commit"

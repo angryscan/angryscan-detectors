@@ -1,0 +1,44 @@
+key: "crypto.wallet.xrp"
+version: "1.0.0"
+severity: "high"
+category: "crypto"
+jurisdiction: "global"
+tags: ["crypto", "ripple", "xrp", "wallet"]
+pattern: 'r[rpshnaf39wBUDNEGHJKLM4PQRST7VWXYZ2bcdeCg65jkm8oFqi1tuvAxyz]{24,34}'
+max_match_bytes: 35
+boundary: "Alnum"
+normalizer: "Raw"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+  - Base58Check:
+      alphabet: "ripple"
+scoring:
+  prior: -0.5
+  report_threshold: 0.70
+  high_recall_threshold: 0.45
+  pattern_llr: 2.5
+  full_cell_llr: 1.5
+  field_weights:
+    xrp_address: 3.5
+    ripple_address: 3.5
+    wallet: 2.5
+  context_weights:
+    xrp: 2.0
+    ripple: 2.0
+    wallet: 1.5
+  left_ctx: 48
+  right_ctx: 32
+mask_default:
+  strategy: "PreserveFormat"
+  keep_first: 5
+  keep_last: 4
+  mask_char: "*"
+tests:
+  tp:
+    - text: "XRP: raLnyR4PTuc5SgXGHqYA894a4eoKqoFwu"
+    - text: "raLnyR4PTuc5SgXGHqYA894a4eoKqoFwu"
+      field: "xrp_address"
+  fp:
+    - text: "raLnyR4PTuc5SgXGHqYA894a4eoKqoFwv"
+    - text: "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr"

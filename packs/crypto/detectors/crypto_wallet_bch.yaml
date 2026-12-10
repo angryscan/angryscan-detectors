@@ -1,0 +1,45 @@
+key: "crypto.wallet.bch"
+version: "1.0.0"
+severity: "high"
+category: "crypto"
+jurisdiction: "global"
+tags: ["crypto", "bitcoin-cash", "cashaddr", "wallet"]
+pattern: '(?:(?:bitcoincash:)?[qp][qpzry9x8gf2tvdw0s3jn54khce6mua7l]{41}|(?:BITCOINCASH:)?[QP][QPZRY9X8GF2TVDW0S3JN54KHCE6MUA7L]{41})'
+max_match_bytes: 54
+boundary:
+  left:
+    CustomClass: "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz:"
+  right: "Alnum"
+normalizer: "AsciiLower"
+normalizer_version: 1
+validators:
+  - CashAddrChecksum:
+      default_prefix: "bitcoincash"
+scoring:
+  prior: -0.5
+  report_threshold: 0.70
+  high_recall_threshold: 0.45
+  pattern_llr: 3.0
+  full_cell_llr: 1.5
+  field_weights:
+    bch_address: 3.5
+    wallet: 2.5
+  context_weights:
+    bch: 2.0
+    bitcoincash: 2.0
+    wallet: 1.5
+  left_ctx: 48
+  right_ctx: 32
+mask_default:
+  strategy: "PreserveFormat"
+  keep_first: 8
+  keep_last: 4
+  mask_char: "*"
+tests:
+  tp:
+    - text: "BCH: bitcoincash:qqqsyqcyq5rqwzqfpg9scrgwpugpzysnzstne440kw"
+    - text: "qqqsyqcyq5rqwzqfpg9scrgwpugpzysnzstne440kw"
+      field: "bch_address"
+  fp:
+    - text: "bitcoincash:qqqsyqcyq5rqwzqfpg9scrgwpugpzysnzstne440kx"
+    - text: "Bitcoincash:qqqsyqcyq5rqwzqfpg9scrgwpugpzysnzstne440kw"

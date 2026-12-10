@@ -1,0 +1,86 @@
+key: "card.pan"
+version: "1.0.0"
+severity: "critical"
+category: "finance"
+jurisdiction: "global"
+tags: ["payment", "pci-dss", "card"]
+pattern: '(?:\d{4}[ -]?\d{4}[ -]?\d{4}[ -]?\d{4}(?:[ -]?\d{1,3})?|\d{4}[ -]?\d{6}[ -]?\d{5}|\d{13,19})'
+max_match_bytes: 23
+boundary: "Digit"
+normalizer: "DigitsOnly"
+normalizer_version: 1
+validators:
+  - "NotDegenerate"
+  - BinTableLookup:
+      dict_ref: "card_bins"
+      prefix_lens: [4, 6, 8]
+  - "Luhn"
+scoring:
+  prior: -0.5
+  report_threshold: 0.70
+  high_recall_threshold: 0.45
+  pattern_llr: 2.0
+  full_cell_llr: 1.5
+  field_weights:
+    pan: 3.5
+    card: 3.0
+    card_number: 3.5
+    card_pan: 3.5
+    cc_number: 3.5
+    номер_карты: 3.5
+    карта: 3.0
+    order_id: -5.0
+  field_token_weights:
+    pan: 3.5
+    card: 3.0
+    cc: 2.0
+    visa: 2.0
+    mastercard: 2.0
+    mir: 2.0
+    price: -6.0
+    amount: -6.0
+    sum: -5.0
+    total: -5.0
+    timestamp: -6.0
+    order: -2.5
+    id: -3.5
+    sku: -5.0
+  context_weights:
+    card: 1.5
+    pan: 1.5
+    card number: 2.0
+    credit card: 2.0
+    debit card: 2.0
+    visa: 1.0
+    mastercard: 1.0
+    mir: 1.0
+    карта: 1.5
+    номер карты: 2.0
+    мир: 1.0
+  left_ctx: 64
+  right_ctx: 64
+mask_default:
+  strategy: "PreserveFormat"
+  keep_first: 4
+  keep_last: 4
+  mask_char: "*"
+tests:
+  tp:
+    - text: "card 4276 3800 1234 5679"
+      context: "card"
+    - text: "4276-3800-1234-5679"
+      field: "pan"
+    - text: "378282246310005"
+      field: ""
+      medium: "cell"
+    - text: "Оплата по карте 5100001234567895 выполнена"
+    - text: "card 4509 1234 5678 9013"
+      context: "card"
+  fp:
+    - text: "4276 3800 1234 5670"
+    - text: "1234 5678 9012 3452"
+    - text: "0000 0000 0000 0000"
+    - text: "4276 3800 1234 5679"
+      field: "order_timestamp"
+    - text: "4276 3800 1234 5679"
+      field: "item_price"
