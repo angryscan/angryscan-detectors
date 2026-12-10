@@ -6,7 +6,7 @@ jurisdiction: "global"
 tags: ["payment", "pci-dss", "cvv"]
 pattern: '\d{3,4}'
 max_match_bytes: 4
-boundary: "Digit"
+boundary: "Alnum"
 normalizer: "DigitsOnly"
 normalizer_version: 1
 validators: []
@@ -61,10 +61,23 @@ scoring:
     card verification: 6.0
     код безопасности: 6.0
     код проверки: 6.0
+    цвс: 6.0
+    цвв: 6.0
+    свс: 6.0
+    свв: 6.0
+    код с оборота: 6.0
+    код на обороте: 6.0
+    suite: -4.5
+    apt: -4.5
+    room: -4.5
+    office: -4.5
+    street: -4.0
+    zip: -4.0
+    postal: -4.0
   peer_detector_weights:
     card.pan: 6.0
-  left_ctx: 32
-  right_ctx: 16
+  left_ctx: 36
+  right_ctx: 10
 mask_default:
   strategy: "Redact"
   keep_first: 0
@@ -78,6 +91,16 @@ tests:
       field: "cvv"
     - text: "CAV2: 742"
       context: "CAV2"
+    - text: "цвс 774"
+      context: "цвс"
+    - text: "код с оборота 774"
+      medium: "text"
+    - text: "код на обороте: 774"
+      medium: "text"
+    - text: "код безопасности: 742"
+      medium: "text"
+    - text: "код проверки: 742"
+      medium: "text"
     - text: "742"
       field: "cid"
     - text: "742"
@@ -99,3 +122,7 @@ tests:
       medium: "cell"
     - text: "742"
       field: "order_timestamp"
+    - text: "Voldemort643s"
+      context: "cvv"
+    - text: "CVV verified. Address: Suite 476"
+      medium: "text"

@@ -10,3 +10,4 @@
 {"id":"cfg_net_ipv4","medium":"text","profile":"balanced","text":"Server IP: 192.168.1.42 connected to upstream.","expected":[{"detector_key":"net.ipv4","value":"192.168.1.42"}]}
 {"id":"cfg_net_ipv6_mapped_strict","medium":"text","profile":"balanced","text":"server ip: ::ffff:192.0.2.1 listening","expected":[{"detector_key":"net.ipv6","value":"::ffff:192.0.2.1"}],"forbidden_detectors":["net.ipv4"]}
 {"id":"cfg_combo_dump_email_pass","medium":"text","profile":"balanced","text":"user@example.org:Tr0ub4dor&3!","expected":[{"detector_key":"pii.email","value":"user@example.org"},{"detector_key":"auth.password_combo","value":"Tr0ub4dor&3!"}]}
+{"id":"cfg_generic_api_key_app_key_secret","medium":"text","profile":"balanced","text":"APP_KEY = abc123E3456abc\nSECRET=\"38FJF84-FJFU785-KDHR74-DJDUE\"","expected":[{"detector_key":"secret.generic_api_key","value":"abc123E3456abc"},{"detector_key":"secret.generic_api_key","value":"38FJF84-FJFU785-KDHR74-DJDUE"}]}

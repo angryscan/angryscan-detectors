@@ -4,9 +4,9 @@ severity: "critical"
 category: "finance"
 jurisdiction: "global"
 tags: ["payment", "pci-dss", "card"]
-pattern: '(?:\d{4}[ -]?\d{4}[ -]?\d{4}[ -]?\d{4}(?:[ -]?\d{1,3})?|\d{4}[ -]?\d{6}[ -]?\d{5}|\d{13,19})'
+pattern: '(?:\d{4}[ -]?\d{4}[ -]?\d{4}[ -]?\d{4}(?:[ -]?\d{1,3})?|\d{4}[ -]?\d{6}[ -]?\d{5}|\d{14,19})'
 max_match_bytes: 23
-boundary: "Digit"
+boundary: "WordUnicode"
 normalizer: "DigitsOnly"
 normalizer_version: 1
 validators:
@@ -76,6 +76,10 @@ tests:
     - text: "Оплата по карте 5100001234567895 выполнена"
     - text: "card 4509 1234 5678 9013"
       context: "card"
+    - text: "347415977307943"
+      medium: "text"
+    - text: "6586108984332171"
+      medium: "text"
   fp:
     - text: "4276 3800 1234 5670"
     - text: "1234 5678 9012 3452"
@@ -84,3 +88,6 @@ tests:
       field: "order_timestamp"
     - text: "4276 3800 1234 5679"
       field: "item_price"
+    - text: "U62928788557186"
+    - text: "и4298 4987 4439 0799"
+    - text: "5595001234560"

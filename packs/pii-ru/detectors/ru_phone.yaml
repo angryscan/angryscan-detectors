@@ -4,8 +4,8 @@ severity: "medium"
 category: "pii"
 jurisdiction: "ru"
 tags: ["pii", "ru", "phone", "contact"]
-pattern: '(?:\+?7|8)[\s\-(]{0,3}(?:9\d{2}|800|49[589]|812|343|351|383|391|395|421|423|472|473|474|475|481|482|483|484|485|486|487|491|492|493|494|831|843|846|861|863)[\s\-)]{0,3}\d{3}[\s\-]?\d{2}[\s\-]?\d{2}'
-max_match_bytes: 23
+pattern: '(?:\+?7|8)[\s\-(]{0,4}(?:9\d{2}|800|49[589]|812|343|351|383|391|395|421|423|472|473|474|475|481|482|483|484|485|486|487|491|492|493|494|831|843|846|861|863)[\s\-)]{0,4}\d{3}[\s\-]?\d{2}[\s\-]?\d{2}'
+max_match_bytes: 26
 boundary: "WordAscii"
 normalizer: "DigitsOnly"
 normalizer_version: 1
@@ -15,7 +15,7 @@ validators:
       min_unique_chars: 3
       max_zero_ratio_bp: 7000
 scoring:
-  prior: -1.8
+  prior: -0.4
   report_threshold: 0.70
   high_recall_threshold: 0.38
   pattern_llr: 1.5
@@ -58,7 +58,11 @@ scoring:
     звонить: 3.0
     контакт: 2.0
     инн: -4.0
+    inn: -4.0
     снилс: -4.0
+    snils: -4.0
+    огрн: -4.0
+    ogrn: -4.0
     api_key: -4.0
     token: -4.0
     secret: -4.0
@@ -73,6 +77,12 @@ tests:
   tp:
     - text: "Телефон: +7 (916) 123-45-67"
       context: "Телефон"
+    - text: "+7 (916) 123-45-67"
+      medium: "text"
+    - text: "+7 ( 812 ) 987 6543"
+      medium: "text"
+    - text: "8 ( 812 ) 409 56 42"
+      medium: "text"
     - text: "8 (495) 234-56-78"
       field: "phone"
     - text: "89161234567"
@@ -83,9 +93,9 @@ tests:
       profile: "high_recall"
   fp:
     - text: "89999999999"
-    - text: "+7 (916) 123-45-67"
-      medium: "text"
     - text: "89161234567"
       field: "item_price"
     - text: "89161234567"
       field: "order_timestamp"
+    - text: "ИНН 89161234567"
+      context: "ИНН"

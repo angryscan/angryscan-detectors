@@ -20,3 +20,10 @@
 {"id":"trap_bad_checksum_bip39","medium":"text","profile":"balanced","text":"seed: abandon amount liar amount expire adjust cage candy arch gather drum buzz","expected":[]}
 {"id":"trap_bad_checksum_ton","medium":"text","profile":"balanced","text":"TON: EQABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fIP8C","expected":[]}
 {"id":"trap_bad_cn_rin_x_and_date","medium":"text","profile":"balanced","text":"Chinese ID: 11010519900307001X and 110105200002300015","expected":[]}
+{"id":"trap_aws_example_placeholder","medium":"text","profile":"balanced","text":"aws_access_key_id=AKIAI44QH8DHBEXAMPLE","expected":[],"forbidden_detectors":["secret.aws_access_key"]}
+{"id":"trap_eth_pointer_dump","medium":"text","profile":"balanced","text":"pointer 0x71C7656EC7ab88b098defB751B7401B5f6d8976F in dump","expected":[],"forbidden_detectors":["crypto.wallet.eth"]}
+{"id":"trap_password_code_fp","medium":"text","profile":"balanced","text":"password: String\npass=credentials.getPass();\npassword=$variable_here\npwd=/usr/bin/local/pwd","expected":[],"forbidden_detectors":["auth.password"]}
+{"id":"trap_api_key_code_fp","medium":"text","profile":"balanced","text":"api_key=$api_key_variable\napi_key=api_key_variable\napi_key=apiKeyVariable","expected":[],"forbidden_detectors":["secret.generic_api_key"]}
+{"id":"trap_login_member_chain","medium":"text","profile":"balanced","text":"username: this.registerViewModel.user.username","expected":[],"forbidden_detectors":["auth.login"]}
+{"id":"trap_pan_boundary_and_13d","medium":"text","profile":"balanced","text":"U62928788557186 и4298 4987 4439 0799 и 5595001234560","expected":[],"forbidden_detectors":["card.pan"]}
+{"id":"trap_ru_inn_phone_cross_pack","medium":"text","profile":"balanced","text":"ИНН 89161234567","expected":[],"forbidden_detectors":["ru.phone","ru.inn.10","us.phone"]}

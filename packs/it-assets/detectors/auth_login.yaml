@@ -4,9 +4,10 @@ severity: "medium"
 category: "auth"
 jurisdiction: "global"
 tags: ["auth", "credentials", "login"]
-pattern: '[A-Za-z0-9._@-][A-Za-z0-9._@-]{2,63}'
+pattern: '(?:[A-Za-z0-9_@-]{1,20}\.[A-Za-z0-9_@-]{1,20}\.[A-Za-z0-9_@-]{1,20}|[A-Za-z0-9_@-]{1,30}\.[A-Za-z0-9_@-]{1,32}|[A-Za-z0-9_@-]{3,64})'
 max_match_bytes: 64
-boundary: "WordAscii"
+boundary:
+  CustomClass: "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_@.-"
 normalizer: "Raw"
 normalizer_version: 1
 validators:
@@ -70,6 +71,8 @@ tests:
     - text: 'login: "ivan_petrov"'
     - text: "логин = svc_deploy"
     - text: "user: alice_ops"
+    - text: "login: ivan.petrov"
+    - text: "user: svc.app.prod"
     - text: "alice_ops"
       field: "user"
     - text: "jdoe"
@@ -88,3 +91,4 @@ tests:
     - text: "alice_ops"
       field: ""
       medium: "cell"
+    - text: "username: this.registerViewModel.user.username"

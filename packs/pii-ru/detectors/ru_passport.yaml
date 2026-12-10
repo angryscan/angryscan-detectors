@@ -4,8 +4,8 @@ severity: "critical"
 category: "pii"
 jurisdiction: "ru"
 tags: ["pii", "ru", "passport", "identity-document"]
-pattern: '\d{2}[ -]?\d{2}[ №-]{0,3}\d{6}'
-max_match_bytes: 20
+pattern: '\d{2}[ -]?\d{2}(?:[ №-]{0,3}|[ \t]{1,4}(?:[Нн]омер|[Nn]o\.?)[ \t]{1,4})\d{6}'
+max_match_bytes: 30
 boundary: "Digit"
 normalizer: "DigitsOnly"
 normalizer_version: 1
@@ -17,7 +17,7 @@ validators:
         start: 0
         end: 2
       min: 1
-      max: 98
+      max: 99
   - SequenceQuality:
       max_same_char_count: 7
 scoring:
@@ -47,7 +47,12 @@ scoring:
     inn: -5.0
     id: -3.5
   context_weights:
-    паспорт: 4.5
+    паспорт: 5.0
+    паспорта: 4.5
+    паспорту: 4.5
+    паспортом: 4.5
+    паспортные: 4.5
+    паспортных: 4.5
     passport: 4.5
     серия: 2.5
     выдан: 3.0
@@ -56,12 +61,15 @@ scoring:
     мвд: 2.0
     код подразделения: 3.5
     водительское: -4.0
-    инн: -4.0
+    водительские: -4.0
+    ву: -4.0
+    права: -3.5
+    инн: -2.0
     api_key: -4.0
     token: -4.0
     secret: -4.0
   left_ctx: 64
-  right_ctx: 48
+  right_ctx: 12
 mask_default:
   strategy: "PreserveFormat"
   keep_first: 2
@@ -75,10 +83,14 @@ tests:
       field: "passport"
     - text: "Паспорт 4512 № 345678"
       context: "Паспорт"
+    - text: "паспорт 4612 374821 и инн 504512398762"
+    - text: "паспорт: серия 4607 номер 238914"
   fp:
-    - text: "99 99 123456"
+    - text: "11 11 111111"
     - text: "00 12 345678"
     - text: "4512345678"
       medium: "text"
     - text: "4512345678"
       field: "order_timestamp"
+    - text: "ИНН: 7707083893"
+      medium: "text"
