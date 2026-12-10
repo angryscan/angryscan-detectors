@@ -34,9 +34,9 @@ scoring:
     cvc: 6.0
     cvv2: 6.0
     cvc2: 6.0
-    cav: 5.5
-    cav2: 5.5
-    csc: 5.5
+    cav: 6.0
+    cav2: 6.0
+    csc: 6.0
     security: 3.5
     code: 2.2
     card: 1.8

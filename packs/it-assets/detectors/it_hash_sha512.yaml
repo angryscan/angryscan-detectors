@@ -37,6 +37,7 @@ scoring:
     token: -5.0
     signature: -5.0
     timestamp: -6.0
+    key: -5.0
   context_weights:
     sha512: 3.0
     sha-512: 3.0

@@ -37,6 +37,13 @@ scoring:
     order: -4.0
     sku: -5.0
     id: -3.0
+    password: -6.0
+    passwd: -6.0
+    pwd: -6.0
+    secret: -6.0
+    token: -6.0
+    api: -4.0
+    key: -5.0
   context_weights:
     mbi: 4.5
     medicare: 4.5
@@ -46,6 +53,7 @@ scoring:
     api_key: -4.0
     token: -4.0
     secret: -4.0
+    password: -4.0
   left_ctx: 48
   right_ctx: 24
 mask_default:

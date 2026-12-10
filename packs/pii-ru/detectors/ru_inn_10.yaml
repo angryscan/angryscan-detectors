@@ -42,6 +42,21 @@ scoring:
     sku: -5.0
     phone: -5.0
     id: -3.5
+    passport: -6.0
+    паспорт: -6.0
+    driver: -6.0
+    license: -6.0
+    водительское: -6.0
+    ву: -6.0
+    vu: -6.0
+    dod: -6.0
+    edipi: -6.0
+    npi: -5.0
+    okpo: -5.0
+    окпо: -5.0
+    mobile: -5.0
+    telephone: -5.0
+    tel: -5.0
   context_weights:
     инн: 4.0
     inn: 4.0
@@ -55,6 +70,19 @@ scoring:
     token: -4.0
     secret: -4.0
     password: -4.0
+    паспорт: -4.0
+    passport: -4.0
+    водительское: -4.0
+    ву: -4.0
+    driver_license: -4.0
+    driver license: -4.0
+    dod: -4.0
+    edipi: -4.0
+    npi: -4.0
+    okpo: -4.0
+    телефон: -4.0
+    phone: -4.0
+    tel: -4.0
   left_ctx: 48
   right_ctx: 24
 mask_default:
@@ -83,3 +111,8 @@ tests:
       field: "order_timestamp"
     - text: "7707083893"
       field: "item_price"
+    - text: "4512345679"
+      field: "passport"
+    - text: "Паспорт: 4512345679"
+      context: "Паспорт"
+      profile: "high_recall"

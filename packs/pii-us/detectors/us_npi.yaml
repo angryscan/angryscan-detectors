@@ -41,6 +41,21 @@ scoring:
     phone: -5.0
     inn: -5.0
     id: -3.5
+    dod: -6.0
+    edipi: -6.0
+    deers: -5.0
+    cac: -5.0
+    mobile: -5.0
+    telephone: -5.0
+    tel: -5.0
+    cell: -5.0
+    fax: -5.0
+    passport: -6.0
+    паспорт: -6.0
+    driver: -6.0
+    license: -6.0
+    водительское: -6.0
+    ву: -6.0
   context_weights:
     npi: 4.5
     national provider: 4.5
@@ -52,6 +67,15 @@ scoring:
     token: -4.0
     secret: -4.0
     password: -4.0
+    dod: -4.0
+    edipi: -4.0
+    phone: -4.0
+    mobile: -4.0
+    tel: -4.0
+    passport: -4.0
+    паспорт: -4.0
+    inn: -4.0
+    инн: -4.0
   left_ctx: 48
   right_ctx: 24
 mask_default:
@@ -78,3 +102,7 @@ tests:
       medium: "text"
     - text: "1487654323"
       field: "order_timestamp"
+    - text: "1482930579"
+      field: "edipi"
+    - text: "2125550196"
+      field: "mobile"

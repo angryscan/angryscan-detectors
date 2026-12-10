@@ -49,7 +49,7 @@ scoring:
   left_ctx: 48
   right_ctx: 24
 mask_default:
-  strategy: "KeepFirst"
+  strategy: "PreserveFormat"
   keep_first: 4
   keep_last: 5
   mask_char: "*"

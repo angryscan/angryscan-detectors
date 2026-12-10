@@ -45,6 +45,9 @@ scoring:
     ssn: -5.0
     ein: -5.0
     id: -3.5
+    passport: -6.0
+    social: -5.0
+    security: -5.0
   context_weights:
     rtn: 4.5
     aba: 4.5
@@ -57,6 +60,10 @@ scoring:
     token: -4.0
     secret: -4.0
     password: -4.0
+    ssn: -4.0
+    social security: -4.0
+    passport: -4.0
+    us passport: -4.0
   left_ctx: 48
   right_ctx: 24
 mask_default:
@@ -83,3 +90,7 @@ tests:
       medium: "text"
     - text: "021000021"
       field: "item_price"
+    - text: "021456785"
+      field: "us_passport"
+    - text: "121456782"
+      field: "social_security"

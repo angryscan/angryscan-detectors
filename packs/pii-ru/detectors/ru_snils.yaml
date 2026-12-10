@@ -41,6 +41,12 @@ scoring:
     sku: -5.0
     phone: -4.0
     id: -3.5
+    телефон: -5.0
+    мобильный: -5.0
+    тел: -5.0
+    mobile: -4.0
+    tel: -4.0
+    telephone: -4.0
   context_weights:
     снилс: 4.0
     snils: 4.0
@@ -51,6 +57,12 @@ scoring:
     token: -4.0
     secret: -4.0
     password: -4.0
+    телефон: -4.0
+    тел: -4.0
+    моб: -4.0
+    мобильный: -4.0
+    phone: -4.0
+    mobile: -4.0
   left_ctx: 48
   right_ctx: 24
 mask_default:
@@ -79,3 +91,5 @@ tests:
       medium: "text"
     - text: "11223344595"
       field: "order_timestamp"
+    - text: "89161234520"
+      field: "телефон"

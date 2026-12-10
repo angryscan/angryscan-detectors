@@ -41,6 +41,18 @@ scoring:
     timestamp: -6.0
     order: -4.0
     id: -3.0
+    aws: -6.0
+    key: -5.0
+    account: -5.0
+    bank: -4.0
+    settlement: -5.0
+    счет: -5.0
+    счёт: -5.0
+    лицевой: -5.0
+    расчетный: -5.0
+    расчётный: -5.0
+    sberbook: -5.0
+    сберкнижка: -5.0
   context_weights:
     lei: 3.5
     legal entity identifier: 3.5
@@ -51,6 +63,13 @@ scoring:
     aws_access_key_id: -4.0
     token: -3.0
     secret: -3.0
+    лицевой счет: -4.0
+    лицевой счёт: -4.0
+    расчетный счет: -4.0
+    расчётный счёт: -4.0
+    р/с: -4.0
+    сберкнижка: -4.0
+    сберкнижки: -4.0
   left_ctx: 64
   right_ctx: 48
 mask_default:
@@ -81,3 +100,7 @@ tests:
     - text: "aws_access_key_id = AKIA4K9M2N7P5Q8R3T04"
       context: "aws_access_key_id"
       profile: "high_recall"
+    - text: "40702810900000123447"
+      field: "settlement_account"
+    - text: "AKIA4K9M2N7P5Q8R3T04"
+      field: "aws_access_key"

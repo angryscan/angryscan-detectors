@@ -42,6 +42,14 @@ scoring:
     order: -4.0
     timestamp: -6.0
     sku: -5.0
+    password: -6.0
+    passwd: -6.0
+    pwd: -6.0
+    key: -5.0
+    api: -4.0
+    tcn: -6.0
+    transportation: -5.0
+    shipment: -4.0
   context_weights:
     vin: 3.5
     vehicle: 2.0
@@ -52,6 +60,8 @@ scoring:
     token: -4.0
     password: -4.0
     secret: -4.0
+    tcn: -4.0
+    transportation control: -4.0
   left_ctx: 48
   right_ctx: 32
 mask_default:
@@ -81,3 +91,7 @@ tests:
     - text: 'api_key = "1M8GDM9AXKP042788"'
       context: "api_key"
       profile: "high_recall"
+    - text: "HKR0627116X001XXX"
+      field: "tcn"
+    - text: "1M8GDM9AXKP042788"
+      field: "service_api_key"
