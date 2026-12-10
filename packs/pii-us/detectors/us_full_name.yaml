@@ -7,7 +7,7 @@ tags: ["pii", "us", "full-name", "name"]
 pattern: '(?:[A-Z]\.|[A-Z][A-Za-z]{1,23})(?:[ \t\r\n]{0,16}(?:[A-Z]\.|[A-Z][A-Za-z]{1,23})){1,2}'
 max_match_bytes: 104
 boundary: "WordAscii"
-normalizer: "TrimWhitespace"
+normalizer: "UnicodeLowerCollapseWs"
 normalizer_version: 1
 validators:
   - "NotDegenerate"

@@ -1,3 +1,6 @@
+pack-name = Secrets & API Keys (ADS Secrets)
+pack-description = Detectors for PEM private keys, JWTs, cloud/CI/AI provider tokens (AWS, GCP, GitHub, GitLab, Slack, Stripe, OpenAI/Anthropic, npm, PyPI, Telegram), database connection URIs, and generic API keys.
+
 detector-secret-pem-private-key-name = PEM Private Key
 detector-secret-pem-private-key-description = PEM-encoded private key block (RSA, EC, OpenSSH, DSA, PKCS#8) with validated Base64 payload.
 

@@ -7,7 +7,7 @@ tags: ["crypto", "bip39", "seed", "mnemonic"]
 pattern: '[a-z]{3,8}(?:[ \t\r\n]{1,16}[a-z]{3,8}){11}(?:(?:[ \t\r\n]{1,16}[a-z]{3,8}){3}){0,4}'
 max_match_bytes: 560
 boundary: "WordAscii"
-normalizer: "TrimWhitespace"
+normalizer: "UnicodeLowerCollapseWs"
 normalizer_version: 1
 validators:
   - Bip39Checksum:

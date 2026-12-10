@@ -1,3 +1,6 @@
+pack-name = IT Assets & Credentials (ADS IT Assets)
+pack-description = Detectors for network addresses (IPv4/IPv6), cryptographic digests (MD5, SHA-1, SHA-256, SHA-384, SHA-512), PEM X.509 certificates, logins, and passwords.
+
 detector-net-ipv4-name = IPv4 Address
 detector-net-ipv4-description = Dotted-quad IPv4 network address (octets 0-255, with version and date suppression).
 

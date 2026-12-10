@@ -1,3 +1,6 @@
+pack-name = Financial Data (ADS Finance)
+pack-description = Detectors for payment and financial identifiers: bank card primary account numbers (PAN), card security codes (CVV/CVC), IBAN accounts, and Legal Entity Identifiers (LEI).
+
 detector-card-pan-name = Bank Card PAN
 detector-card-pan-description = Payment card primary account number (13-19 digits, validated by BIN prefix and Luhn checksum).
 

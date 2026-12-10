@@ -1,3 +1,6 @@
+pack-name = Персональные данные США (ADS PII US)
+pack-description = Детекторы персональных данных и государственных идентификаторов США: SSN, ITIN, EIN, NPI, ABA RTN, водительских удостоверений, Medicare MBI, паспортов, виз, номеров USCIS/SEVIS/DoD, телефонов, имён и почтовых адресов.
+
 detector-us-ssn-name = Номер социального страхования США (SSN)
 detector-us-ssn-description = 9-значный номер социального страхования США с проверкой диапазонов area, group и serial.
 

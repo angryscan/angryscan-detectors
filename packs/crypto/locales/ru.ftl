@@ -1,3 +1,6 @@
+pack-name = Криптовалюты и сид-фразы (ADS Crypto)
+pack-description = Детекторы адресов криптовалютных кошельков (Bitcoin, Ethereum, Litecoin, TRON, Dogecoin, Bitcoin Cash, XRP, Dash, Zcash, Terra, Tezos, TON) и мнемонических сид-фраз BIP-39.
+
 detector-crypto-wallet-btc-base58-name = Bitcoin-адрес (Base58Check)
 detector-crypto-wallet-btc-base58-description = Устаревший адрес Bitcoin P2PKH (1...) и P2SH (3...) с проверкой контрольной суммы Base58Check.
 

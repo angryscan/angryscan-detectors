@@ -1,3 +1,6 @@
+pack-name = US Personal Data (ADS PII US)
+pack-description = Detectors for US personal and government identifiers: SSN, ITIN, EIN, NPI, ABA RTN, driver's licenses, Medicare MBI, passports, visas, USCIS/SEVIS/DoD identifiers, phone numbers, full names, and street addresses.
+
 detector-us-ssn-name = US Social Security Number (SSN)
 detector-us-ssn-description = Nine-digit US Social Security Number validated against SSA area, group, and serial rules.
 

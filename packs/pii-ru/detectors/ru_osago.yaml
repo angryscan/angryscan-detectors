@@ -7,7 +7,7 @@ tags: ["pii", "ru", "osago", "insurance", "vehicle"]
 pattern: '(?:ААА|ВВВ|ЕЕЕ|ККК|МММ|ННН|РРР|ССС|ТТТ|ХХХ|AAA|BBB|EEE|KKK|MMM|HHH|PPP|CCC|TTT|XXX|ааа|ввв|еее|ккк|ммм|ннн|ррр|ссс|ттт|ххх|aaa|bbb|eee|kkk|mmm|hhh|ppp|ccc|ttt|xxx)(?:[ ]{0,2}№[ ]{0,2}|[ -]?)\d{10}'
 max_match_bytes: 23
 boundary: "WordUnicode"
-normalizer: "TrimWhitespace"
+normalizer: "StripSeparatorsLower"
 normalizer_version: 1
 validators:
   - "NotDegenerate"

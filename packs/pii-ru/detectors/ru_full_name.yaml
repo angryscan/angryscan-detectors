@@ -7,7 +7,7 @@ tags: ["pii", "ru", "full-name", "fio"]
 pattern: '(?:[А-ЯЁ]\.|[А-ЯЁ][а-яА-ЯёЁ]{1,31})(?:[ \t\r\n]{0,16}(?:[А-ЯЁ]\.|[А-ЯЁ][а-яА-ЯёЁ]{1,31})){1,2}'
 max_match_bytes: 224
 boundary: "WordUnicode"
-normalizer: "TrimWhitespace"
+normalizer: "UnicodeLowerCollapseWs"
 normalizer_version: 1
 validators:
   - "NotDegenerate"
