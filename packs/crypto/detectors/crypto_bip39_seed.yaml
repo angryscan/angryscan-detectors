@@ -7,7 +7,7 @@ tags: ["crypto", "bip39", "seed", "mnemonic"]
 pattern: '[a-z]{3,8}(?:[ \t\r\n]{1,16}[a-z]{3,8}){11}(?:(?:[ \t\r\n]{1,16}[a-z]{3,8}){3}){0,4}'
 max_match_bytes: 560
 boundary: "WordAscii"
-normalizer: "TrimWhitespace"
+normalizer: "UnicodeLowerCollapseWs"
 normalizer_version: 1
 validators:
   - Bip39Checksum:
@@ -31,6 +31,22 @@ scoring:
     seed_phrase: 3.5
     mnemonic: 3.5
     recovery_phrase: 3.5
+    сид_фраза: 3.5
+    сид: 3.0
+    мнемоника: 3.5
+    мнемоническая_фраза: 3.5
+    секретная_фраза: 3.5
+    фраза_восстановления: 3.5
+    кодовая_фраза: 3.0
+    приватный_ключ: 3.0
+  field_token_weights:
+    seed: 2.5
+    mnemonic: 3.0
+    сид: 2.5
+    мнемоника: 3.0
+    мнемоническая: 3.0
+    фраза: 1.5
+    восстановления: 2.0
   context_weights:
     seed: 1.5
     mnemonic: 2.0

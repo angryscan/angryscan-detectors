@@ -7,7 +7,7 @@ tags: ["pii", "ru", "vehicle", "license-plate"]
 pattern: '[АВЕКМНОРСТУХавекмнорстухABEKMHOPCTYXabekmhopctyx][ ]?\d{3}[ ]?[АВЕКМНОРСТУХавекмнорстухABEKMHOPCTYXabekmhopctyx]{2}[ ]?(?:[1279]\d{2}|0[1-9]|[1-9]\d)'
 max_match_bytes: 15
 boundary: "WordUnicode"
-normalizer: "Raw"
+normalizer: "StripSeparatorsLower"
 normalizer_version: 1
 validators:
   - "NotDegenerate"

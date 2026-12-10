@@ -27,3 +27,6 @@
 {"id":"trap_login_member_chain","medium":"text","profile":"balanced","text":"username: this.registerViewModel.user.username","expected":[],"forbidden_detectors":["auth.login"]}
 {"id":"trap_pan_boundary_and_13d","medium":"text","profile":"balanced","text":"U62928788557186 и4298 4987 4439 0799 и 5595001234560","expected":[],"forbidden_detectors":["card.pan"]}
 {"id":"trap_ru_inn_phone_cross_pack","medium":"text","profile":"balanced","text":"ИНН 89161234567","expected":[],"forbidden_detectors":["ru.phone","ru.inn.10","us.phone"]}
+{"id":"trap_email_asset_filenames","medium":"text","profile":"balanced","text":"Assets: icon@2x.png and logo@3x.svg rendered.","expected":[],"forbidden_detectors":["pii.email"]}
+{"id":"trap_social_blocklist_text","medium":"text","profile":"balanced","text":"CSS @media screen and contact @admin in docs","expected":[],"forbidden_detectors":["pii.social_user_id"]}
+{"id":"trap_social_blocklist_table_telegram","medium":"record","profile":"balanced","fields":[{"name":"telegram","value":"@admin"},{"name":"telegram","value":"@media"}],"expected":[],"forbidden_detectors":["pii.social_user_id"]}

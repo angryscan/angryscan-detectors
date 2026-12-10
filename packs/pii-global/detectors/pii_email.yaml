@@ -11,6 +11,12 @@ normalizer: "AsciiLower"
 normalizer_version: 1
 validators:
   - "NotDegenerate"
+  - FstSetMember:
+      dict_ref: "email_tlds"
+      selector:
+        mode: "after_last"
+        sep: "."
+      negate: false
 scoring:
   prior: -0.5
   report_threshold: 0.70
@@ -58,3 +64,6 @@ tests:
     - text: "invalid@.example.com"
     - text: "ivan.petrov@example.com"
       field: "git_commit"
+    - text: "icon@2x.png"
+    - text: "logo@3x.svg"
+    - text: "foo@bar.notatld"

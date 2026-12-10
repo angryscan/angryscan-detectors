@@ -30,15 +30,30 @@ scoring:
     hash: 3.0
     checksum: 3.0
     digest: 3.0
+    хэш: 3.0
+    хеш: 3.0
+    sha256_хэш: 4.0
+    sha256_хеш: 4.0
+    хэш_sha256: 4.0
+    хеш_sha256: 4.0
+    контрольная_сумма: 3.0
+    дайджест: 3.0
     order_id: -5.0
   field_token_weights:
     sha256: 4.0
     hash: 3.0
     checksum: 3.0
     digest: 3.0
+    хэш: 3.0
+    хеш: 3.0
+    дайджест: 3.0
+    контрольная: 1.5
     secret: -5.0
     token: -5.0
     key: -5.0
+    секрет: -5.0
+    токен: -5.0
+    ключ: -5.0
     signature: -5.0
     order: -4.0
     timestamp: -6.0

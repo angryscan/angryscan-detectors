@@ -1,3 +1,6 @@
+pack-name = Russian Personal Data (ADS PII RU)
+pack-description = Detectors for Russian personal and organizational identifiers: INN, SNILS, OMS, OGRN/OGRNIP, OKPO, domestic passports, driver's licenses, OSAGO, license plates, cadastral numbers, bank accounts, names, addresses, phones, and official records.
+
 detector-ru-inn-10-name = Russian Legal Entity INN (10-digit)
 detector-ru-inn-10-description = 10-digit Russian corporate Taxpayer Identification Number (INN) validated by weighted mod-11 checksum.
 

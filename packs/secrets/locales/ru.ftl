@@ -1,3 +1,6 @@
+pack-name = Секреты и ключи доступа (ADS Secrets)
+pack-description = Детекторы закрытых ключей PEM, JWT-токенов, облачных и CI/CD-секретов (AWS, GCP, GitHub, GitLab, Slack, Stripe, OpenAI/Anthropic, npm, PyPI, Telegram), строк подключения к БД и общих API-ключей.
+
 detector-secret-pem-private-key-name = Закрытый ключ PEM
 detector-secret-pem-private-key-description = Блок закрытого ключа в формате PEM (RSA, EC, OpenSSH, DSA, PKCS#8) с проверкой тела Base64.
 

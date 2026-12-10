@@ -1,3 +1,6 @@
+pack-name = Global Personal Data (ADS PII Global)
+pack-description = Detectors for cross-border personal and user identifiers: email addresses, geographic coordinates, Vehicle Identification Numbers (VIN), and social media profiles.
+
 detector-pii-email-name = Email Address
 detector-pii-email-description = Electronic mail address validated by RFC-style local/domain syntax and context scoring.
 

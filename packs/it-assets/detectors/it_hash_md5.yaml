@@ -31,12 +31,24 @@ scoring:
     hash: 3.5
     checksum: 3.5
     digest: 3.5
+    хэш: 3.5
+    хеш: 3.5
+    md5_хэш: 4.5
+    md5_хеш: 4.5
+    хэш_md5: 4.5
+    хеш_md5: 4.5
+    контрольная_сумма: 3.5
+    дайджест: 3.5
     order_id: -5.0
   field_token_weights:
     md5: 4.5
     hash: 3.5
     checksum: 3.5
     digest: 3.5
+    хэш: 3.5
+    хеш: 3.5
+    дайджест: 3.5
+    контрольная: 2.0
     trace: -5.0
     span: -5.0
     request: -4.0

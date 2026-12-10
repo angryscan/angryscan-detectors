@@ -1,3 +1,6 @@
+pack-name = ИТ-активы и учётные данные (ADS IT Assets)
+pack-description = Детекторы сетевых адресов (IPv4/IPv6), криптографических хешей (MD5, SHA-1, SHA-256, SHA-384, SHA-512), сертификатов X.509 (PEM), логинов и паролей.
+
 detector-net-ipv4-name = IPv4-адрес
 detector-net-ipv4-description = Сетевой адрес IPv4 (октеты 0-255, с подавлением версий ПО и дат).
 

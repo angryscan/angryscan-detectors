@@ -1,3 +1,6 @@
+pack-name = Cryptocurrency & Seed Phrases (ADS Crypto)
+pack-description = Detectors for cryptocurrency wallet addresses (Bitcoin, Ethereum, Litecoin, TRON, Dogecoin, Bitcoin Cash, XRP, Dash, Zcash, Terra, Tezos, TON) and BIP-39 mnemonic seed phrases.
+
 detector-crypto-wallet-btc-base58-name = Bitcoin Base58Check Address
 detector-crypto-wallet-btc-base58-description = Legacy P2PKH (1...) and P2SH (3...) Bitcoin address validated with double-SHA-256 Base58Check.
 

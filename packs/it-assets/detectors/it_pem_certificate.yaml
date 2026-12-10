@@ -27,6 +27,17 @@ scoring:
     certificate: 3.0
     pem_cert: 3.5
     tls_cert: 3.5
+    сертификат: 3.0
+    pem_сертификат: 3.5
+    tls_сертификат: 3.5
+    ssl_сертификат: 3.5
+    сертификат_tls: 3.5
+    сертификат_ssl: 3.5
+  field_token_weights:
+    сертификат: 3.0
+    tls: 2.0
+    ssl: 2.0
+    x509: 2.5
   context_weights:
     certificate: 1.5
     x509: 1.5
@@ -34,8 +45,8 @@ scoring:
   left_ctx: 48
   right_ctx: 32
 mask_default:
-  strategy: "KeepFirst"
-  keep_first: 27
+  strategy: "Redact"
+  keep_first: 0
   keep_last: 0
   mask_char: "*"
 tests:

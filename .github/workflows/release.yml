@@ -1,0 +1,133 @@
+name: Release Detector Packs
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Validate, build, verify, and publish .adspack release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: angryscan-detectors
+      - uses: actions/checkout@v7
+        with:
+          repository: angryscan/angryscan
+          ref: main # до первого тега релиза
+          path: angryscan
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: angryscan
+      - name: Build angryscan CLI
+        run: cargo build --manifest-path angryscan/Cargo.toml -p ads-cli
+      - name: Validate detector specifications
+        run: |
+          set -euo pipefail
+          if [ -z "$(find angryscan-detectors/packs/*/detectors \( -name '*.yaml' -o -name '*.yml' \) -print -quit)" ]; then
+            echo "Error: no detector YAML files found in angryscan-detectors/packs/*/detectors" >&2
+            exit 1
+          fi
+          angryscan/target/debug/angryscan pack validate --dir angryscan-detectors/packs
+      - name: Build signed .adspack bundles and verify against trusted keys
+        env:
+          ADS_PACK_SIGNING_KEY: ${{ secrets.ADS_PACK_SIGNING_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${ADS_PACK_SIGNING_KEY:-}" ]; then
+            echo "Error: ADS_PACK_SIGNING_KEY secret is empty or not configured" >&2
+            exit 1
+          fi
+
+          DIST_DIR="dist"
+          rm -rf "$DIST_DIR"
+          mkdir -p "$DIST_DIR"
+
+          TMP_SECRETS=$(mktemp -d)
+          KEY_FILE="$TMP_SECRETS/release.key"
+          trap 'rm -rf "$TMP_SECRETS"' EXIT
+          umask 077
+          printf '%s' "$ADS_PACK_SIGNING_KEY" | tr -d '[:space:]' > "$KEY_FILE"
+          chmod 600 "$KEY_FILE"
+
+          first_pack=true
+          for manifest in angryscan-detectors/packs/*/pack.toml; do
+            pack_dir="$(dirname "$manifest")"
+            pack_id="$(python3 -c 'import sys, tomllib; data = tomllib.load(open(sys.argv[1], "rb")); print(data["pack_id"])' "$manifest")"
+            if [ -z "$pack_id" ]; then
+              echo "Error: empty pack_id in $manifest" >&2
+              exit 1
+            fi
+
+            if [ "$first_pack" = true ]; then
+              angryscan/target/debug/angryscan pack build \
+                --dir "$pack_dir" \
+                --out "$DIST_DIR/$pack_id.adspack" \
+                --signing-key "$KEY_FILE" \
+                --pubkey-out "$DIST_DIR/release.pub"
+              python3 - "$DIST_DIR/release.pub" angryscan-detectors/keys/*.pub << 'PYEOF'
+          import pathlib
+          import re
+          import sys
+
+          release_pub = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8").strip().lower()
+          if not re.fullmatch(r"[0-9a-f]{64}", release_pub):
+              print("Error: extracted release public key is not a valid 64-hex Ed25519 key", file=sys.stderr)
+              sys.exit(1)
+
+          pub_files = sorted(sys.argv[2:])
+          if not pub_files or pub_files == ["angryscan-detectors/keys/*.pub"]:
+              print("Error: no trusted *.pub files found in angryscan-detectors/keys/", file=sys.stderr)
+              sys.exit(1)
+
+          trusted = set()
+          for path in pub_files:
+              for line in pathlib.Path(path).read_text(encoding="utf-8").splitlines():
+                  content = line.split("#", 1)[0]
+                  for token in re.split(r"[\s,;]+", content.strip()):
+                      if token:
+                          trusted.add(token.lower())
+
+          if release_pub not in trusted:
+              print(
+                  f"Error: signing public key {release_pub} is not present in trusted keys ({', '.join(pub_files)})",
+                  file=sys.stderr,
+              )
+              sys.exit(1)
+          PYEOF
+              first_pack=false
+            else
+              angryscan/target/debug/angryscan pack build \
+                --dir "$pack_dir" \
+                --out "$DIST_DIR/$pack_id.adspack" \
+                --signing-key "$KEY_FILE"
+            fi
+          done
+
+          angryscan/target/debug/angryscan pack test \
+            --packs "$DIST_DIR"/*.adspack \
+            --pubkey angryscan-detectors/keys/ \
+            --corpus angryscan-detectors/corpus \
+            --require-full-coverage
+
+          (cd "$DIST_DIR" && sha256sum *.adspack release.pub > checksums.sha256)
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if gh release view "${GITHUB_REF_NAME}" --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
+            gh release upload "${GITHUB_REF_NAME}" \
+              dist/*.adspack dist/checksums.sha256 dist/release.pub \
+              --clobber --repo "${GITHUB_REPOSITORY}"
+          else
+            gh release create "${GITHUB_REF_NAME}" \
+              dist/*.adspack dist/checksums.sha256 dist/release.pub \
+              --generate-notes --repo "${GITHUB_REPOSITORY}"
+          fi
