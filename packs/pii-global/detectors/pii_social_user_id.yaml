@@ -11,6 +11,9 @@ normalizer: "AsciiLower"
 normalizer_version: 1
 validators:
   - "NotDegenerate"
+  - FstSetMember:
+      dict_ref: "social_blocklist"
+      negate: true
 recognizer:
   kind: "prefix_anchored"
   prefixes:
@@ -88,4 +91,14 @@ tests:
     - text: "https://example.com/users/profile"
     - text: "@media screen and (min-width: 768px)"
     - text: "@admin"
+    - text: "@admin"
+      field: "telegram"
+    - text: "@media"
+      field: "telegram"
+    - text: "@channel"
+    - text: "@channel"
+      field: "telegram"
+    - text: "@here"
+    - text: "@here"
+      field: "telegram"
     - text: "user@example.com"

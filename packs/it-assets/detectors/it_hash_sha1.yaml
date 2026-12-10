@@ -31,12 +31,26 @@ scoring:
     checksum: 3.5
     digest: 3.5
     fingerprint: 3.5
+    хэш: 3.5
+    хеш: 3.5
+    sha1_хэш: 4.5
+    sha1_хеш: 4.5
+    хэш_sha1: 4.5
+    хеш_sha1: 4.5
+    контрольная_сумма: 3.5
+    дайджест: 3.5
+    отпечаток: 3.5
     order_id: -5.0
   field_token_weights:
     sha1: 4.5
     hash: 3.5
     checksum: 3.5
     digest: 3.5
+    хэш: 3.5
+    хеш: 3.5
+    дайджест: 3.5
+    отпечаток: 3.0
+    контрольная: 2.0
     commit: -3.5
     git: -3.5
     trace: -5.0
