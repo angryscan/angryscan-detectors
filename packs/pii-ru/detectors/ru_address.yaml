@@ -17,12 +17,12 @@ recognizer:
     - literals: [
         "ул.", "улица", "пр-т", "пр.", "проспект", "пер.", "переулок",
         "б-р", "бульвар", "ш.", "шоссе", "наб.", "пл.",
-        " д.", ",д.", " дом", ",дом", "кв.", "квартира", "корп.", "корпус", "стр."
+        " д.", ",д.", " дом", ",дом"
       ]
       case_insensitive: true
   min_distinct_groups: 1
-  max_left_bytes: 64
-  max_right_bytes: 64
+  max_left_bytes: 16
+  max_right_bytes: 16
 scoring:
   prior: -0.5
   report_threshold: 0.70

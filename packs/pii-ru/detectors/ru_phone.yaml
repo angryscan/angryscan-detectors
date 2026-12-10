@@ -19,7 +19,7 @@ scoring:
   report_threshold: 0.70
   high_recall_threshold: 0.38
   pattern_llr: 1.5
-  full_cell_llr: 3.0
+  full_cell_llr: 1.6
   field_weights:
     phone: 4.5
     ru_phone: 4.5
@@ -47,6 +47,14 @@ scoring:
     snils: -4.0
     ogrn: -4.0
     id: -3.5
+    инн: -4.0
+    снилс: -4.0
+    огрн: -4.0
+    заказ: -4.0
+    заказа: -4.0
+    артикул: -4.0
+    цена: -4.0
+    цены: -4.0
   context_weights:
     тел: 4.0
     телефон: 4.0
@@ -107,3 +115,13 @@ tests:
       context: "ИНН"
     - text: "Заказ 89161234567 оформлен"
       medium: "text"
+    - text: "89161234567"
+      field: "номер_заказа"
+    - text: "89161234567"
+      field: "артикул"
+    - text: "89161234567"
+      field: "created_at"
+      profile: "high_recall"
+    - text: "89161234567"
+      field: "order_id"
+      profile: "high_recall"

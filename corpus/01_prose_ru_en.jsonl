@@ -69,4 +69,4 @@
 {"id":"prose_ru_bank_account_le_nomer_scheta","medium":"text","profile":"balanced","text":"Номер счета 40802810335300540583 открыт для расчётов.","expected":[{"detector_key":"ru.bank_account_le","value":"40802810335300540583"}]}
 {"id":"prose_finance_cvv_left_ctx_distance","medium":"text","profile":"balanced","text":"CVV: 015. Address: Suite 476.","expected":[{"detector_key":"card.cvv","value":"015"}]}
 {"id":"prose_finance_cvv_cyr_phrase","medium":"text","profile":"balanced","text":"Введите код с оборота 774 для подтверждения оплаты.","expected":[{"detector_key":"card.cvv","value":"774"}]}
-{"id":"prose_ru_sberbook_nomer_scheta","medium":"text","profile":"balanced","text":"номер счета сберегательной книжки: 42301810000001234567","expected":[{"detector_key":"ru.sberbook","value":"42301810000001234567"}],"forbidden_detectors":["ru.bank_account"]}
+{"id":"prose_ru_sberbook_nomer_scheta","medium":"text","profile":"balanced","text":"номер счета сберкнижки: 42301810000001234567","expected":[{"detector_key":"ru.sberbook","value":"42301810000001234567"}],"forbidden_detectors":["ru.bank_account"]}
