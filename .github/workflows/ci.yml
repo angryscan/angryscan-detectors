@@ -35,20 +35,37 @@ jobs:
       - name: Build signed .adspack bundles and run quality corpus
         run: |
           set -euo pipefail
-          TMP_PACKS=$(mktemp -d)
-          trap 'rm -rf "$TMP_PACKS"' EXIT
+          DIST_DIR="dist"
+          rm -rf "$DIST_DIR"
+          mkdir -p "$DIST_DIR"
+          TMP_KEYS=$(mktemp -d)
+          trap 'rm -rf "$TMP_KEYS"' EXIT
           angryscan/target/debug/angryscan pack keygen \
-            --signing-key-out "$TMP_PACKS/ci.key" \
-            --pubkey-out "$TMP_PACKS/ci.pub"
+            --signing-key-out "$TMP_KEYS/ci.key" \
+            --pubkey-out "$DIST_DIR/ci.pub"
           for manifest in angryscan-detectors/packs/*/pack.toml; do
             pack_dir="$(dirname "$manifest")"
-            name="$(basename "$pack_dir")"
+            pack_id="$(python3 -c 'import sys, tomllib; data = tomllib.load(open(sys.argv[1], "rb")); print(data["pack_id"])' "$manifest")"
+            if [ -z "$pack_id" ]; then
+              echo "Error: empty pack_id in $manifest" >&2
+              exit 1
+            fi
             angryscan/target/debug/angryscan pack build \
               --dir "$pack_dir" \
-              --out "$TMP_PACKS/$name.adspack" \
-              --signing-key "$TMP_PACKS/ci.key"
+              --out "$DIST_DIR/$pack_id.adspack" \
+              --signing-key "$TMP_KEYS/ci.key"
           done
           angryscan/target/debug/angryscan pack test \
-            --packs "$TMP_PACKS"/*.adspack \
-            --pubkey "$TMP_PACKS/ci.pub" \
-            --corpus angryscan-detectors/corpus
+            --packs "$DIST_DIR"/*.adspack \
+            --pubkey "$DIST_DIR/ci.pub" \
+            --corpus angryscan-detectors/corpus \
+            --require-full-coverage
+          (cd "$DIST_DIR" && sha256sum *.adspack ci.pub > checksums.sha256)
+      - name: Upload pack artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: adspack-bundles
+          path: |
+            dist/*.adspack
+            dist/ci.pub
+            dist/checksums.sha256

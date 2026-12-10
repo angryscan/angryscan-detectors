@@ -18,6 +18,9 @@ Declarative PII, financial, IT-asset, crypto, and secret detector knowledge base
   - `detectors/*.yaml` — Declarative `DetectorIR` specs (`pattern`, `boundary`, `recognizer`, `validators`, `scoring`, mandatory `tests.tp`/`tests.fp`)
   - `dictionaries/` — Lookup tables (BIN prefixes, name/phrase dictionaries, BIP-39 wordlist)
   - `locales/` — Project Fluent (`.ftl`) localization bundles (`ru.ftl`, `en.ftl`)
+- `keys/` — Tracked Ed25519 trust-anchor public keys (`keys/*.pub`, 64-char hex keys; `#` comments and blank lines are ignored):
+  - `keys/official.pub` — Official release signing public key
+  - Additional `keys/*.pub` files may be committed for key rotation, co-maintainers, or fork/third-party releases
 - `corpus/` — 100% synthetic labeled JSONL regression and calibration corpus in 4 slices (zero real PII of living individuals):
   - `corpus/01_prose_ru_en.jsonl` — Connected RU/EN prose covering context-dependent rules, Cyrillic edge cases, `HighRecall` thresholds, US/Global/CN identifiers, and crypto wallets/seeds
   - `corpus/02_tables.jsonl` — Structured table records (`medium: "record"`) with damping column headers (`price`, `amount`, `timestamp`, `order_timestamp`, `created_at`, `order_id`, `sku`), cross-pack disambiguation on composite column names, order-independent 1-hop `peer_detector_weights`, and headerless CSV-style rows
@@ -55,8 +58,12 @@ for pair in \
   "$CLI" pack build --dir "packs/$dir" --out "dist/$id.adspack" --signing-key dist/dev.key
 done
 
-# 4. Run cross-pack Precision/Recall/F1 verification on the JSONL corpus (requires FN == 0 and blocking FP == 0)
-"$CLI" pack test --packs dist/*.adspack --pubkey dist/dev.pub --corpus corpus
+# 4. Run cross-pack Precision/Recall/F1 verification on the JSONL corpus (requires FN == 0, blocking FP == 0, and 100% detector coverage)
+"$CLI" pack test --packs dist/*.adspack --pubkey dist/dev.pub --corpus corpus --require-full-coverage
+
+# Multi-key verification using a trust directory (loads all keys/*.pub) or repeated --pubkey flags
+"$CLI" pack test --packs dist/*.adspack --pubkey keys/ --corpus corpus --require-full-coverage
+"$CLI" pack test --packs dist/*.adspack --pubkey keys/official.pub --pubkey dist/dev.pub --corpus corpus --require-full-coverage
 
 # 5. Inspect pack metadata and detector flags (e.g. requires_context)
 "$CLI" pack inspect dist/ads.pii.ru.adspack --pubkey dist/dev.pub --format text
@@ -68,11 +75,18 @@ done
 "$CLI" pack bench --packs dist/*.adspack --pubkey dist/dev.pub --input corpus/01_prose_ru_en.jsonl --iterations 5
 ```
 
-> Do not commit generated `dist/*.adspack`, `*.key`, or `*.pub` files.
+> Tracked trust-anchor public keys in `keys/*.pub` (including `keys/official.pub`) **may** be committed. Do **not** commit generated `dist/*.adspack`, `dist/*.pub`, or any private `*.key` files.
+
+### Multi-Key Trust (`keys/*.pub` & `ADS_BUILTIN_PUBKEY_HEX`)
+
+`angryscan` supports multiple trusted Ed25519 public keys so official releases, rotated keys, co-maintainers, and forks/third-party pack authors can coexist:
+
+- **Runtime CLI (`--pubkey`):** Pass a `.pub` file (containing one or more 64-hex keys), a directory of `*.pub` files such as `keys/`, or repeat `--pubkey` (for example, `--pubkey keys/official.pub --pubkey custom.pub`).
+- **Compile-time built-in keys (`ADS_BUILTIN_PUBKEY_HEX`):** When building `angryscan` (`ads-pack`), `ADS_BUILTIN_PUBKEY_HEX` accepts a list of 64-char hex Ed25519 public keys separated by `,`, `;`, spaces, or newlines (for example, combining `keys/official.pub` with fork or third-party author keys). Duplicate keys are deduplicated by `key_id`.
 
 ## Quality Calibration & External Benchmark Corpora
 
-CI enforces `angryscan pack validate`, ephemeral-key `angryscan pack build` of all 8 `.adspack` bundles, and `angryscan pack test --corpus corpus` (`FN == 0` on all expected detections, `FP == 0` on all negative traps and `forbidden_detectors`).
+CI enforces `angryscan pack validate`, ephemeral-key `angryscan pack build` of all 8 `<pack_id>.adspack` bundles, and `angryscan pack test --corpus corpus --require-full-coverage` (`FN == 0` on all expected detections, `FP == 0` on all negative traps and `forbidden_detectors`).
 
 For extended offline Precision/Recall/F1 calibration and regression evaluation (optional external datasets that are **not** bundled into release `.adspack` artifacts), the following public benchmarks are recommended:
 
