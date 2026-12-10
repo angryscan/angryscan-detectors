@@ -52,6 +52,7 @@ scoring:
     fax: -5.0
     passport: -6.0
     паспорт: -6.0
+    паспорта: -6.0
     driver: -6.0
     license: -6.0
     водительское: -6.0
@@ -106,3 +107,5 @@ tests:
       field: "edipi"
     - text: "2125550196"
       field: "mobile"
+    - text: "2482930080"
+      field: "серия_номер_паспорта"

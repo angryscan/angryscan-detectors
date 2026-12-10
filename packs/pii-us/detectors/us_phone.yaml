@@ -49,6 +49,10 @@ scoring:
     rtn: -5.0
     npi: -5.0
     id: -3.5
+    dod: -6.0
+    edipi: -6.0
+    deers: -5.0
+    cac: -5.0
   context_weights:
     phone: 4.0
     telephone: 4.0
@@ -65,6 +69,9 @@ scoring:
     api_key: -4.0
     token: -4.0
     secret: -4.0
+    dod: -4.0
+    edipi: -4.0
+    deers: -4.0
   left_ctx: 48
   right_ctx: 24
 mask_default:
@@ -92,3 +99,16 @@ tests:
       field: "item_price"
     - text: "4158902345"
       field: "order_timestamp"
+    - text: "2482930080"
+      field: "edipi"
+    - text: "2482930080"
+      field: "deers"
+    - text: "2482930080"
+      field: "dod"
+    - text: "2482930080"
+      field: "cac_edipi"
+    - text: "2482930080"
+      field: "deers_id"
+    - text: "EDIPI: 2482930080"
+      context: "EDIPI"
+      profile: "high_recall"

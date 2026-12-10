@@ -44,6 +44,7 @@ scoring:
     id: -3.5
     passport: -6.0
     паспорт: -6.0
+    паспорта: -6.0
     driver: -6.0
     license: -6.0
     водительское: -6.0
@@ -51,6 +52,7 @@ scoring:
     vu: -6.0
     dod: -6.0
     edipi: -6.0
+    deers: -6.0
     npi: -5.0
     okpo: -5.0
     окпо: -5.0
@@ -116,3 +118,7 @@ tests:
     - text: "Паспорт: 4512345679"
       context: "Паспорт"
       profile: "high_recall"
+    - text: "2482930080"
+      field: "deers"
+    - text: "2482930080"
+      field: "серия_номер_паспорта"

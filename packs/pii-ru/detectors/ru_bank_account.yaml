@@ -29,6 +29,7 @@ scoring:
     счёт: 4.0
     sberbook: -6.0
     сберкнижка: -6.0
+    сберкнижки: -6.0
     order_id: -5.0
     created_at: -6.0
   field_token_weights:
@@ -39,6 +40,7 @@ scoring:
     банковский: 3.0
     sberbook: -6.0
     сберкнижка: -6.0
+    сберкнижки: -6.0
     price: -6.0
     amount: -6.0
     timestamp: -6.0
@@ -90,3 +92,5 @@ tests:
       field: "order_timestamp"
     - text: "Номер сберкнижки: 42301810000001234567"
       context: "сберкнижки"
+    - text: "42301810000001234549"
+      field: "номер_сберкнижки"

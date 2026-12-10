@@ -53,6 +53,7 @@ scoring:
     расчётный: -5.0
     sberbook: -5.0
     сберкнижка: -5.0
+    сберкнижки: -5.0
   context_weights:
     lei: 3.5
     legal entity identifier: 3.5
@@ -104,3 +105,5 @@ tests:
       field: "settlement_account"
     - text: "AKIA4K9M2N7P5Q8R3T04"
       field: "aws_access_key"
+    - text: "42301810000001234549"
+      field: "номер_сберкнижки"
