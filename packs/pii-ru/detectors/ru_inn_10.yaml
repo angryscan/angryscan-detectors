@@ -80,6 +80,8 @@ scoring:
     driver license: -4.0
     dod: -4.0
     edipi: -4.0
+    deers: -4.0
+    department of defense: -4.0
     npi: -4.0
     okpo: -4.0
     телефон: -4.0

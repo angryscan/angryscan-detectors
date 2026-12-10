@@ -40,6 +40,7 @@
 {"id":"prose_us_apo_fpo_dpo","medium":"text","profile":"balanced","text":"Forward mail to Unit 2050 Box 4190, APO AE 09132.","expected":[{"detector_key":"us.apo_fpo_dpo","value":"APO AE 09132"}]}
 {"id":"prose_us_uscis","medium":"text","profile":"balanced","text":"USCIS Case Receipt: IOE9123456789 is pending review.","expected":[{"detector_key":"us.uscis","value":"IOE9123456789"}]}
 {"id":"prose_us_dod_id_ctx","medium":"text","profile":"balanced","text":"Department of Defense personnel number 2482930080 verified.","expected":[{"detector_key":"us.dod_id","value":"2482930080"}],"forbidden_detectors":["ru.inn.10","us.npi","us.phone"]}
+{"id":"prose_us_dod_id_deers_high_recall","medium":"text","profile":"high_recall","text":"Department of Defense DEERS number 2482930080 verified.","expected":[{"detector_key":"us.dod_id","value":"2482930080"}],"forbidden_detectors":["ru.inn.10","us.npi","us.phone"]}
 {"id":"prose_cn_rin_digit","medium":"text","profile":"balanced","text":"Chinese ID: 110105199003070017 recorded in dossier.","expected":[{"detector_key":"cn.rin","value":"110105199003070017"}]}
 {"id":"prose_cn_rin_x","medium":"text","profile":"balanced","text":"Resident ID: 11010519900307005X recorded in dossier.","expected":[{"detector_key":"cn.rin","value":"11010519900307005X"}]}
 {"id":"prose_finance_card_pan","medium":"text","profile":"balanced","text":"Payment card 4276 3800 1234 5679 charged successfully.","expected":[{"detector_key":"card.pan","value":"4276 3800 1234 5679"}]}

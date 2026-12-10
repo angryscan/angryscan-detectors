@@ -70,6 +70,8 @@ scoring:
     password: -4.0
     dod: -4.0
     edipi: -4.0
+    deers: -4.0
+    department of defense: -4.0
     phone: -4.0
     mobile: -4.0
     tel: -4.0
