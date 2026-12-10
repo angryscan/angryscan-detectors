@@ -56,13 +56,19 @@ scoring:
     mobile: 3.5
     tel: 3.5
     звонить: 3.0
-    контакт: 2.0
+    контакт: 4.0
     инн: -4.0
     inn: -4.0
     снилс: -4.0
     snils: -4.0
     огрн: -4.0
     ogrn: -4.0
+    заказ: -4.0
+    order: -4.0
+    артикул: -4.0
+    sku: -4.0
+    цена: -4.0
+    price: -4.0
     api_key: -4.0
     token: -4.0
     secret: -4.0
@@ -99,3 +105,5 @@ tests:
       field: "order_timestamp"
     - text: "ИНН 89161234567"
       context: "ИНН"
+    - text: "Заказ 89161234567 оформлен"
+      medium: "text"

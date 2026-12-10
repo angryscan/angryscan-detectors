@@ -48,7 +48,6 @@ scoring:
     id: -3.5
   context_weights:
     инн: 4.0
-    инна: 4.0
     инном: 4.0
     инну: 4.0
     inn: 4.0
