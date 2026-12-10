@@ -14,7 +14,27 @@ validators:
 recognizer:
   kind: "anchored_window"
   anchor_groups:
-    - literals: ["St", "Street", "Ave", "Avenue", "Blvd", "Boulevard", "Rd", "Road", "Dr", "Drive", "Ln", "Lane", "Way", "Ct", "Court", "Pl", "Place", "Pkwy", "Parkway"]
+    - literals: [
+        " St.", " St,", " St ", "\tSt.", "\tSt,", "\tSt ",
+        " Ave.", " Ave,", " Ave ", "\tAve.", "\tAve,", "\tAve ",
+        " Blvd.", " Blvd,", " Blvd ", "\tBlvd.", "\tBlvd,", "\tBlvd ",
+        " Rd.", " Rd,", " Rd ", "\tRd.", "\tRd,", "\tRd ",
+        " Dr.", " Dr,", " Dr ", "\tDr.", "\tDr,", "\tDr ",
+        " Ln.", " Ln,", " Ln ", "\tLn.", "\tLn,", "\tLn ",
+        " Way.", " Way,", " Way ", "\tWay.", "\tWay,", "\tWay ",
+        " Ct.", " Ct,", " Ct ", "\tCt.", "\tCt,", "\tCt ",
+        " Pl.", " Pl,", " Pl ", "\tPl.", "\tPl,", "\tPl ",
+        " Pkwy.", " Pkwy,", " Pkwy ", "\tPkwy.", "\tPkwy,", "\tPkwy ",
+        " Street", "\tStreet",
+        " Avenue", "\tAvenue",
+        " Boulevard", "\tBoulevard",
+        " Road", "\tRoad",
+        " Drive", "\tDrive",
+        " Lane", "\tLane",
+        " Court", "\tCourt",
+        " Place", "\tPlace",
+        " Parkway", "\tParkway"
+      ]
       case_insensitive: true
   min_distinct_groups: 1
   max_left_bytes: 16
@@ -61,6 +81,8 @@ tests:
     - text: "1600 Pennsylvania Blvd, Washington, DC 20500"
       field: ""
       medium: "cell"
+    - text: "456 Oak\tSt. Austin, TX 78701"
+    - text: "789 Pine Ln Springfield IL 62701"
   fp:
     - text: "Main St in downtown Springfield"
     - text: "123 Main St, Springfield"

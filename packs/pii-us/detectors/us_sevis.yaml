@@ -14,10 +14,6 @@ validators:
   - SequenceQuality:
       min_unique_chars: 4
       max_zero_ratio_bp: 7500
-recognizer:
-  kind: "prefix_anchored"
-  prefixes: ["N"]
-  case_insensitive: false
 scoring:
   prior: -3.2
   report_threshold: 0.70
