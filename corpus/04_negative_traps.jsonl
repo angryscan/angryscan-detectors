@@ -1,0 +1,22 @@
+{"id":"trap_secret_changeme","medium":"text","profile":"balanced","text":"{\"password\": \"changeme\"}","expected":[]}
+{"id":"trap_secret_example_token","medium":"text","profile":"balanced","text":"{\"api_key\": \"example_token_value\"}","expected":[]}
+{"id":"trap_secret_your_api_key_here","medium":"text","profile":"balanced","text":"{\"token\": \"your_api_key_here\"}","expected":[]}
+{"id":"trap_combo_env_var","medium":"text","profile":"balanced","text":"user@example.org:${DB_PASS}","expected":[{"detector_key":"pii.email","value":"user@example.org"}],"forbidden_detectors":["auth.password_combo","auth.password"]}
+{"id":"trap_combo_example_suffix","medium":"text","profile":"balanced","text":"user@example.org:K9mP2x-example","expected":[{"detector_key":"pii.email","value":"user@example.org"}],"forbidden_detectors":["auth.password_combo","auth.password"]}
+{"id":"trap_secret_masked_stars","medium":"text","profile":"balanced","text":"{\"password\": \"********\"}","expected":[]}
+{"id":"trap_password_prose_ru","medium":"text","profile":"balanced","text":"пароль для входа в личный кабинет","expected":[]}
+{"id":"trap_stripe_publishable","medium":"text","profile":"balanced","text":"STRIPE_PUBLISHABLE_KEY=pk_live_9kQp2mXz7vR4nLw8cYt5hBf3jD","expected":[]}
+{"id":"trap_ip_invalid_octets","medium":"text","profile":"balanced","text":"999.1.2.3 and 168.257.89.11 and 192.168.1.1.1 and 000.021.01.0123555","expected":[]}
+{"id":"trap_time_and_ipv6_empty_mac","medium":"text","profile":"balanced","text":"12:34:56 and :: and aa:bb:cc:dd:ee:ff and 1234:1234:1234:1234:1234","expected":[]}
+{"id":"trap_semver_version","medium":"text","profile":"balanced","text":"release v1.2.3 deployed","expected":[]}
+{"id":"trap_prose_ru_ordinary_task","medium":"text","profile":"balanced","text":"рядовая задача для рядовых сотрудников","expected":[]}
+{"id":"trap_prose_en_company_inner","medium":"text","profile":"balanced","text":"company inner id 500100732259","expected":[]}
+{"id":"trap_palindrome_digits","medium":"text","profile":"balanced","text":"reference 12344321 and 1234432112344321","expected":[]}
+{"id":"trap_bad_checksum_snils","medium":"text","profile":"balanced","text":"СНИЛС: 112-233-445 90","expected":[]}
+{"id":"trap_bad_checksum_inn","medium":"text","profile":"balanced","text":"ИНН: 7712345679 и 501234567809","expected":[]}
+{"id":"trap_bad_checksum_luhn","medium":"text","profile":"balanced","text":"Карта: 4276 3800 1234 5670","expected":[]}
+{"id":"trap_bad_checksum_xrp","medium":"text","profile":"balanced","text":"XRP: raLnyR4PTuc5SgXGHqYA894a4eoKqoFwx","expected":[]}
+{"id":"trap_bad_checksum_bch","medium":"text","profile":"balanced","text":"BCH: bitcoincash:qqqsyqcyq5rqwzqfpg9scrgwpugpzysnzstne440kx","expected":[]}
+{"id":"trap_bad_checksum_bip39","medium":"text","profile":"balanced","text":"seed: abandon amount liar amount expire adjust cage candy arch gather drum buzz","expected":[]}
+{"id":"trap_bad_checksum_ton","medium":"text","profile":"balanced","text":"TON: EQABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fIP8C","expected":[]}
+{"id":"trap_bad_cn_rin_x_and_date","medium":"text","profile":"balanced","text":"Chinese ID: 11010519900307001X and 110105200002300015","expected":[]}

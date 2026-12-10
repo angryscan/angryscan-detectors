@@ -23,6 +23,7 @@ scoring:
   field_weights:
     dod_id: 6.0
     edipi: 6.0
+    deers_id: 6.0
     dod: 5.8
     cac_edipi: 6.0
     order_id: -5.0
