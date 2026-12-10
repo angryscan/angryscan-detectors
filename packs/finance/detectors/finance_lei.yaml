@@ -4,7 +4,7 @@ severity: "medium"
 category: "finance"
 jurisdiction: "global"
 tags: ["finance", "lei", "iso17442"]
-pattern: '[0-9A-Z]{20}'
+pattern: '[0-9A-Z]{18}\d{2}'
 max_match_bytes: 20
 boundary: "Alnum"
 normalizer: "Raw"
@@ -18,10 +18,10 @@ validators:
       rotate_prefix: 0
       expected_rem: 1
 scoring:
-  prior: -1.0
+  prior: -2.0
   report_threshold: 0.70
   high_recall_threshold: 0.35
-  pattern_llr: 2.0
+  pattern_llr: 1.5
   full_cell_llr: 2.0
   field_weights:
     lei: 4.5
@@ -46,6 +46,11 @@ scoring:
     legal entity identifier: 3.5
     код lei: 3.5
     эмитент: 1.5
+    aws: -4.0
+    access_key: -4.0
+    aws_access_key_id: -4.0
+    token: -3.0
+    secret: -3.0
   left_ctx: 64
   right_ctx: 48
 mask_default:
@@ -62,8 +67,17 @@ tests:
     - text: "5493006MHB84DD0ZWV18"
       field: ""
       medium: "cell"
+    - text: "5493006MHB84DD0ZWV18"
+      medium: "text"
+      profile: "high_recall"
   fp:
     - text: "5493006MHB84DD0ZWV19"
+    - text: "5493006MHB84DD0ZWVAM"
     - text: "INTERNALCONFIGURATION"
     - text: "5493006MHB84DD0ZWV18"
+      medium: "text"
+    - text: "5493006MHB84DD0ZWV18"
       field: "order_id"
+    - text: "aws_access_key_id = AKIA4K9M2N7P5Q8R3T04"
+      context: "aws_access_key_id"
+      profile: "high_recall"

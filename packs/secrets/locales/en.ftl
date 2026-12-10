@@ -20,7 +20,7 @@ detector-secret-slack-token-name = Slack API Token
 detector-secret-slack-token-description = Slack workspace bot, user, or app-level token (xoxb-, xoxp-, xoxa-, xoxr-, xoxs-, xapp-).
 
 detector-secret-stripe-key-name = Stripe Live API Key
-detector-secret-stripe-key-description = Stripe live secret, restricted, or publishable API key (sk_live_, rk_live_, pk_live_).
+detector-secret-stripe-key-description = Stripe live secret or restricted API key (sk_live_, rk_live_).
 
 detector-secret-gcp-api-key-name = Google Cloud API Key
 detector-secret-gcp-api-key-description = 39-character Google Cloud / Firebase API key starting with AIza.

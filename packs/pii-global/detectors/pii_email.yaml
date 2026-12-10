@@ -47,7 +47,7 @@ mask_default:
 tests:
   tp:
     - text: "Contact: ivan.petrov@example.com for details"
-    - text: "user+alerts@sub.corp.local"
+    - text: "user+alerts@sub.corp.example"
       field: "email"
     - text: "alex@domain.org"
       field: ""

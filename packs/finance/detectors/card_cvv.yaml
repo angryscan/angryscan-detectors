@@ -34,8 +34,12 @@ scoring:
     cvc: 6.0
     cvv2: 6.0
     cvc2: 6.0
-    security: 2.5
-    code: 1.5
+    cav: 5.5
+    cav2: 5.5
+    csc: 5.5
+    security: 3.5
+    code: 2.2
+    card: 1.8
     price: -6.0
     amount: -6.0
     port: -6.0
@@ -76,6 +80,8 @@ tests:
       context: "CAV2"
     - text: "742"
       field: "cid"
+    - text: "742"
+      field: "card_security_code"
     - text: "7429"
       field: ""
       medium: "cell"

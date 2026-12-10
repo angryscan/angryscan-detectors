@@ -22,10 +22,10 @@ validators:
       char_map: "iso3779_vin"
       check_alphabet: "0123456789X"
 scoring:
-  prior: -1.0
+  prior: -2.0
   report_threshold: 0.70
   high_recall_threshold: 0.35
-  pattern_llr: 2.0
+  pattern_llr: 1.5
   full_cell_llr: 2.0
   field_weights:
     vin: 4.5
@@ -48,6 +48,10 @@ scoring:
     chassis: 2.0
     кузов: 2.0
     вин: 3.5
+    api_key: -4.0
+    token: -4.0
+    password: -4.0
+    secret: -4.0
   left_ctx: 48
   right_ctx: 32
 mask_default:
@@ -64,8 +68,16 @@ tests:
     - text: "1M8GDM9AXKP042788"
       field: ""
       medium: "cell"
+    - text: "1M8GDM9AXKP042788"
+      medium: "text"
+      profile: "high_recall"
   fp:
     - text: "1M8GDM9A0KP042788"
     - text: "1I8GDM9AXKP042788"
     - text: "1M8GDM9AXKP042788"
+      medium: "text"
+    - text: "1M8GDM9AXKP042788"
       field: "order_id"
+    - text: 'api_key = "1M8GDM9AXKP042788"'
+      context: "api_key"
+      profile: "high_recall"

@@ -50,6 +50,14 @@ scoring:
     digest: 2.0
     хеш: 2.0
     хэш: 2.0
+    api_key: -4.0
+    secret_key: -4.0
+    client_secret: -4.0
+    access_token: -4.0
+    auth_token: -4.0
+    bearer: -3.5
+    token: -3.0
+    secret: -3.0
   left_ctx: 48
   right_ctx: 32
 mask_default:
@@ -68,3 +76,5 @@ tests:
     - text: "deadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeef"
     - text: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       field: "api_key"
+    - text: 'token = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"'
+      context: "token"

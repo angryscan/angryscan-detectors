@@ -43,6 +43,14 @@ scoring:
     hash: 2.0
     digest: 2.0
     хеш: 2.0
+    api_key: -4.0
+    secret_key: -4.0
+    client_secret: -4.0
+    access_token: -4.0
+    auth_token: -4.0
+    bearer: -3.5
+    token: -3.0
+    secret: -3.0
   left_ctx: 48
   right_ctx: 32
 mask_default:
@@ -60,3 +68,5 @@ tests:
     - text: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
     - text: "cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e"
       field: "signature"
+    - text: 'token = "cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e"'
+      context: "token"

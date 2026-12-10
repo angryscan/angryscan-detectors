@@ -20,7 +20,7 @@ detector-secret-slack-token-name = API-токен Slack
 detector-secret-slack-token-description = Токен бота, пользователя или приложения Slack (xoxb-, xoxp-, xoxa-, xoxr-, xoxs-, xapp-).
 
 detector-secret-stripe-key-name = Боевой ключ Stripe
-detector-secret-stripe-key-description = Боевой секретный, ограниченный или публичный ключ Stripe (sk_live_, rk_live_, pk_live_).
+detector-secret-stripe-key-description = Боевой секретный или ограниченный ключ Stripe (sk_live_, rk_live_).
 
 detector-secret-gcp-api-key-name = API-ключ Google Cloud
 detector-secret-gcp-api-key-description = 39-символьный ключ API Google Cloud / Firebase с префиксом AIza.

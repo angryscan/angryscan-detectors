@@ -24,8 +24,8 @@ jobs:
           workspaces: angryscan
       - name: Validate detector specifications
         run: |
-          if [ -z "$(find angryscan-detectors/detectors \( -name '*.yaml' -o -name '*.yml' \) -print -quit)" ]; then
-            echo "Error: no detector YAML files found in angryscan-detectors/detectors" >&2
+          if [ -z "$(find angryscan-detectors/packs/*/detectors \( -name '*.yaml' -o -name '*.yml' \) -print -quit)" ]; then
+            echo "Error: no detector YAML files found in angryscan-detectors/packs/*/detectors" >&2
             exit 1
           fi
-          cargo run --manifest-path angryscan/Cargo.toml -p ads-pack --features compiler --bin ads-pack-dev -- validate --dir angryscan-detectors
+          cargo run --manifest-path angryscan/Cargo.toml -p ads-cli -- pack validate --dir angryscan-detectors/packs

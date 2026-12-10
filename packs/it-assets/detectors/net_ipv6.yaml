@@ -33,9 +33,12 @@ scoring:
     timestamp: -6.0
   context_weights:
     ipv6: 2.5
-    ip: 1.5
+    ip: 2.0
     host: 1.5
+    server: 1.5
     endpoint: 1.5
+    сервер: 1.5
+    адрес: 1.0
   left_ctx: 48
   right_ctx: 32
 mask_default:
