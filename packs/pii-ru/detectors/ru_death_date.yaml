@@ -6,7 +6,7 @@ jurisdiction: "ru"
 tags: ["pii", "ru", "death-date", "date"]
 pattern: '(?:(?:[12]\d|3[01]|0?[1-9])[./-](?:1[0-2]|0?[1-9])[./-](?:19|20)\d{2}|(?:19|20)\d{2}[./-](?:1[0-2]|0?[1-9])[./-](?:[12]\d|3[01]|0?[1-9]))'
 max_match_bytes: 10
-boundary: "Digit"
+boundary: "WordUnicode"
 normalizer: "Raw"
 normalizer_version: 1
 validators:
@@ -47,6 +47,29 @@ scoring:
     created: -6.0
     timestamp: -6.0
     order: -5.0
+    цена: -5.0
+    стоимость: -5.0
+    сумма: -5.0
+    итого: -5.0
+    артикул: -5.0
+    заказ: -5.0
+    доставка: -5.0
+    остаток: -5.0
+    количество: -5.0
+    вес: -5.0
+    размер: -5.0
+    версия: -5.0
+    индекс: -5.0
+    порт: -5.0
+    штрихкод: -5.0
+    ts: -5.0
+    updated: -5.0
+    modified: -5.0
+    epoch: -5.0
+    millis: -5.0
+    uid: -5.0
+    qty: -5.0
+    sku: -5.0
   context_weights:
     дата смерти: 6.0
     дата кончины: 6.0
@@ -81,3 +104,5 @@ tests:
       medium: "text"
     - text: "Дата рождения: 12.03.1980"
       context: "Дата рождения"
+    - text: "2020-09-14ж"
+      field: "death_date"

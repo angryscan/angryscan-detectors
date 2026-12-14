@@ -6,7 +6,7 @@ jurisdiction: "ru"
 tags: ["pii", "ru", "inn", "tax", "legal-entity"]
 pattern: '\d{10}'
 max_match_bytes: 10
-boundary: "Digit"
+boundary: "WordUnicode"
 normalizer: "DigitsOnly"
 normalizer_version: 1
 validators:
@@ -59,6 +59,37 @@ scoring:
     mobile: -5.0
     telephone: -5.0
     tel: -5.0
+    цена: -5.0
+    стоимость: -5.0
+    сумма: -5.0
+    итого: -5.0
+    артикул: -5.0
+    заказ: -5.0
+    доставка: -5.0
+    остаток: -5.0
+    количество: -5.0
+    вес: -5.0
+    размер: -5.0
+    версия: -5.0
+    индекс: -5.0
+    порт: -5.0
+    дата: -5.0
+    время: -5.0
+    штрихкод: -5.0
+    ts: -5.0
+    updated: -5.0
+    modified: -5.0
+    epoch: -5.0
+    millis: -5.0
+    uid: -5.0
+    qty: -5.0
+    паспортные: -6.0
+    паспортом: -6.0
+    паспорту: -6.0
+    полиса: -6.0
+    сберкнижки: -6.0
+    водительского: -6.0
+    телефона: -5.0
   context_weights:
     инн: 4.0
     инном: 4.0
@@ -109,6 +140,11 @@ tests:
     - text: "7707083893"
       medium: "text"
       profile: "high_recall"
+    - text: "ИНН:7712345671"
+      context: "ИНН"
+    - text: "ID-7712345671"
+      medium: "text"
+      profile: "high_recall"
   fp:
     - text: "7707083890"
     - text: "0000000000"
@@ -127,3 +163,13 @@ tests:
       field: "deers"
     - text: "2482930080"
       field: "серия_номер_паспорта"
+    - text: "abc7712345671def"
+      field: "inn"
+    - text: "7712345671ж"
+      field: "inn"
+    - text: "7712345671"
+      field: "цена"
+    - text: "7712345671"
+      field: "дата_создания"
+    - text: "7712345671"
+      field: "паспортные_данные"

@@ -6,7 +6,7 @@ jurisdiction: "global"
 tags: ["pii", "social", "handle", "profile"]
 pattern: '(?:(?:[vV][kK]\.[cC][oO][mM]|[tT]\.[mM][eE]|[gG][iI][tT][hH][uU][bB]\.[cC][oO][mM]|[lL][iI][nN][kK][eE][dD][iI][nN]\.[cC][oO][mM]/[iI][nN]|[xX]\.[cC][oO][mM]|[iI][nN][sS][tT][aA][gG][rR][aA][mM]\.[cC][oO][mM]|[oO][kK]\.[rR][uU])/@?[A-Za-z0-9_][A-Za-z0-9_.-]{1,62}[A-Za-z0-9_]|@[A-Za-z][A-Za-z0-9_]{2,31})'
 max_match_bytes: 81
-boundary: "WordAscii"
+boundary: "WordUnicode"
 normalizer: "AsciiLower"
 normalizer_version: 1
 validators:
@@ -102,3 +102,5 @@ tests:
     - text: "@here"
       field: "telegram"
     - text: "user@example.com"
+    - text: "@ivan_devж"
+      field: "telegram"

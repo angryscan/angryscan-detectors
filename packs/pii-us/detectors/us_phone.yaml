@@ -6,7 +6,7 @@ jurisdiction: "us"
 tags: ["pii", "us", "phone", "contact"]
 pattern: '(?:\+?1[-.\s]?)?\(?[2-9]\d{2}\)?[-.\s]?[2-9]\d{2}[-.\s]?\d{4}'
 max_match_bytes: 17
-boundary: "WordAscii"
+boundary: "WordUnicode"
 normalizer: "DigitsOnly"
 normalizer_version: 1
 validators:
@@ -64,6 +64,29 @@ scoring:
     снилс: -4.5
     огрн: -4.5
     кпп: -4.5
+    цена: -5.0
+    стоимость: -5.0
+    сумма: -5.0
+    итого: -5.0
+    артикул: -5.0
+    доставка: -5.0
+    остаток: -5.0
+    количество: -5.0
+    вес: -5.0
+    размер: -5.0
+    версия: -5.0
+    индекс: -5.0
+    порт: -5.0
+    дата: -5.0
+    время: -5.0
+    штрихкод: -5.0
+    ts: -5.0
+    updated: -5.0
+    modified: -5.0
+    epoch: -5.0
+    millis: -5.0
+    uid: -5.0
+    qty: -5.0
   context_weights:
     phone: 4.0
     telephone: 4.0
@@ -138,3 +161,5 @@ tests:
       profile: "high_recall"
     - text: "4612374821"
       field: "паспорт"
+    - text: "212-555-0199ж"
+      field: "phone_number"

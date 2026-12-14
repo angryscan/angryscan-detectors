@@ -6,7 +6,7 @@ jurisdiction: "ru"
 tags: ["pii", "ru", "okpo", "legal-entity"]
 pattern: '\d{8}'
 max_match_bytes: 8
-boundary: "Digit"
+boundary: "WordUnicode"
 normalizer: "DigitsOnly"
 normalizer_version: 1
 validators:
@@ -42,6 +42,37 @@ scoring:
     sku: -5.0
     date: -5.0
     id: -3.5
+    цена: -5.0
+    стоимость: -5.0
+    сумма: -5.0
+    итого: -5.0
+    артикул: -5.0
+    заказ: -5.0
+    доставка: -5.0
+    остаток: -5.0
+    количество: -5.0
+    вес: -5.0
+    размер: -5.0
+    версия: -5.0
+    индекс: -5.0
+    порт: -5.0
+    дата: -5.0
+    время: -5.0
+    штрихкод: -5.0
+    ts: -5.0
+    updated: -5.0
+    modified: -5.0
+    epoch: -5.0
+    millis: -5.0
+    uid: -5.0
+    qty: -5.0
+    паспортные: -6.0
+    паспортом: -6.0
+    паспорту: -6.0
+    полиса: -6.0
+    сберкнижки: -6.0
+    водительского: -6.0
+    телефона: -5.0
   context_weights:
     окпо: 5.0
     okpo: 5.0
@@ -73,3 +104,5 @@ tests:
       medium: "text"
     - text: "54321982"
       field: "order_timestamp"
+    - text: "10000062ж"
+      field: "okpo"

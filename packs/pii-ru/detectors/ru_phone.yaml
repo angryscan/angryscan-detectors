@@ -6,7 +6,7 @@ jurisdiction: "ru"
 tags: ["pii", "ru", "phone", "contact"]
 pattern: '(?:\+?7|8)[\s\-(]{0,4}(?:9\d{2}|800|49[589]|812|343|351|383|391|395|421|423|472|473|474|475|481|482|483|484|485|486|487|491|492|493|494|831|843|846|861|863)[\s\-)]{0,4}\d{3}[\s\-]?\d{2}[\s\-]?\d{2}'
 max_match_bytes: 26
-boundary: "WordAscii"
+boundary: "WordUnicode"
 normalizer: "DigitsOnly"
 normalizer_version: 1
 validators:
@@ -55,6 +55,27 @@ scoring:
     артикул: -4.0
     цена: -4.0
     цены: -4.0
+    стоимость: -5.0
+    сумма: -5.0
+    итого: -5.0
+    доставка: -5.0
+    остаток: -5.0
+    количество: -5.0
+    вес: -5.0
+    размер: -5.0
+    версия: -5.0
+    индекс: -5.0
+    порт: -5.0
+    дата: -5.0
+    время: -5.0
+    штрихкод: -5.0
+    ts: -5.0
+    updated: -5.0
+    modified: -5.0
+    epoch: -5.0
+    millis: -5.0
+    uid: -5.0
+    qty: -5.0
   context_weights:
     тел: 4.0
     телефон: 4.0
@@ -125,3 +146,5 @@ tests:
     - text: "89161234567"
       field: "order_id"
       profile: "high_recall"
+    - text: "а89161234567б"
+      field: "phone"
