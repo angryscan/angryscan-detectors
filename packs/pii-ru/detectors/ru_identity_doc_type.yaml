@@ -20,7 +20,7 @@ scoring:
   prior: -0.5
   report_threshold: 0.70
   high_recall_threshold: 0.45
-  pattern_llr: 2.0
+  pattern_llr: 1.1
   full_cell_llr: 1.5
   field_weights:
     identity_doc_type: 4.5
@@ -34,10 +34,21 @@ scoring:
     документа: 3.0
     личность: 3.0
   context_weights:
-    документ: 2.0
     удостоверяющий личность: 3.0
     вид документа: 2.5
     тип документа: 2.5
+    сведения о документе: 2.5
+    "документ:": 2.0
+    анкета: 1.5
+    статья: -3.0
+    новости: -3.0
+    история: -3.0
+    курс: -3.0
+    университет: -3.0
+    фильм: -3.0
+    книга: -3.0
+    title: -3.0
+    article: -3.0
   left_ctx: 48
   right_ctx: 24
 mask_default:
@@ -48,11 +59,14 @@ mask_default:
 tests:
   tp:
     - text: "Вид документа: паспорт гражданина РФ"
+    - text: "паспорт гражданина РФ"
+      profile: "high_recall"
     - text: "свидетельство о рождении"
       field: "doc_type"
     - text: "загранпаспорт"
       field: ""
       medium: "cell"
   fp:
+    - text: "паспорт гражданина РФ"
     - text: "договор аренды помещения"
     - text: "счет-фактура на оплату"

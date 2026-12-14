@@ -20,7 +20,7 @@ scoring:
   prior: -0.5
   report_threshold: 0.70
   high_recall_threshold: 0.45
-  pattern_llr: 2.0
+  pattern_llr: 1.1
   full_cell_llr: 1.5
   field_weights:
     security_affiliation: 4.5
@@ -33,11 +33,22 @@ scoring:
     ведомство: 3.5
     служба: 2.5
   context_weights:
+    место службы: 3.0
+    ведомство: 2.5
     сотрудник: 2.5
     служащий: 2.5
-    ведомство: 2.5
-    служба: 2.0
     принадлежность: 2.5
+    анкета: 1.5
+    резюме: 1.5
+    статья: -3.0
+    новости: -3.0
+    история: -3.0
+    курс: -3.0
+    университет: -3.0
+    фильм: -3.0
+    книга: -3.0
+    title: -3.0
+    article: -3.0
   left_ctx: 48
   right_ctx: 24
 mask_default:
@@ -48,11 +59,15 @@ mask_default:
 tests:
   tp:
     - text: "Сотрудник ФСБ России"
+    - text: "Место службы: ФСБ России"
+    - text: "федеральная служба безопасности"
+      profile: "high_recall"
     - text: "Министерство внутренних дел"
       field: "affiliation"
     - text: "МВД РФ"
       field: ""
       medium: "cell"
   fp:
+    - text: "федеральная служба безопасности"
     - text: "Московская область (МО)"
     - text: "Департамент информационных технологий"
