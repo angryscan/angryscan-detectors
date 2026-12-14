@@ -59,6 +59,45 @@ scoring:
     timestamp: -6.0
     order: -4.0
     id: -3.0
+    цена: -6.0
+    стоимость: -6.0
+    сумма: -6.0
+    итого: -6.0
+    артикул: -6.0
+    заказ: -5.0
+    доставка: -5.0
+    остаток: -5.0
+    количество: -5.0
+    вес: -5.0
+    размер: -5.0
+    версия: -5.0
+    индекс: -5.0
+    порт: -5.0
+    дата: -5.0
+    время: -5.0
+    штрихкод: -5.0
+    ts: -5.0
+    updated: -5.0
+    modified: -5.0
+    epoch: -5.0
+    millis: -5.0
+    uid: -5.0
+    qty: -5.0
+    sku: -6.0
+    art: -6.0
+    version: -6.0
+    code: -5.0
+    код: -5.0
+    inn: -6.0
+    инн: -6.0
+    snils: -6.0
+    снилс: -6.0
+    phone: -5.0
+    телефон: -5.0
+    address: -5.0
+    адрес: -5.0
+    status: -5.0
+    статус: -5.0
   context_weights:
     login: 4.5
     username: 4.5
@@ -100,3 +139,15 @@ tests:
       field: ""
       medium: "cell"
     - text: "username: this.registerViewModel.user.username"
+    - text: "1967.50"
+      field: "цена"
+      medium: "cell"
+      peers:
+        - name: "пароль"
+          value: "Sy6jkZ9hF5!15"
+    - text: "A-9751"
+      field: "артикул"
+      medium: "cell"
+      peers:
+        - name: "пароль"
+          value: "Sy6jkZ9hF5!15"

@@ -18,7 +18,7 @@ scoring:
   report_threshold: 0.70
   high_recall_threshold: 0.35
   pattern_llr: 1.5
-  full_cell_llr: 3.0
+  full_cell_llr: 1.0
   field_weights:
     npi: 5.0
     npi_number: 5.0
@@ -126,6 +126,7 @@ tests:
     - text: "1487654323"
       field: ""
       medium: "cell"
+      profile: "high_recall"
     - text: "1487654323"
       medium: "text"
       profile: "high_recall"
@@ -144,3 +145,9 @@ tests:
       field: "серия_номер_паспорта"
     - text: "2156789010ж"
       field: "npi"
+    - text: "1487654323"
+      field: ""
+      medium: "cell"
+    - text: "1487654323"
+      field: "col_3"
+      medium: "cell"

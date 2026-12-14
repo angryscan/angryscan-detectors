@@ -19,7 +19,7 @@ scoring:
   report_threshold: 0.70
   high_recall_threshold: 0.38
   pattern_llr: 1.5
-  full_cell_llr: 3.0
+  full_cell_llr: 1.0
   field_weights:
     phone: 4.5
     us_phone: 4.5
@@ -132,6 +132,7 @@ tests:
     - text: "(650) 341-7890"
       field: ""
       medium: "cell"
+      profile: "high_recall"
     - text: "415-890-2345"
       medium: "text"
       profile: "high_recall"
@@ -163,3 +164,9 @@ tests:
       field: "паспорт"
     - text: "212-555-0199ж"
       field: "phone_number"
+    - text: "4158902345"
+      field: ""
+      medium: "cell"
+    - text: "4158902345"
+      field: "col_3"
+      medium: "cell"

@@ -49,7 +49,7 @@ scoring:
   report_threshold: 0.70
   high_recall_threshold: 0.35
   pattern_llr: 1.5
-  full_cell_llr: 2.5
+  full_cell_llr: 1.0
   field_weights:
     ssn: 5.0
     social_security: 5.0
@@ -130,6 +130,7 @@ tests:
     - text: "742-19-8304"
       field: ""
       medium: "cell"
+      profile: "high_recall"
     - text: "412-58-7391"
       medium: "text"
       profile: "high_recall"
@@ -145,3 +146,9 @@ tests:
       field: "order_id"
     - text: "412-58-7391"
       field: "order_timestamp"
+    - text: "742198304"
+      field: ""
+      medium: "cell"
+    - text: "742198304"
+      field: "col_3"
+      medium: "cell"

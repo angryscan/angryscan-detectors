@@ -31,9 +31,9 @@ scoring:
   pattern_llr: 0.0
   full_cell_llr: 0.0
   field_weights:
-    death_date: 6.0
-    date_of_death: 6.0
-    дата_смерти: 6.0
+    death_date: 6.5
+    date_of_death: 6.5
+    дата_смерти: 6.5
     order_id: -5.0
     created_at: -6.0
   field_token_weights:
@@ -71,14 +71,14 @@ scoring:
     qty: -5.0
     sku: -5.0
   context_weights:
-    дата смерти: 6.0
-    дата кончины: 6.0
-    умер: 5.8
-    умерла: 5.8
-    скончался: 5.8
-    скончалась: 5.8
-    death_date: 6.0
-    date of death: 6.0
+    дата смерти: 6.5
+    дата кончины: 6.5
+    умер: 6.5
+    умерла: 6.5
+    скончался: 6.5
+    скончалась: 6.5
+    death_date: 6.5
+    date of death: 6.5
     дата рождения: -6.0
     родился: -6.0
     birth_date: -6.0

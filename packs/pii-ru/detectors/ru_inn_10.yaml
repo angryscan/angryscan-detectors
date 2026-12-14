@@ -21,7 +21,7 @@ scoring:
   report_threshold: 0.70
   high_recall_threshold: 0.35
   pattern_llr: 1.5
-  full_cell_llr: 3.0
+  full_cell_llr: 1.0
   field_weights:
     inn: 4.5
     инн: 4.5
@@ -137,6 +137,7 @@ tests:
     - text: "7707083893"
       field: ""
       medium: "cell"
+      profile: "high_recall"
     - text: "7707083893"
       medium: "text"
       profile: "high_recall"
@@ -173,3 +174,9 @@ tests:
       field: "дата_создания"
     - text: "7712345671"
       field: "паспортные_данные"
+    - text: "7707083893"
+      field: ""
+      medium: "cell"
+    - text: "7707083893"
+      field: "col_3"
+      medium: "cell"

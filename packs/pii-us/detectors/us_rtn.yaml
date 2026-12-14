@@ -20,7 +20,7 @@ scoring:
   report_threshold: 0.70
   high_recall_threshold: 0.35
   pattern_llr: 1.5
-  full_cell_llr: 3.0
+  full_cell_llr: 1.0
   field_weights:
     rtn: 5.0
     aba: 5.0
@@ -111,6 +111,7 @@ tests:
     - text: "071000301"
       field: ""
       medium: "cell"
+      profile: "high_recall"
     - text: "021000021"
       medium: "text"
       profile: "high_recall"
@@ -127,3 +128,9 @@ tests:
       field: "social_security"
     - text: "111000025ж"
       field: "routing_number"
+    - text: "071000301"
+      field: ""
+      medium: "cell"
+    - text: "071000301"
+      field: "col_3"
+      medium: "cell"
