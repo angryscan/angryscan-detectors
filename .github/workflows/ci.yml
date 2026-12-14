@@ -59,7 +59,10 @@ jobs:
             --packs "$DIST_DIR"/*.adspack \
             --pubkey "$DIST_DIR/ci.pub" \
             --corpus angryscan-detectors/corpus \
-            --require-full-coverage
+            --require-full-coverage \
+            --strict-fp \
+            --check-parity \
+            --pack-subsets single
           (cd "$DIST_DIR" && sha256sum *.adspack ci.pub > checksums.sha256)
       - name: Upload pack artifacts
         uses: actions/upload-artifact@v4
