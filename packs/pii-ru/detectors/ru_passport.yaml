@@ -6,7 +6,7 @@ jurisdiction: "ru"
 tags: ["pii", "ru", "passport", "identity-document"]
 pattern: '\d{2}[ -]?\d{2}(?:[ №-]{0,3}|[ \t]{1,4}(?:[Нн]омер|[Nn]o\.?)[ \t]{1,4})\d{6}'
 max_match_bytes: 30
-boundary: "Digit"
+boundary: "WordUnicode"
 normalizer: "DigitsOnly"
 normalizer_version: 1
 validators:
@@ -31,11 +31,15 @@ scoring:
     паспорт: 5.5
     passport_number: 5.5
     серия_номер_паспорта: 5.5
+    паспортные_данные: 5.5
     order_id: -5.0
     created_at: -6.0
   field_token_weights:
     passport: 5.5
     паспорт: 5.5
+    паспорта: 5.5
+    паспортные: 5.5
+    паспортный: 5.5
     серия: 2.5
     price: -6.0
     amount: -6.0
@@ -46,6 +50,30 @@ scoring:
     phone: -5.0
     inn: -5.0
     id: -3.5
+    цена: -5.0
+    стоимость: -5.0
+    сумма: -5.0
+    итого: -5.0
+    артикул: -5.0
+    заказ: -5.0
+    доставка: -5.0
+    остаток: -5.0
+    количество: -5.0
+    вес: -5.0
+    размер: -5.0
+    версия: -5.0
+    индекс: -5.0
+    порт: -5.0
+    дата: -5.0
+    время: -5.0
+    штрихкод: -5.0
+    ts: -5.0
+    updated: -5.0
+    modified: -5.0
+    epoch: -5.0
+    millis: -5.0
+    uid: -5.0
+    qty: -5.0
   context_weights:
     паспорт: 5.0
     passport: 4.5
@@ -76,6 +104,8 @@ tests:
       context: "Паспорт"
     - text: "4512345678"
       field: "passport"
+    - text: "35 25 306108"
+      field: "паспортные_данные"
     - text: "Паспорт 4512 № 345678"
       context: "Паспорт"
     - text: "паспорт 4612 374821 и инн 504512398762"
@@ -89,3 +119,5 @@ tests:
       field: "order_timestamp"
     - text: "ИНН: 7707083893"
       medium: "text"
+    - text: "4512345678ж"
+      field: "passport"

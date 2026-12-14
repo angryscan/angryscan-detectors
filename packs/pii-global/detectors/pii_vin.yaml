@@ -6,7 +6,7 @@ jurisdiction: "global"
 tags: ["pii", "vehicle", "vin", "iso3779"]
 pattern: '[A-HJ-NPR-Z0-9]{17}'
 max_match_bytes: 17
-boundary: "Alnum"
+boundary: "WordUnicode"
 normalizer: "Raw"
 normalizer_version: 1
 validators:
@@ -95,3 +95,5 @@ tests:
       field: "tcn"
     - text: "1M8GDM9AXKP042788"
       field: "service_api_key"
+    - text: "WVWZZZ1J2ZXW00001ж"
+      field: "vin"

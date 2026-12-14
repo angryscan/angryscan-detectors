@@ -57,6 +57,30 @@ scoring:
     signature: -5.0
     order: -4.0
     timestamp: -6.0
+    цена: -5.0
+    стоимость: -5.0
+    итого: -5.0
+    артикул: -5.0
+    заказ: -5.0
+    доставка: -5.0
+    остаток: -5.0
+    количество: -5.0
+    вес: -5.0
+    размер: -5.0
+    версия: -5.0
+    индекс: -5.0
+    порт: -5.0
+    дата: -5.0
+    время: -5.0
+    штрихкод: -5.0
+    ts: -5.0
+    updated: -5.0
+    modified: -5.0
+    epoch: -5.0
+    millis: -5.0
+    uid: -5.0
+    qty: -5.0
+    sku: -5.0
   context_weights:
     sha256: 3.0
     sha-256: 3.0
@@ -74,7 +98,7 @@ scoring:
     token: -3.0
     secret: -3.0
   left_ctx: 48
-  right_ctx: 32
+  right_ctx: 0
 mask_default:
   strategy: "PreserveFormat"
   keep_first: 6
@@ -86,6 +110,7 @@ tests:
       context: "sha256"
     - text: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       field: "sha256"
+    - text: "host=d90dddaf7a74cae4630d6d030392e47d52b68f056e2cb65dcdc4b792212fae99 token=sk_live_eaqRnZ7F6fzQ2EXJxa5BzQisPiDh"
   fp:
     - text: "0000000000000000000000000000000000000000000000000000000000000000"
     - text: "deadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeef"

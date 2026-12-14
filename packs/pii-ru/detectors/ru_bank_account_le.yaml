@@ -6,7 +6,7 @@ jurisdiction: "ru"
 tags: ["pii", "ru", "bank-account", "legal-entity", "finance"]
 pattern: '(?:40[1-7]\d{2}|30[12]\d{2}|40802)(?:810|643|840|978|156|826|756|392|933|980|398|036|124)\d{12}'
 max_match_bytes: 20
-boundary: "Digit"
+boundary: "WordUnicode"
 normalizer: "DigitsOnly"
 normalizer_version: 1
 validators:
@@ -19,7 +19,7 @@ scoring:
   report_threshold: 0.70
   high_recall_threshold: 0.35
   pattern_llr: 1.5
-  full_cell_llr: 3.0
+  full_cell_llr: 1.5
   field_weights:
     bank_account_le: 4.5
     settlement_account: 4.5
@@ -44,6 +44,30 @@ scoring:
     order: -4.0
     sku: -5.0
     id: -3.5
+    цена: -5.0
+    стоимость: -5.0
+    сумма: -5.0
+    итого: -5.0
+    артикул: -5.0
+    заказ: -5.0
+    доставка: -5.0
+    остаток: -5.0
+    количество: -5.0
+    вес: -5.0
+    размер: -5.0
+    версия: -5.0
+    индекс: -5.0
+    порт: -5.0
+    дата: -5.0
+    время: -5.0
+    штрихкод: -5.0
+    ts: -5.0
+    updated: -5.0
+    modified: -5.0
+    epoch: -5.0
+    millis: -5.0
+    uid: -5.0
+    qty: -5.0
   context_weights:
     расчетный счет: 4.0
     расчётный счёт: 4.0
@@ -86,3 +110,5 @@ tests:
       medium: "text"
     - text: "40702810900000123456"
       field: "order_timestamp"
+    - text: "40702643000000987654ж"
+      field: "settlement_account"

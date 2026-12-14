@@ -6,7 +6,7 @@ jurisdiction: "us"
 tags: ["pii", "us", "apo", "fpo", "dpo", "military-mail"]
 pattern: '(?:APO|FPO|DPO)[ \t]{1,4}(?:AA|AE|AP)[ \t]{1,4}\d{5}(?:-\d{4})?'
 max_match_bytes: 23
-boundary: "WordAscii"
+boundary: "WordUnicode"
 normalizer: "TrimWhitespace"
 normalizer_version: 1
 validators:
@@ -34,6 +34,30 @@ scoring:
     address: 2.0
     order: -4.0
     sku: -5.0
+    цена: -5.0
+    стоимость: -5.0
+    сумма: -5.0
+    итого: -5.0
+    артикул: -5.0
+    заказ: -5.0
+    доставка: -5.0
+    остаток: -5.0
+    количество: -5.0
+    вес: -5.0
+    размер: -5.0
+    версия: -5.0
+    индекс: -5.0
+    порт: -5.0
+    дата: -5.0
+    время: -5.0
+    штрихкод: -5.0
+    ts: -5.0
+    updated: -5.0
+    modified: -5.0
+    epoch: -5.0
+    millis: -5.0
+    uid: -5.0
+    qty: -5.0
   context_weights:
     psc: 2.0
     unit: 1.5
@@ -58,3 +82,5 @@ tests:
   fp:
     - text: "APO NY 10001"
     - text: "XYZ AE 09132"
+    - text: "жFPO AP 96349-0001"
+      field: "military_address"

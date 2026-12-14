@@ -53,6 +53,30 @@ scoring:
     секрет: -5.0
     токен: -5.0
     ключ: -5.0
+    цена: -5.0
+    стоимость: -5.0
+    итого: -5.0
+    артикул: -5.0
+    заказ: -5.0
+    доставка: -5.0
+    остаток: -5.0
+    количество: -5.0
+    вес: -5.0
+    размер: -5.0
+    версия: -5.0
+    индекс: -5.0
+    порт: -5.0
+    дата: -5.0
+    время: -5.0
+    штрихкод: -5.0
+    ts: -5.0
+    updated: -5.0
+    modified: -5.0
+    epoch: -5.0
+    millis: -5.0
+    uid: -5.0
+    qty: -5.0
+    sku: -5.0
   context_weights:
     sha512: 3.0
     sha-512: 3.0
@@ -68,7 +92,7 @@ scoring:
     token: -3.0
     secret: -3.0
   left_ctx: 48
-  right_ctx: 32
+  right_ctx: 0
 mask_default:
   strategy: "PreserveFormat"
   keep_first: 8
@@ -80,6 +104,7 @@ tests:
       context: "sha512"
     - text: "cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e"
       field: "sha512"
+    - text: "host=cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e token=sk_live_eaqRnZ7F6fzQ2EXJxa5BzQisPiDh"
   fp:
     - text: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
     - text: "cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e"

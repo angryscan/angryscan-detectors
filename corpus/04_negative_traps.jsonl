@@ -30,3 +30,169 @@
 {"id":"trap_email_asset_filenames","medium":"text","profile":"balanced","text":"Assets: icon@2x.png and logo@3x.svg rendered.","expected":[],"forbidden_detectors":["pii.email"]}
 {"id":"trap_social_blocklist_text","medium":"text","profile":"balanced","text":"CSS @media screen and contact @admin in docs","expected":[],"forbidden_detectors":["pii.social_user_id"]}
 {"id":"trap_social_blocklist_table_telegram","medium":"record","profile":"balanced","fields":[{"name":"telegram","value":"@admin"},{"name":"telegram","value":"@media"}],"expected":[],"forbidden_detectors":["pii.social_user_id"]}
+{"id":"trap_f2_combo_cyrillic_left_boundary","medium":"text","profile":"balanced","tags":["regression","f2","boundary"],"text":"жuser@mail.ru:MyS3cr3t!","expected":[],"forbidden_detectors":["auth.password_combo","pii.email","auth.password"]}
+{"id":"trap_wu_inn10_ascii_wrap","medium":"record","profile":"balanced","tags":["boundary"],"fields":[{"name":"inn","value":"abc7712345671def"}],"expected":[],"forbidden_detectors":["ru.inn.10","us.dod_id","us.npi"]}
+{"id":"trap_wu_inn12_cyr_suffix","medium":"record","profile":"balanced","tags":["boundary"],"fields":[{"name":"inn_fl","value":"027708413410ж"}],"expected":[],"forbidden_detectors":["ru.inn.12"]}
+{"id":"trap_wu_ru_phone_cyr_wrap","medium":"record","profile":"balanced","tags":["boundary"],"fields":[{"name":"phone","value":"а89161234567б"}],"expected":[],"forbidden_detectors":["ru.phone","us.phone"]}
+{"id":"trap_wu_inn10_cyr_suffix","medium":"record","profile":"balanced","tags":["boundary"],"fields":[{"name":"inn","value":"7712345671ж"}],"expected":[],"forbidden_detectors":["ru.inn.10","us.dod_id"]}
+{"id":"trap_wu_okpo8_cyr_suffix","medium":"record","profile":"balanced","tags":["boundary"],"fields":[{"name":"okpo","value":"10000062ж"}],"expected":[],"forbidden_detectors":["ru.okpo.8"]}
+{"id":"trap_wu_okpo10_cyr_suffix","medium":"record","profile":"balanced","tags":["boundary"],"fields":[{"name":"okpo","value":"9081726358ж"}],"expected":[],"forbidden_detectors":["ru.okpo.10"]}
+{"id":"trap_wu_npi_cyr_suffix","medium":"record","profile":"balanced","tags":["boundary"],"fields":[{"name":"npi","value":"2156789010ж"}],"expected":[],"forbidden_detectors":["us.npi","ru.inn.10"]}
+{"id":"trap_wu_rtn_cyr_suffix","medium":"record","profile":"balanced","tags":["boundary"],"fields":[{"name":"routing_number","value":"111000025ж"}],"expected":[],"forbidden_detectors":["us.rtn"]}
+{"id":"trap_lit_military_rank_bare_balanced","medium":"text","profile":"balanced","tags":["literal_set"],"text":"Статья и фильм про генерал-майор на первой полосе новостей.","expected":[],"forbidden_detectors":["ru.military_rank"]}
+{"id":"trap_lit_military_rank_non_rank_balanced","medium":"text","profile":"balanced","tags":["literal_set"],"text":"Назначен инженер-программист первой категории в отдел.","expected":[],"forbidden_detectors":["ru.military_rank"]}
+{"id":"trap_lit_security_affil_bare_balanced","medium":"text","profile":"balanced","tags":["literal_set"],"text":"История и книга про федеральная служба безопасности в библиотеке.","expected":[],"forbidden_detectors":["ru.security_affiliation"]}
+{"id":"trap_lit_security_affil_dept_balanced","medium":"text","profile":"balanced","tags":["literal_set"],"text":"Департамент информационных технологий завершил аудит.","expected":[],"forbidden_detectors":["ru.security_affiliation"]}
+{"id":"trap_lit_education_level_bare_balanced","medium":"text","profile":"balanced","tags":["literal_set"],"text":"Поступил в университет на второй курс: высшее образование.","expected":[],"forbidden_detectors":["ru.education_level"]}
+{"id":"trap_lit_education_level_univ_balanced","medium":"text","profile":"balanced","tags":["literal_set"],"text":"Статья про высшее образование вышла в журнале.","expected":[],"forbidden_detectors":["ru.education_level"]}
+{"id":"trap_lit_identity_doc_type_bare_balanced","medium":"text","profile":"balanced","tags":["literal_set"],"text":"В книге описан паспорт гражданина РФ как образец.","expected":[],"forbidden_detectors":["ru.identity_doc_type"]}
+{"id":"trap_lit_identity_doc_type_invoice_balanced","medium":"text","profile":"balanced","tags":["literal_set"],"text":"Подписан договор аренды помещения и счет-фактура на оплату.","expected":[],"forbidden_detectors":["ru.identity_doc_type"]}
+{"id":"trap_cjk_cn_rin_wordunicode_glued","medium":"text","profile":"balanced","tags":["cjk","boundary"],"text":"编号11010519920415003X号已完成登记。","expected":[],"forbidden_detectors":["cn.rin"]}
+{"id":"trap_cjk_cn_rin_bad_checksum_and_date","medium":"text","profile":"balanced","tags":["cjk"],"text":"身份证：110105199204150039 和 310104199902300018 无效。","expected":[],"forbidden_detectors":["cn.rin"]}
+{"id":"trap_crypto_bip39_bad_word","medium":"text","profile":"balanced","text":"seed: abandon amount liar amount expire adjust cage candy arch gather drum buzz","expected":[],"forbidden_detectors":["crypto.bip39_seed"]}
+{"id":"trap_crypto_bip39_cyrillic_boundary","medium":"text","profile":"balanced","text":"seed: жabandon amount liar amount expire adjust cage candy arch gather drum buyer","expected":[],"forbidden_detectors":["crypto.bip39_seed"]}
+{"id":"trap_crypto_bch_bad_chk","medium":"text","profile":"balanced","text":"bitcoincash:qqqsyqcyq5rqwzqfpg9scrgwpugpzysnzstne440kx","expected":[],"forbidden_detectors":["crypto.wallet.bch"]}
+{"id":"trap_crypto_bch_mixed_case","medium":"text","profile":"balanced","text":"Bitcoincash:qqqsyqcyq5rqwzqfpg9scrgwpugpzysnzstne440kw","expected":[],"forbidden_detectors":["crypto.wallet.bch"]}
+{"id":"trap_crypto_btc_base58_bad_chk","medium":"text","profile":"balanced","text":"btc: 16L5yRNPTuciSgXGHqYwn9N6NeoKqopAv","expected":[],"forbidden_detectors":["crypto.wallet.btc_base58"]}
+{"id":"trap_crypto_btc_base58_degenerate","medium":"text","profile":"balanced","text":"btc: 1111111111111111111111111111111111","expected":[],"forbidden_detectors":["crypto.wallet.btc_base58"]}
+{"id":"trap_crypto_btc_bech32_bad_chk","medium":"text","profile":"balanced","text":"bc1qqypqxpq9qcrsszg2pvxq6rs0zqg3yyc5fcj4z4","expected":[],"forbidden_detectors":["crypto.wallet.btc_bech32"]}
+{"id":"trap_crypto_btc_bech32_mixed_case","medium":"text","profile":"balanced","text":"BC1qqypqxpq9qcrsszg2pvxq6rs0zqg3yyc5fcj4z3","expected":[],"forbidden_detectors":["crypto.wallet.btc_bech32"]}
+{"id":"trap_crypto_dash_bad_chk","medium":"text","profile":"balanced","text":"dash: XanAvE5GMB8CsPH78B9moJq9viEVKvCS4g","expected":[],"forbidden_detectors":["crypto.wallet.dash"]}
+{"id":"trap_crypto_dash_degenerate","medium":"text","profile":"balanced","text":"dash: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX","expected":[],"forbidden_detectors":["crypto.wallet.dash"]}
+{"id":"trap_crypto_doge_bad_chk","medium":"text","profile":"balanced","text":"doge: D5ERdEN1gsouFSs7zsq7VYJxyWP6dP28H2","expected":[],"forbidden_detectors":["crypto.wallet.doge"]}
+{"id":"trap_crypto_doge_degenerate","medium":"text","profile":"balanced","text":"doge: DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD","expected":[],"forbidden_detectors":["crypto.wallet.doge"]}
+{"id":"trap_crypto_eth_zeros","medium":"text","profile":"balanced","text":"eth: 0x0000000000000000000000000000000000000000","expected":[],"forbidden_detectors":["crypto.wallet.eth"]}
+{"id":"trap_crypto_ltc_bech32_bad_chk","medium":"text","profile":"balanced","text":"ltc1qqypqxpq9qcrsszg2pvxq6rs0zqg3yyc5dyg36q","expected":[],"forbidden_detectors":["crypto.wallet.ltc_bech32"]}
+{"id":"trap_crypto_ltc_bech32_mixed_case","medium":"text","profile":"balanced","text":"LTC1qqypqxpq9qcrsszg2pvxq6rs0zqg3yyc5dyg36p","expected":[],"forbidden_detectors":["crypto.wallet.ltc_bech32"]}
+{"id":"trap_crypto_ltc_legacy_bad_chk","medium":"text","profile":"balanced","text":"ltc: LKKHMBjCU89fyFNgSRprDoD8Jb25N8uWve","expected":[],"forbidden_detectors":["crypto.wallet.ltc_legacy"]}
+{"id":"trap_crypto_ltc_legacy_degenerate","medium":"text","profile":"balanced","text":"ltc: LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL","expected":[],"forbidden_detectors":["crypto.wallet.ltc_legacy"]}
+{"id":"trap_crypto_terra_bad_chk","medium":"text","profile":"balanced","text":"terra1qypqxpq9qcrsszg2pvxq6rs0zqg3yyc5exk7yv","expected":[],"forbidden_detectors":["crypto.wallet.terra"]}
+{"id":"trap_crypto_terra_mixed_case","medium":"text","profile":"balanced","text":"Terra1qypqxpq9qcrsszg2pvxq6rs0zqg3yyc5exk7yu","expected":[],"forbidden_detectors":["crypto.wallet.terra"]}
+{"id":"trap_crypto_tezos_bad_chk","medium":"text","profile":"balanced","text":"tezos: tz1KjMn6Hb23eu1rNemou6ytAzzNxzvaYHyL","expected":[],"forbidden_detectors":["crypto.wallet.tezos"]}
+{"id":"trap_crypto_tezos_degenerate","medium":"text","profile":"balanced","text":"tezos: tz1111111111111111111111111111111111","expected":[],"forbidden_detectors":["crypto.wallet.tezos"]}
+{"id":"trap_crypto_ton_degenerate","medium":"text","profile":"balanced","text":"ton: EQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","expected":[],"forbidden_detectors":["crypto.wallet.ton"]}
+{"id":"trap_crypto_ton_bad_prefix","medium":"text","profile":"balanced","text":"ton: XQABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fIP8B","expected":[],"forbidden_detectors":["crypto.wallet.ton"]}
+{"id":"trap_crypto_trx_bad_chk","medium":"text","profile":"balanced","text":"trx: TA4Y62o6YC2Zsck9rZVGTvqW1AQ7X9zTnk","expected":[],"forbidden_detectors":["crypto.wallet.trx"]}
+{"id":"trap_crypto_trx_degenerate","medium":"text","profile":"balanced","text":"trx: TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT","expected":[],"forbidden_detectors":["crypto.wallet.trx"]}
+{"id":"trap_crypto_xrp_degenerate","medium":"text","profile":"balanced","text":"xrp: rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr","expected":[],"forbidden_detectors":["crypto.wallet.xrp"]}
+{"id":"trap_crypto_xrp_bad_chk","medium":"text","profile":"balanced","text":"xrp: raLnyR4PTuc5SgXGHqYA894a4eoKqoFwv","expected":[],"forbidden_detectors":["crypto.wallet.xrp"]}
+{"id":"trap_crypto_zcash_bad_chk","medium":"text","profile":"balanced","text":"zec: t1Hxw6JqWMnhDK5jRCieg5bFHM2qt7UtQvv","expected":[],"forbidden_detectors":["crypto.wallet.zcash"]}
+{"id":"trap_crypto_zcash_degenerate","medium":"text","profile":"balanced","text":"zec: t1111111111111111111111111111111111","expected":[],"forbidden_detectors":["crypto.wallet.zcash"]}
+{"id":"trap_finance_cvv_order_count","medium":"text","profile":"balanced","text":"Order number 742 shipped with 1200 items","expected":[],"forbidden_detectors":["card.cvv"]}
+{"id":"trap_finance_cvv_bare_price","medium":"record","profile":"balanced","fields":[{"name":"price","value":"742"}],"expected":[],"forbidden_detectors":["card.cvv"]}
+{"id":"trap_finance_pan_bad_luhn_and_zeros","medium":"text","profile":"balanced","text":"Card 1234 5678 9012 3452 and 0000 0000 0000 0000","expected":[],"forbidden_detectors":["card.pan"]}
+{"id":"trap_finance_pan_bad_bin","medium":"text","profile":"balanced","text":"Card 9999 0000 1111 2229 declined","expected":[],"forbidden_detectors":["card.pan"]}
+{"id":"trap_finance_iban_bad_mod97","medium":"text","profile":"balanced","text":"IBAN: DE89 1111 2222 3333 4444 01","expected":[],"forbidden_detectors":["finance.iban"]}
+{"id":"trap_finance_iban_price_table","medium":"record","profile":"balanced","fields":[{"name":"price","value":"DE89 3704 0044 0532 0130 00"}],"expected":[],"forbidden_detectors":["finance.iban"]}
+{"id":"trap_finance_lei_bad_mod97","medium":"text","profile":"balanced","text":"LEI: 5493006MHB84DD0ZWV19 and INTERNALCONFIGURATION","expected":[],"forbidden_detectors":["finance.lei"]}
+{"id":"trap_it_login_placeholder_and_ru","medium":"text","profile":"balanced","text":"логин для входа в личный кабинет; login: changeme","expected":[],"forbidden_detectors":["auth.login"]}
+{"id":"trap_it_password_bare_prose","medium":"text","profile":"balanced","text":"Для доступа используйте пароль администратора","expected":[],"forbidden_detectors":["auth.password"]}
+{"id":"trap_it_md5_zero_and_123","medium":"text","profile":"balanced","text":"md5: 00000000000000000000000000000000 and 12345678901234567890123456789012","expected":[],"forbidden_detectors":["it.hash.md5"]}
+{"id":"trap_it_md5_bare_balanced","medium":"text","profile":"balanced","text":"d41d8cd98f00b204e9800998ecf8427e","expected":[],"forbidden_detectors":["it.hash.md5"]}
+{"id":"trap_it_sha1_zero_and_123","medium":"text","profile":"balanced","text":"sha1: 0000000000000000000000000000000000000000 and 1234567890123456789012345678901234567890","expected":[],"forbidden_detectors":["it.hash.sha1"]}
+{"id":"trap_it_sha1_bare_balanced","medium":"text","profile":"balanced","text":"da39a3ee5e6b4b0d3255bfef95601890afd80709","expected":[],"forbidden_detectors":["it.hash.sha1"]}
+{"id":"trap_it_sha256_deadbeef_zero","medium":"text","profile":"balanced","text":"sha256: 0000000000000000000000000000000000000000000000000000000000000000 and deadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeef","expected":[],"forbidden_detectors":["it.hash.sha256"]}
+{"id":"trap_it_sha384_zeros","medium":"text","profile":"balanced","text":"sha384: 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","expected":[],"forbidden_detectors":["it.hash.sha384"]}
+{"id":"trap_it_sha512_aaaa","medium":"text","profile":"balanced","text":"sha512: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","expected":[],"forbidden_detectors":["it.hash.sha512"]}
+{"id":"trap_it_pem_bad_body","medium":"text","profile":"balanced","text":"-----BEGIN CERTIFICATE-----\nNOT_VALID_BASE64_!!!\n-----END CERTIFICATE-----\n","expected":[],"forbidden_detectors":["it.pem_certificate"]}
+{"id":"trap_it_ipv4_leading_zero_and_version","medium":"text","profile":"balanced","text":"01.02.2024.05 and version 1.2.3.4","expected":[],"forbidden_detectors":["net.ipv4"]}
+{"id":"trap_it_ipv6_bad_double_colon","medium":"text","profile":"balanced","text":"fe80::1::2 and 00:1A:2B:3C:4D:5E","expected":[],"forbidden_detectors":["net.ipv6"]}
+{"id":"trap_it_ipv6_time_mac","medium":"text","profile":"balanced","text":"time 23:59:59 and mac aa:bb:cc:dd:ee:ff","expected":[],"forbidden_detectors":["net.ipv6"]}
+{"id":"trap_global_email_invalid_local_and_tld","medium":"text","profile":"balanced","text":"admin@localhost and release@1.2.3 and invalid@.example.com","expected":[],"forbidden_detectors":["pii.email"]}
+{"id":"trap_global_geo_price_and_invalid_lat","medium":"text","profile":"balanced","text":"price: 12.50, 19.99 and 95.1234, 37.6173 and 0.000, 0.000","expected":[],"forbidden_detectors":["pii.geo_coords"]}
+{"id":"trap_global_geo_bare_balanced","medium":"text","profile":"balanced","text":"55.755800, 37.617300","expected":[],"forbidden_detectors":["pii.geo_coords"]}
+{"id":"trap_global_vin_bad_check_and_forbidden_letter","medium":"text","profile":"balanced","text":"VIN: 1M8GDM9A0KP042788 and 1I8GDM9AXKP042788","expected":[],"forbidden_detectors":["pii.vin"]}
+{"id":"trap_secret_aws_access_zeros","medium":"text","profile":"balanced","text":"aws_access_key_id=AKIA0000000000000000","expected":[],"forbidden_detectors":["secret.aws_access_key"]}
+{"id":"trap_secret_aws_secret_placeholder","medium":"text","profile":"balanced","text":"aws_secret_access_key = examplePlaceholderKey1234567890abcdefghi","expected":[],"forbidden_detectors":["secret.aws_secret_key"]}
+{"id":"trap_secret_aws_secret_bare","medium":"text","profile":"balanced","text":"k9Pm2nXq7vR4wL8cYt5hBf3jDs6gVu1zA0eC2yN8","expected":[],"forbidden_detectors":["secret.aws_secret_key","secret.generic_api_key"]}
+{"id":"trap_secret_dsn_changeme_and_example","medium":"text","profile":"balanced","text":"DATABASE_URL=postgres://admin:changeme@db.internal/prod\nDSN=postgres://admin:K9mP2xQ7vR4w@example.invalid/prod","expected":[],"forbidden_detectors":["secret.dsn_uri"]}
+{"id":"trap_secret_dsn_no_pass","medium":"text","profile":"balanced","text":"postgres://readonly@db.internal/analytics","expected":[],"forbidden_detectors":["secret.dsn_uri"]}
+{"id":"trap_secret_gcp_zeros_and_cyr","medium":"text","profile":"balanced","text":"AIza00000000000000000000000000000000000 and жAIzaSyD7xKm4nPq9rTw2vYz5bCd8fGh1jKl3mNp","expected":[],"forbidden_detectors":["secret.gcp_api_key"]}
+{"id":"trap_secret_gcp_example","medium":"text","profile":"balanced","text":"AIzaSyExampleKey12345678901234567890123","expected":[],"forbidden_detectors":["secret.gcp_api_key"]}
+{"id":"trap_secret_github_repeated_and_cyr","medium":"text","profile":"balanced","text":"ghp_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa and жgithub_pat_11ABCDEFG_9kQp2mXz7vR4nLw8cYt5hBf3jDs6gVu1xYz","expected":[],"forbidden_detectors":["secret.github_pat"]}
+{"id":"trap_secret_github_example","medium":"text","profile":"balanced","text":"ghp_example1234567890abcdefghijklmno","expected":[],"forbidden_detectors":["secret.github_pat"]}
+{"id":"trap_secret_gitlab_repeated_and_cyr","medium":"text","profile":"balanced","text":"glpat-aaaaaaaaaaaaaaaaaaaa and жglrt-7xKm4nPq9rTw2vYz5bCd8f","expected":[],"forbidden_detectors":["secret.gitlab_pat"]}
+{"id":"trap_secret_gitlab_changeme","medium":"text","profile":"balanced","text":"glpat-changeme_token_12345","expected":[],"forbidden_detectors":["secret.gitlab_pat"]}
+{"id":"trap_secret_jwt_bad_hdr_1","medium":"text","profile":"balanced","text":"eyJub3RfanNvbl9oZWFkZXI.eyJzdWIiOiIxMjMifQ.c3ludGhldGljX3NpZ25hdHVyZQ","expected":[],"forbidden_detectors":["secret.jwt"]}
+{"id":"trap_secret_jwt_bad_hdr_2","medium":"text","profile":"balanced","text":"eyJ0eXAiOiJKV1QifQ.eyJzdWIiOiIxMjMifQ.c3ludGhldGljX3NpZ25hdHVyZQ","expected":[],"forbidden_detectors":["secret.jwt"]}
+{"id":"trap_secret_npm_repeated_and_cyr","medium":"text","profile":"balanced","text":"npm_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa and жnpm_7xKm4nPq9rTw2vYz5bCd8fGh1jKl3mNpQrSt","expected":[],"forbidden_detectors":["secret.npm_token"]}
+{"id":"trap_secret_npm_example","medium":"text","profile":"balanced","text":"npm_example000000000000000000000000000","expected":[],"forbidden_detectors":["secret.npm_token"]}
+{"id":"trap_secret_openai_repeated_and_cyr","medium":"text","profile":"balanced","text":"sk-proj-aaaaaaaaaaaaaaaaaaaaaaaa and жsk-ant-api03-7xKm4nPq9rTw2vYz5bCd8fGh1jKl3mNpQrStUv","expected":[],"forbidden_detectors":["secret.openai_key"]}
+{"id":"trap_secret_openai_example","medium":"text","profile":"balanced","text":"sk-proj-9kQp2mXz7vR4nLw8cYt5h-example","expected":[],"forbidden_detectors":["secret.openai_key"]}
+{"id":"trap_secret_pem_priv_bad_body","medium":"text","profile":"balanced","text":"-----BEGIN PRIVATE KEY-----\nINVALID_PEM_BODY_!!!\n-----END PRIVATE KEY-----\n","expected":[],"forbidden_detectors":["secret.pem_private_key"]}
+{"id":"trap_secret_pypi_repeated_and_cyr","medium":"text","profile":"balanced","text":"pypi-aaaaaaaaaaaaaaaaaaaaaaaa and жpypi-AgENdGVzdC5weXBpLm9yZwIkN3hLbTRuUHE5clR3MnZZejViQ2Q","expected":[],"forbidden_detectors":["secret.pypi_token"]}
+{"id":"trap_secret_pypi_changeme","medium":"text","profile":"balanced","text":"pypi-changeme_placeholder_1234","expected":[],"forbidden_detectors":["secret.pypi_token"]}
+{"id":"trap_secret_slack_zeros_and_cyr","medium":"text","profile":"balanced","text":"xoxb-00000000000000000000 and жxoxp-918273645012-192837465012-7xKm4nPq9rTw2vYz5bCd8fGh","expected":[],"forbidden_detectors":["secret.slack_token"]}
+{"id":"trap_secret_slack_example","medium":"text","profile":"balanced","text":"xoxb-123456789012-example-token-9999","expected":[],"forbidden_detectors":["secret.slack_token"]}
+{"id":"trap_secret_stripe_repeated_and_cyr","medium":"text","profile":"balanced","text":"sk_live_aaaaaaaaaaaaaaaaaaaaaaaa and жrk_live_7xKm4nPq9rTw2vYz5bCd8fGh1j","expected":[],"forbidden_detectors":["secret.stripe_key"]}
+{"id":"trap_secret_stripe_publishable_2","medium":"text","profile":"balanced","text":"STRIPE_KEY=pk_live_7xKm4nPq9rTw2vYz5bCd8fGh1j","expected":[],"forbidden_detectors":["secret.stripe_key"]}
+{"id":"trap_secret_tg_repeated_and_cyr","medium":"text","profile":"balanced","text":"7123456789:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA and ж7123456789:AAH9kQp2mXz7vR4nLw8cYt5hBf3jDs6gVu1","expected":[],"forbidden_detectors":["secret.telegram_bot_token"]}
+{"id":"trap_secret_tg_bare_balanced","medium":"text","profile":"balanced","text":"7123456789:AAH9kQp2mXz7vR4nLw8cYt5hBf3jDs6gVu1","expected":[],"forbidden_detectors":["secret.telegram_bot_token"]}
+{"id":"trap_us_address_incomplete","medium":"text","profile":"balanced","text":"Main St in downtown Springfield and 123 Main St, Springfield","expected":[],"forbidden_detectors":["us.address"]}
+{"id":"trap_us_address_cost_estimate","medium":"text","profile":"balanced","text":"12345 Cost estimate for CA 90210","expected":[],"forbidden_detectors":["us.address"]}
+{"id":"trap_us_alien_reg_zeros_and_bare","medium":"text","profile":"balanced","text":"A000000000 and bare A-094817263 in text","expected":[],"forbidden_detectors":["us.alien_reg"]}
+{"id":"trap_us_alien_reg_price","medium":"record","profile":"balanced","fields":[{"name":"price","value":"A094817263"}],"expected":[],"forbidden_detectors":["us.alien_reg"]}
+{"id":"trap_us_apo_fpo_bad_state_and_cyr","medium":"text","profile":"balanced","text":"APO NY 10001 and XYZ AE 09132 and жFPO AP 96349-0001","expected":[],"forbidden_detectors":["us.apo_fpo_dpo"]}
+{"id":"trap_us_apo_fpo_bad_state","medium":"text","profile":"balanced","text":"APO XY 09132","expected":[],"forbidden_detectors":["us.apo_fpo_dpo"]}
+{"id":"trap_us_driver_license_zeros_and_bare","medium":"text","profile":"balanced","text":"A0000000 and bare D1234567 in prose","expected":[],"forbidden_detectors":["us.driver_license"]}
+{"id":"trap_us_driver_license_price","medium":"record","profile":"balanced","fields":[{"name":"price","value":"D1234567"}],"expected":[],"forbidden_detectors":["us.driver_license"]}
+{"id":"trap_us_ein_bad_prefix","medium":"text","profile":"balanced","text":"EIN: 00-1234567 and 89-1234567","expected":[],"forbidden_detectors":["us.ein"]}
+{"id":"trap_us_ein_bare_balanced","medium":"text","profile":"balanced","text":"47-8192034 in ordinary text","expected":[],"forbidden_detectors":["us.ein"]}
+{"id":"trap_us_full_name_places_and_titles","medium":"text","profile":"balanced","text":"New York and Los Angeles on Monday Morning at Database Server","expected":[],"forbidden_detectors":["us.full_name"]}
+{"id":"trap_us_full_name_non_names","medium":"text","profile":"balanced","text":"Customer Service and Internal Audit","expected":[],"forbidden_detectors":["us.full_name"]}
+{"id":"trap_us_itin_bad_range","medium":"text","profile":"balanced","text":"ITIN: 912-69-5821","expected":[],"forbidden_detectors":["us.itin"]}
+{"id":"trap_us_itin_bare_balanced","medium":"text","profile":"balanced","text":"912-74-5821","expected":[],"forbidden_detectors":["us.itin"]}
+{"id":"trap_us_itin_price","medium":"record","profile":"balanced","fields":[{"name":"price","value":"912-74-5821"}],"expected":[],"forbidden_detectors":["us.itin"]}
+{"id":"trap_us_nsn_zeros_and_cyr","medium":"text","profile":"balanced","text":"0000-00-000-0000 and 5305-01-234-5678ж","expected":[],"forbidden_detectors":["us.nsn"]}
+{"id":"trap_us_nsn_bare_balanced","medium":"text","profile":"balanced","text":"5305-01-234-5678","expected":[],"forbidden_detectors":["us.nsn"]}
+{"id":"trap_us_sevis_zeros_and_bare","medium":"text","profile":"balanced","text":"N0000000000 and bare N0029481756","expected":[],"forbidden_detectors":["us.sevis"]}
+{"id":"trap_us_sevis_price","medium":"record","profile":"balanced","fields":[{"name":"price","value":"N0029481756"}],"expected":[],"forbidden_detectors":["us.sevis"]}
+{"id":"trap_us_uscis_bad_prefix_zeros","medium":"text","profile":"balanced","text":"XYZ9123456789 and IOE0000000000","expected":[],"forbidden_detectors":["us.uscis"]}
+{"id":"trap_us_uscis_price","medium":"record","profile":"balanced","fields":[{"name":"order_id","value":"IOE9123456789"}],"expected":[],"forbidden_detectors":["us.uscis"]}
+{"id":"trap_us_visa_credit_card_and_bare","medium":"text","profile":"balanced","text":"Visa credit card ref 84920175 and bare K4829103","expected":[],"forbidden_detectors":["us.visa"]}
+{"id":"trap_us_visa_zeros","medium":"text","profile":"balanced","text":"Visa: 00000000","expected":[],"forbidden_detectors":["us.visa"]}
+{"id":"trap_ru_address_incomplete","medium":"text","profile":"balanced","text":"ул. Тверская в центре города","expected":[],"forbidden_detectors":["ru.address"]}
+{"id":"trap_ru_address_city_only","medium":"text","profile":"balanced","text":"г. Москва, отличная погода и г. Москва, с кодом 123","expected":[],"forbidden_detectors":["ru.address"]}
+{"id":"trap_ru_bank_account_le_bad_currency_and_cyr","medium":"text","profile":"balanced","text":"Р/с: 40702999000000123456 и 40702643000000987654ж","expected":[],"forbidden_detectors":["ru.bank_account_le"]}
+{"id":"trap_ru_bank_account_le_bare","medium":"text","profile":"balanced","text":"40702810900000123456","expected":[],"forbidden_detectors":["ru.bank_account_le"]}
+{"id":"trap_ru_birth_date_invalid_and_contract","medium":"text","profile":"balanced","text":"30.02.1990 и Договор от 15.05.2024 подписан","expected":[],"forbidden_detectors":["ru.birth_date","ru.death_date"]}
+{"id":"trap_ru_cadastral_bad_region_and_time","medium":"text","profile":"balanced","text":"00:01:0004012:1234 и 95:01:0004012:1234 и 12:34:56","expected":[],"forbidden_detectors":["ru.cadastral"]}
+{"id":"trap_ru_cadastral_time","medium":"record","profile":"balanced","fields":[{"name":"цена","value":"77:01:0004012:1234"}],"expected":[],"forbidden_detectors":["ru.cadastral"]}
+{"id":"trap_ru_zags_zeros_and_digits","medium":"text","profile":"balanced","text":"IV-АБ 000000 и 12-АБ 123456","expected":[],"forbidden_detectors":["ru.certificate_zags"]}
+{"id":"trap_ru_zags_price","medium":"record","profile":"balanced","fields":[{"name":"order_id","value":"IV-АБ № 123456"}],"expected":[],"forbidden_detectors":["ru.certificate_zags"]}
+{"id":"trap_ru_driver_license_zeros_and_bare","medium":"text","profile":"balanced","text":"00 00 000000 и без контекста 77 12 345678","expected":[],"forbidden_detectors":["ru.driver_license"]}
+{"id":"trap_ru_education_doc_zeros_and_bare","medium":"text","profile":"balanced","text":"000000 0000000 и без контекста 107705 1234567","expected":[],"forbidden_detectors":["ru.education_doc"]}
+{"id":"trap_ru_education_doc_price","medium":"record","profile":"balanced","fields":[{"name":"price","value":"107705 1234567"}],"expected":[],"forbidden_detectors":["ru.education_doc"]}
+{"id":"trap_ru_education_license_zeros_bad_prefix","medium":"text","profile":"balanced","text":"Л035-00000-00/00000000 и Л036-01298-77/00180123","expected":[],"forbidden_detectors":["ru.education_license"]}
+{"id":"trap_ru_education_license_cena","medium":"record","profile":"balanced","fields":[{"name":"цена","value":"Л035-01298-77/00180123"}],"expected":[],"forbidden_detectors":["ru.education_license"]}
+{"id":"trap_ru_exec_doc_zeros_and_date","medium":"text","profile":"balanced","text":"0000/00/00000-ИП и 2024/05/12","expected":[],"forbidden_detectors":["ru.exec_doc"]}
+{"id":"trap_ru_exec_doc_cena","medium":"record","profile":"balanced","fields":[{"name":"цена","value":"12345/24/77001-ИП"}],"expected":[],"forbidden_detectors":["ru.exec_doc"]}
+{"id":"trap_ru_full_name_org_phrases","medium":"text","profile":"balanced","text":"Договор Поставки Товаров и Красная Площадь и Совет Федерации России","expected":[],"forbidden_detectors":["ru.full_name"]}
+{"id":"trap_ru_full_name_abbrev","medium":"text","profile":"balanced","text":"Сокращения Т. Д. и И. Т. Д. в тексте.","expected":[],"forbidden_detectors":["ru.full_name"]}
+{"id":"trap_ru_inn_12_bad_checksum_cyr","medium":"text","profile":"balanced","text":"500100732250 и 027708413410ж","expected":[],"forbidden_detectors":["ru.inn.12"]}
+{"id":"trap_ru_legal_entity_empty_and_ip","medium":"text","profile":"balanced","text":"ООО «» ип адрес 999.168.1.1 и АО","expected":[],"forbidden_detectors":["ru.legal_entity_name"]}
+{"id":"trap_ru_legal_entity_ip_ogrnip","medium":"text","profile":"balanced","text":"Запись ИП ОГРНИП 417786341697990 актуальна.","expected":[],"forbidden_detectors":["ru.legal_entity_name","ru.ogrnip"]}
+{"id":"trap_ru_marital_status_prose_and_unknown","medium":"text","profile":"balanced","text":"Он был холост в то время и статус неизвестно","expected":[],"forbidden_detectors":["ru.marital_status"]}
+{"id":"trap_ru_marital_status_prose_2","medium":"text","profile":"balanced","text":"Неизвестный статус без анкеты.","expected":[],"forbidden_detectors":["ru.marital_status"]}
+{"id":"trap_ru_military_id_zeros_and_bare","medium":"text","profile":"balanced","text":"АБ 0000000 и без контекста АБ 1234567","expected":[],"forbidden_detectors":["ru.military_id"]}
+{"id":"trap_ru_military_id_price","medium":"record","profile":"balanced","fields":[{"name":"price","value":"АБ № 1234567"}],"expected":[],"forbidden_detectors":["ru.military_id"]}
+{"id":"trap_ru_ogrn_bad_chk_and_prefix","medium":"text","profile":"balanced","text":"ОГРН: 1027700132190 и 9027700132195","expected":[],"forbidden_detectors":["ru.ogrn"]}
+{"id":"trap_ru_ogrn_bare","medium":"text","profile":"balanced","text":"1027700132195","expected":[],"forbidden_detectors":["ru.ogrn"]}
+{"id":"trap_ru_ogrnip_bad_chk_and_prefix","medium":"text","profile":"balanced","text":"ОГРНИП: 304500116000150 и 104500116000157","expected":[],"forbidden_detectors":["ru.ogrnip"]}
+{"id":"trap_ru_ogrnip_bare","medium":"text","profile":"balanced","text":"304500116000157","expected":[],"forbidden_detectors":["ru.ogrnip"]}
+{"id":"trap_ru_okpo_8_bad_chk_and_bare","medium":"text","profile":"balanced","text":"54321980 и 00000000 и без контекста 54321982","expected":[],"forbidden_detectors":["ru.okpo.8"]}
+{"id":"trap_ru_oms_bad_luhn_and_card_ctx","medium":"text","profile":"balanced","text":"7712 3456 7890 1230 и 4276 3800 1234 5670","expected":[],"forbidden_detectors":["ru.oms","card.pan"]}
+{"id":"trap_ru_oms_bare_text","medium":"text","profile":"balanced","text":"7712345678901235","expected":[],"forbidden_detectors":["ru.oms"]}
+{"id":"trap_ru_osago_zeros_and_bad_series","medium":"text","profile":"balanced","text":"ХХХ 0000000000 и ЕЕЕ1111111111 и ЯЯЯ 0123456789","expected":[],"forbidden_detectors":["ru.osago"]}
+{"id":"trap_ru_osago_price","medium":"record","profile":"balanced","fields":[{"name":"price","value":"ХХХ 0123456789"}],"expected":[],"forbidden_detectors":["ru.osago"]}
+{"id":"trap_ru_passport_degenerate_and_bare","medium":"text","profile":"balanced","text":"11 11 111111 и 00 12 345678 и без контекста 4512345678","expected":[],"forbidden_detectors":["ru.passport"]}
+{"id":"trap_ru_residence_permit_zeros_and_cyr","medium":"text","profile":"balanced","text":"82 0000000 и без контекста 82 № 1234567 и 83 7654321ж","expected":[],"forbidden_detectors":["ru.residence_permit"]}
+{"id":"trap_ru_residence_permit_price","medium":"record","profile":"balanced","fields":[{"name":"price","value":"82-4918273"}],"expected":[],"forbidden_detectors":["ru.residence_permit"]}
+{"id":"trap_ru_sberbook_bad_currency_and_cyr","medium":"text","profile":"balanced","text":"42301999000001234567 и 42301810000001234567ж","expected":[],"forbidden_detectors":["ru.sberbook"]}
+{"id":"trap_ru_sberbook_bare","medium":"text","profile":"balanced","text":"42301810000001234567","expected":[],"forbidden_detectors":["ru.sberbook"]}
+{"id":"trap_ru_snils_bad_chk_and_unformatted","medium":"text","profile":"balanced","text":"112-233-445 90 и 000-000-000 00 и 11223344595","expected":[],"forbidden_detectors":["ru.snils"]}
+{"id":"trap_ru_state_reg_contract_zeros_and_bad_len","medium":"text","profile":"balanced","text":"00000000000000000000 и 123456789012345","expected":[],"forbidden_detectors":["ru.state_reg_contract"]}
+{"id":"trap_ru_state_reg_contract_bare","medium":"text","profile":"balanced","text":"242770708389377070100100010010000244","expected":[],"forbidden_detectors":["ru.state_reg_contract"]}
+{"id":"trap_ru_vehicle_reg_zeros_and_region00","medium":"text","profile":"balanced","text":"А000АА00 и А123ВС00","expected":[],"forbidden_detectors":["ru.vehicle_reg"]}
+{"id":"trap_ru_vehicle_reg_sku","medium":"record","profile":"balanced","fields":[{"name":"sku","value":"А123ВС77"}],"expected":[],"forbidden_detectors":["ru.vehicle_reg"]}
+{"id":"trap_long_multiline_clean_noise","medium":"text","profile":"balanced","tags":["multiline","long","negative_noise"],"text":"ОТЧЁТ О НАГРУЗОЧНОМ ТЕСТИРОВАНИИ И МОНИТОРИНГЕ\nВ рамках плановой инвентаризации информационных систем и проверки архивных журналов были проанализированы документы подразделения, регламенты резервного копирования и протоколы информационной безопасности без включения персональных сведений. В рамках плановой инвентаризации информационных систем и проверки архивных журналов были проанализированы документы подразделения, регламенты резервного копирования и протоколы информационной безопасности без включения персональных сведений. \nDuring the quarterly infrastructure audit, engineering teams reviewed deployment manifests, service availability metrics, and sanitized operational logs across regional clusters to ensure compliance with internal retention standards. During the quarterly infrastructure audit, engineering teams reviewed deployment manifests, service availability metrics, and sanitized operational logs across regional clusters to ensure compliance with internal retention standards. During the quarterly infrastructure audit, engineering teams reviewed deployment manifests, service availability metrics, and sanitized operational logs across regional clusters to ensure compliance with internal retention standards. \nRelease v2.4.1 deployed cleanly; avg_latency_ms=14.2; error_rate=0.001.\n","expected":[],"forbidden_detectors":["ru.full_name","us.full_name","ru.inn.10","net.ipv4","secret.generic_api_key"]}

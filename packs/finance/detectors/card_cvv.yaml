@@ -6,7 +6,7 @@ jurisdiction: "global"
 tags: ["payment", "pci-dss", "cvv"]
 pattern: '\d{3,4}'
 max_match_bytes: 4
-boundary: "Alnum"
+boundary: "WordUnicode"
 normalizer: "DigitsOnly"
 normalizer_version: 1
 validators: []
@@ -49,6 +49,31 @@ scoring:
     timestamp: -6.0
     order: -4.0
     id: -4.0
+    цена: -5.0
+    стоимость: -5.0
+    сумма: -5.0
+    итого: -5.0
+    артикул: -5.0
+    заказ: -5.0
+    доставка: -5.0
+    остаток: -5.0
+    количество: -5.0
+    вес: -5.0
+    размер: -5.0
+    версия: -5.0
+    индекс: -5.0
+    порт: -5.0
+    дата: -5.0
+    время: -5.0
+    штрихкод: -5.0
+    ts: -5.0
+    updated: -5.0
+    modified: -5.0
+    epoch: -5.0
+    millis: -5.0
+    uid: -5.0
+    qty: -5.0
+    sku: -5.0
   context_weights:
     cvv: 6.0
     cvc: 6.0
@@ -126,3 +151,5 @@ tests:
       context: "cvv"
     - text: "CVV verified. Address: Suite 476"
       medium: "text"
+    - text: "а742б"
+      field: "cvv"

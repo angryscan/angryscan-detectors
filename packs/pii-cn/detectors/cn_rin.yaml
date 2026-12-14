@@ -6,7 +6,7 @@ jurisdiction: "cn"
 tags: ["pii", "china", "rin", "national-id"]
 pattern: '[1-8]\d{5}(?:19|20)\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])\d{3}[0-9Xx]'
 max_match_bytes: 18
-boundary: "Alnum"
+boundary: "WordUnicode"
 normalizer: "Raw"
 normalizer_version: 1
 validators:
@@ -80,3 +80,5 @@ tests:
     - text: "110105199003070018"
     - text: "110105199003070017"
       field: "order_timestamp"
+    - text: "110105199003070017ж"
+      field: "rin"

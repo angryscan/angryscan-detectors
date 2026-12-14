@@ -6,7 +6,7 @@ jurisdiction: "global"
 tags: ["pii", "email", "contact"]
 pattern: '[A-Za-z0-9][A-Za-z0-9._%+-]{0,63}@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?){0,6}\.[A-Za-z]{2,24}'
 max_match_bytes: 537
-boundary: "WordAscii"
+boundary: "WordUnicode"
 normalizer: "AsciiLower"
 normalizer_version: 1
 validators:
@@ -67,3 +67,5 @@ tests:
     - text: "icon@2x.png"
     - text: "logo@3x.svg"
     - text: "foo@bar.notatld"
+    - text: "жalex@domain.org"
+      field: "email"
