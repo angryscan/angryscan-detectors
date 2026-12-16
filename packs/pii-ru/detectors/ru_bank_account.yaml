@@ -4,7 +4,7 @@ severity: "high"
 category: "pii"
 jurisdiction: "ru"
 tags: ["pii", "ru", "bank-account", "finance"]
-pattern: "(?:408(?:0[013-9]|[1-9]\\d)|42[36]\\d{2})[ \u00A0\u202F\\n]?(?:810|643|840|978|156|826|756|392|933|980|398|036|124)[ \u00A0\u202F\\n]?\\d[ \u00A0\u202F\\n]?\\d{4}[ \u00A0\u202F\\n]?\\d{7}"
+pattern: "(?:408(?:0[013-9]|[1-9]\\d)|423(?:0[89]|[1-9]\\d)|426\\d{2})[ \u00A0\u202F\\n]?(?:810|643|840|978|156|826|756|392|933|980|398|036|124)[ \u00A0\u202F\\n]?\\d[ \u00A0\u202F\\n]?\\d{4}[ \u00A0\u202F\\n]?\\d{7}"
 max_match_bytes: 32
 boundary: "WordUnicode"
 normalizer: "DigitsOnly"

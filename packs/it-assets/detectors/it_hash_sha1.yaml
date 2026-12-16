@@ -30,6 +30,7 @@ scoring:
   full_cell_llr: 2.5
   field_weights:
     sha1: 4.5
+    sha1sum: 4.5
     sha1_hash: 4.5
     hash: 3.5
     checksum: 3.5
@@ -47,6 +48,7 @@ scoring:
     order_id: -5.0
   field_token_weights:
     sha1: 4.5
+    sha1sum: 4.5
     hash: 3.5
     checksum: 3.5
     digest: 3.5
@@ -87,6 +89,7 @@ scoring:
     sku: -5.0
   context_weights:
     sha1: 4.0
+    sha1sum: 4.0
     sha-1: 4.0
     hash: 3.0
     checksum: 3.0

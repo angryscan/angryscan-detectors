@@ -19,7 +19,7 @@ scoring:
   report_threshold: 0.70
   high_recall_threshold: 0.50
   pattern_llr: 0.5
-  full_cell_llr: 0.5
+  full_cell_llr: 4.0
   field_weights:
     ru_sberbook: 6.0
     sberbook: 6.0
