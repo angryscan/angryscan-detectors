@@ -4,8 +4,8 @@ severity: "high"
 category: "pii"
 jurisdiction: "ru"
 tags: ["pii", "ru", "oms", "medical-insurance"]
-pattern: '\d{4}[ -]?\d{4}[ -]?\d{4}[ -]?\d{4}'
-max_match_bytes: 19
+pattern: "\\d{4}[ \u00A0\u202F\\n-]?\\d{4}[ \u00A0\u202F\\n-]?\\d{4}[ \u00A0\u202F\\n-]?\\d{4}"
+max_match_bytes: 25
 boundary: "WordUnicode"
 normalizer: "DigitsOnly"
 normalizer_version: 1

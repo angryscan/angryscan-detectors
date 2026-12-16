@@ -6,7 +6,11 @@ jurisdiction: "global"
 tags: ["hash", "sha256"]
 pattern: '[0-9A-Fa-f]{64}'
 max_match_bytes: 64
-boundary: "Alnum"
+boundary:
+  left:
+    CustomClass: "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_-/+"
+  right:
+    CustomClass: "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_-/+="
 normalizer: "AsciiLower"
 normalizer_version: 1
 validators:
@@ -111,6 +115,8 @@ tests:
     - text: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       field: "sha256"
     - text: "host=d90dddaf7a74cae4630d6d030392e47d52b68f056e2cb65dcdc4b792212fae99 token=sk_live_eaqRnZ7F6fzQ2EXJxa5BzQisPiDh"
+    - text: "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      context: "sha256"
   fp:
     - text: "0000000000000000000000000000000000000000000000000000000000000000"
     - text: "deadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeef"
@@ -118,3 +124,7 @@ tests:
       field: "api_key"
     - text: 'token = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"'
       context: "token"
+    - text: "sha256: tok_e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      context: "sha256"
+    - text: "sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855-tail"
+      context: "sha256"

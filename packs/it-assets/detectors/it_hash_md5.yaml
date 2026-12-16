@@ -6,7 +6,11 @@ jurisdiction: "global"
 tags: ["hash", "md5"]
 pattern: '[0-9A-Fa-f]{32}'
 max_match_bytes: 32
-boundary: "Alnum"
+boundary:
+  left:
+    CustomClass: "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_-/+"
+  right:
+    CustomClass: "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_-/+="
 normalizer: "AsciiLower"
 normalizer_version: 1
 validators:
@@ -107,6 +111,10 @@ tests:
     - text: "d41d8cd98f00b204e9800998ecf8427e"
       field: ""
       medium: "cell"
+    - text: "md5=d41d8cd98f00b204e9800998ecf8427e"
+      context: "md5"
+    - text: "md5:d41d8cd98f00b204e9800998ecf8427e"
+      context: "md5"
   fp:
     - text: "00000000000000000000000000000000"
     - text: "12345678901234567890123456789012"
@@ -114,3 +122,7 @@ tests:
       medium: "text"
     - text: "d41d8cd98f00b204e9800998ecf8427e"
       field: "trace_id"
+    - text: "md5: tok_d41d8cd98f00b204e9800998ecf8427e"
+      context: "md5"
+    - text: "md5: d41d8cd98f00b204e9800998ecf8427e-tail"
+      context: "md5"

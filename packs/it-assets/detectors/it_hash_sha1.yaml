@@ -6,7 +6,11 @@ jurisdiction: "global"
 tags: ["hash", "sha1"]
 pattern: '[0-9A-Fa-f]{40}'
 max_match_bytes: 40
-boundary: "Alnum"
+boundary:
+  left:
+    CustomClass: "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_-/+"
+  right:
+    CustomClass: "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_-/+="
 normalizer: "AsciiLower"
 normalizer_version: 1
 validators:
@@ -106,6 +110,10 @@ tests:
     - text: "da39a3ee5e6b4b0d3255bfef95601890afd80709"
       field: ""
       medium: "cell"
+    - text: "sha1=da39a3ee5e6b4b0d3255bfef95601890afd80709"
+      context: "sha1"
+    - text: "sha1:da39a3ee5e6b4b0d3255bfef95601890afd80709"
+      context: "sha1"
   fp:
     - text: "0000000000000000000000000000000000000000"
     - text: "1234567890123456789012345678901234567890"
@@ -113,3 +121,7 @@ tests:
       medium: "text"
     - text: "da39a3ee5e6b4b0d3255bfef95601890afd80709"
       field: "git_commit"
+    - text: "sha1: tok_da39a3ee5e6b4b0d3255bfef95601890afd80709"
+      context: "sha1"
+    - text: "sha1: da39a3ee5e6b4b0d3255bfef95601890afd80709-tail"
+      context: "sha1"

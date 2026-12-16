@@ -4,8 +4,8 @@ severity: "medium"
 category: "pii"
 jurisdiction: "ru"
 tags: ["pii", "ru", "birth-date", "date"]
-pattern: '(?:(?:[12]\d|3[01]|0?[1-9])[./-](?:1[0-2]|0?[1-9])[./-](?:19|20)\d{2}|(?:19|20)\d{2}[./-](?:1[0-2]|0?[1-9])[./-](?:[12]\d|3[01]|0?[1-9]))'
-max_match_bytes: 10
+pattern: "(?:(?:[12]\\d|3[01]|0?[1-9])[./-](?:1[0-2]|0?[1-9])[./-](?:19|20)\\d{2}|(?:19|20)\\d{2}[./-](?:1[0-2]|0?[1-9])[./-](?:[12]\\d|3[01]|0?[1-9])|(?:[12]\\d|3[01]|0?[1-9])[ \\t\\n\u00A0\u202F]{1,4}(?:[Яя]нвар[ья]|[Фф]еврал[ья]|[Мм]арта?|[Аа]прел[ья]|[Мм]а[йя]|[Ии]юн[ья]|[Ии]юл[ья]|[Аа]вгуста?|[Сс]ентябр[ья]|[Оо]ктябр[ья]|[Нн]оябр[ья]|[Дд]екабр[ья])[ \\t\\n\u00A0\u202F]{1,4}(?:19|20)\\d{2}(?:[ \\t\\n\u00A0\u202F]{1,4}(?:[Гг]ода|[Гг]\\.?))?)"
+max_match_bytes: 72
 boundary: "WordUnicode"
 normalizer: "Raw"
 normalizer_version: 1
@@ -24,6 +24,12 @@ validators:
             format: "ymd"
             min_year: 1900
             max_year: 2026
+        - CalendarDateRange:
+            selector:
+              mode: "full"
+            format: "dmy_text_ru"
+            min_year: 1900
+            max_year: 2026
 scoring:
   prior: -4.5
   report_threshold: 0.70
@@ -31,6 +37,7 @@ scoring:
   pattern_llr: 0.0
   full_cell_llr: 0.0
   field_weights:
+    ru_birth_date: 6.5
     birth_date: 6.5
     birthdate: 6.5
     dob: 6.5
@@ -85,6 +92,8 @@ scoring:
     date of birth: 6.5
     dob: 6.5
     birthday: 6.5
+    born on: 6.5
+    born: 4.5
     дата смерти: -6.0
     умер: -6.0
     скончался: -6.0
@@ -106,8 +115,13 @@ tests:
       field: "birth_date"
     - text: "Родился 04.07.1975 в Москве"
       context: "Родился"
+    - text: "Дата рождения: 21 августа 1959 г."
+      context: "Дата рождения"
+    - text: "born on 21\u00A0августа\u202F1959\u00A0года"
+      context: "born on"
   fp:
     - text: "30.02.1990"
+    - text: "30 февраля 1990"
     - text: "Договор от 15.05.2024 подписан"
       medium: "text"
     - text: "15.05.2024"

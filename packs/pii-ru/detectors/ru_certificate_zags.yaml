@@ -4,8 +4,8 @@ severity: "high"
 category: "pii"
 jurisdiction: "ru"
 tags: ["pii", "ru", "zags", "certificate"]
-pattern: '[IVXLCDM]{1,5}[ ]?[-–]?[ ]?[А-ЯЁ]{2}[ ,;:№Nn-]{0,4}\d{6}'
-max_match_bytes: 36
+pattern: "[IVXLCDM]{1,5}[ \u00A0\u202F\\n]?[-–]?[ \u00A0\u202F\\n]?[А-ЯЁ]{2}[ ,;:№Nn\u00A0\u202F\\n-]{0,4}\\d{6}"
+max_match_bytes: 48
 boundary: "WordUnicode"
 normalizer: "TrimWhitespace"
 normalizer_version: 1

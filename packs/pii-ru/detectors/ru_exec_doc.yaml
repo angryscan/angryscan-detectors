@@ -4,8 +4,8 @@ severity: "high"
 category: "pii"
 jurisdiction: "ru"
 tags: ["pii", "ru", "fssp", "enforcement"]
-pattern: '(?:\d{4,7}/\d{2}/\d{5}-(?:ИП|СВ|ФС|УД|АП|СД|МС|ПД|АС|ИД)|(?:ФС|ВС|АС)[ ]?№[ ]?\d{9})'
-max_match_bytes: 24
+pattern: "(?:\\d{4,7}/\\d{2}/\\d{5}-(?:ИП|СВ|ФС|УД|АП|СД|МС|ПД|АС|ИД)|(?:ФС|ВС|АС)[ \u00A0\u202F\\n]?№[ \u00A0\u202F\\n]?\\d{9})"
+max_match_bytes: 32
 boundary: "WordUnicode"
 normalizer: "TrimWhitespace"
 normalizer_version: 1

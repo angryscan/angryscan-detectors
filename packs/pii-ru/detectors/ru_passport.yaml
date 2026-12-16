@@ -4,8 +4,8 @@ severity: "critical"
 category: "pii"
 jurisdiction: "ru"
 tags: ["pii", "ru", "passport", "identity-document"]
-pattern: '\d{2}[ -]?\d{2}(?:[ №-]{0,3}|[ \t]{1,4}(?:[Нн]омер|[Nn]o\.?)[ \t]{1,4})\d{6}'
-max_match_bytes: 30
+pattern: "\\d{2}[ \u00A0\u202F\\n-]?\\d{2}(?:[ №\u00A0\u202F\\n-]{0,3}|[ \\t\u00A0\u202F\\n]{1,4}(?:[Нн]омер|[Nn]o\\.?)[ \\t\u00A0\u202F\\n]{1,4})\\d{6}"
+max_match_bytes: 48
 boundary: "WordUnicode"
 normalizer: "DigitsOnly"
 normalizer_version: 1

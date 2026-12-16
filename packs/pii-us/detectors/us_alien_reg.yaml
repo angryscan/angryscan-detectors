@@ -4,8 +4,8 @@ severity: "high"
 category: "pii"
 jurisdiction: "us"
 tags: ["pii", "us", "alien-registration", "uscis"]
-pattern: '[A][ -]?\d{7,9}'
-max_match_bytes: 11
+pattern: "[A][ \u00A0\u202F-]?\\d{7,9}"
+max_match_bytes: 13
 boundary: "Alnum"
 normalizer: "StripSeparators"
 normalizer_version: 1

@@ -4,8 +4,8 @@ severity: "medium"
 category: "pii"
 jurisdiction: "us"
 tags: ["pii", "us", "phone", "contact"]
-pattern: '(?:\+?1[-.\s]?)?\(?[2-9]\d{2}\)?[-.\s]?[2-9]\d{2}[-.\s]?\d{4}'
-max_match_bytes: 17
+pattern: "(?:\\+?1[-.\\s\u00A0\u202F]?)?\\(?[2-9]\\d{2}\\)?[-.\\s\u00A0\u202F]?[2-9]\\d{2}[-.\\s\u00A0\u202F]?\\d{4}"
+max_match_bytes: 24
 boundary: "WordUnicode"
 normalizer: "DigitsOnly"
 normalizer_version: 1

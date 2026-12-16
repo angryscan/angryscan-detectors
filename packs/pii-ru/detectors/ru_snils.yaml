@@ -4,8 +4,8 @@ severity: "high"
 category: "pii"
 jurisdiction: "ru"
 tags: ["pii", "ru", "snils", "insurance"]
-pattern: '\d{3}[ -]?\d{3}[ -]?\d{3}[ -]?\d{2}'
-max_match_bytes: 14
+pattern: "\\d{3}[ \u00A0\u202F\\n-]?\\d{3}[ \u00A0\u202F\\n-]?\\d{3}[ \u00A0\u202F\\n-]?\\d{2}"
+max_match_bytes: 20
 boundary: "WordUnicode"
 normalizer: "DigitsOnly"
 normalizer_version: 1

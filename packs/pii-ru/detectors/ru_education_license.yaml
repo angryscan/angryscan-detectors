@@ -4,8 +4,8 @@ severity: "low"
 category: "pii"
 jurisdiction: "ru"
 tags: ["pii", "ru", "education", "license"]
-pattern: '[ЛLлl][ ]?035[ ]?[-–—][ ]?\d{5}[ ]?[-–—][ ]?\d{2}[ ]?/[ ]?\d{8}'
-max_match_bytes: 38
+pattern: "[ЛLлl][ \u00A0\u202F\\n]?035[ \u00A0\u202F\\n]?[-–—][ \u00A0\u202F\\n]?\\d{5}[ \u00A0\u202F\\n]?[-–—][ \u00A0\u202F\\n]?\\d{2}[ \u00A0\u202F\\n]?/[ \u00A0\u202F\\n]?\\d{8}"
+max_match_bytes: 54
 boundary: "WordUnicode"
 normalizer: "TrimWhitespace"
 normalizer_version: 1

@@ -28,7 +28,7 @@
 {"id":"prose_ru_education_level","medium":"text","profile":"balanced","text":"Образование: высшее образование подтверждено архивом.","expected":[{"detector_key":"ru.education_level","value":"высшее образование"}]}
 {"id":"prose_ru_marital_status","medium":"text","profile":"balanced","text":"Семейное положение: холост указано в анкете.","expected":[{"detector_key":"ru.marital_status","value":"холост"}]}
 {"id":"prose_ru_identity_doc_type","medium":"text","profile":"balanced","text":"Вид документа: паспорт гражданина РФ предъявлен при входе.","expected":[{"detector_key":"ru.identity_doc_type","value":"паспорт гражданина РФ"}]}
-{"id":"prose_ru_security_affiliation","medium":"text","profile":"balanced","text":"Место службы: сотрудник ФСБ России на дежурстве.","expected":[{"detector_key":"ru.security_affiliation","value":"ФСБ"}]}
+{"id":"prose_ru_security_affiliation","medium":"text","profile":"balanced","text":"Место службы: сотрудник ФСБ России на дежурстве.","expected":[{"detector_key":"ru.security_affiliation","value":"ФСБ России"}]}
 {"id":"prose_us_driver_license","medium":"text","profile":"balanced","text":"State driver_license: D1234567 verified at desk.","expected":[{"detector_key":"us.driver_license","value":"D1234567"}]}
 {"id":"prose_us_medicare_mbi","medium":"text","profile":"balanced","text":"Medicare MBI: 1EG4-TE5-MK72 is active on file.","expected":[{"detector_key":"us.medicare_mbi","value":"1EG4-TE5-MK72"}]}
 {"id":"prose_us_ssn","medium":"text","profile":"balanced","text":"Applicant SSN: 412-58-7391 submitted for payroll.","expected":[{"detector_key":"us.ssn","value":"412-58-7391"}]}

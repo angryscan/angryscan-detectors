@@ -4,8 +4,8 @@ severity: "high"
 category: "pii"
 jurisdiction: "ru"
 tags: ["pii", "ru", "bank-account", "finance"]
-pattern: '(?:408(?:0[013-9]|[1-9]\d)|42[36]\d{2})(?:810|643|840|978|156|826|756|392|933|980|398|036|124)\d{12}'
-max_match_bytes: 20
+pattern: "(?:408(?:0[013-9]|[1-9]\\d)|42[36]\\d{2})[ \u00A0\u202F\\n]?(?:810|643|840|978|156|826|756|392|933|980|398|036|124)[ \u00A0\u202F\\n]?\\d[ \u00A0\u202F\\n]?\\d{4}[ \u00A0\u202F\\n]?\\d{7}"
+max_match_bytes: 32
 boundary: "WordUnicode"
 normalizer: "DigitsOnly"
 normalizer_version: 1
@@ -21,6 +21,7 @@ scoring:
   pattern_llr: 1.5
   full_cell_llr: 1.5
   field_weights:
+    ru_bank_account: 4.5
     bank_account: 4.5
     account: 3.5
     account_number: 4.0
@@ -82,6 +83,7 @@ scoring:
     р/с: 3.5
     бик: 2.5
     account: 3.0
+    personal account: 4.0
     сберкнижка: -5.0
     сберкнижки: -5.0
     сберегательной книжки: -5.0
@@ -108,6 +110,8 @@ tests:
     - text: "40817810099910004312"
       medium: "text"
       profile: "high_recall"
+    - text: "40817 810 0 1234 5678901"
+      field: "ru_bank_account"
   fp:
     - text: "40817999000012345678"
     - text: "40817810099910004312"

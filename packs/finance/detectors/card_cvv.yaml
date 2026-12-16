@@ -15,7 +15,7 @@ scoring:
   report_threshold: 0.75
   high_recall_threshold: 0.50
   pattern_llr: 0.0
-  full_cell_llr: 0.0
+  full_cell_llr: 2.5
   field_weights:
     cvv: 6.0
     cvc: 6.0
@@ -74,6 +74,21 @@ scoring:
     uid: -5.0
     qty: -5.0
     sku: -5.0
+    год: -5.0
+    года: -5.0
+    лет: -5.0
+    month: -5.0
+    месяц: -5.0
+    day: -5.0
+    день: -5.0
+    notes: -5.0
+    note: -5.0
+    body: -5.0
+    context: -5.0
+    description: -5.0
+    comment: -5.0
+    source: -5.0
+    text: -5.0
   context_weights:
     cvv: 6.0
     cvc: 6.0
@@ -100,7 +115,7 @@ scoring:
     zip: -4.0
     postal: -4.0
   peer_detector_weights:
-    card.pan: 6.0
+    card.pan: 3.5
   left_ctx: 36
   right_ctx: 10
 mask_default:
@@ -136,6 +151,8 @@ tests:
       peers:
         - name: ""
           value: "4276 3800 1234 5679"
+    - text: "CVV: 1998"
+      context: "CVV"
   fp:
     - text: "Order number 742 shipped with 1200 items"
       medium: "text"
@@ -153,3 +170,15 @@ tests:
       medium: "text"
     - text: "а742б"
       field: "cvv"
+    - text: "On 1 December 2001 the applicant was stopped by a traffic patrol."
+      field: "notes"
+      medium: "cell"
+      peers:
+        - name: "card_pan"
+          value: "4276 3800 1234 5679"
+    - text: "2001"
+      field: "год"
+      medium: "cell"
+      peers:
+        - name: "card_pan"
+          value: "4276 3800 1234 5679"

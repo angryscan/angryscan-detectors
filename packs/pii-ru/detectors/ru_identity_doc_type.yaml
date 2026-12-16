@@ -4,8 +4,8 @@ severity: "low"
 category: "pii"
 jurisdiction: "ru"
 tags: ["pii", "ru", "identity-document", "document-type"]
-pattern: '[А-ЯЁа-яё-]{3,30}(?:[ \t]{1,4}[А-ЯЁа-яё-]{1,30}){0,4}'
-max_match_bytes: 316
+pattern: "[А-ЯЁа-яё-]{3,30}(?:[ \\t\\r\\n\u00A0\u202F]{1,4}[А-ЯЁа-яё-]{1,30}){0,4}"
+max_match_bytes: 348
 boundary: "WordUnicode"
 normalizer: "TrimWhitespace"
 normalizer_version: 1
@@ -23,6 +23,7 @@ scoring:
   pattern_llr: 1.1
   full_cell_llr: 1.5
   field_weights:
+    ru_identity_doc_type: 4.5
     identity_doc_type: 4.5
     doc_type: 3.5
     вид_документа: 4.5
@@ -36,6 +37,7 @@ scoring:
   context_weights:
     удостоверяющий личность: 3.0
     вид документа: 2.5
+    identity document: 2.5
     тип документа: 2.5
     сведения о документе: 2.5
     "документ:": 2.0

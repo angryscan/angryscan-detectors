@@ -4,8 +4,8 @@ severity: "medium"
 category: "pii"
 jurisdiction: "us"
 tags: ["pii", "us", "apo", "fpo", "dpo", "military-mail"]
-pattern: '(?:APO|FPO|DPO)[ \t]{1,4}(?:AA|AE|AP)[ \t]{1,4}\d{5}(?:-\d{4})?'
-max_match_bytes: 23
+pattern: "(?:APO|FPO|DPO)[ \\t\u00A0\u202F\\n]{1,4}(?:AA|AE|AP)[ \\t\u00A0\u202F\\n]{1,4}\\d{5}(?:-\\d{4})?"
+max_match_bytes: 40
 boundary: "WordUnicode"
 normalizer: "TrimWhitespace"
 normalizer_version: 1

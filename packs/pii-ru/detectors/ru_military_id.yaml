@@ -4,8 +4,8 @@ severity: "high"
 category: "pii"
 jurisdiction: "ru"
 tags: ["pii", "ru", "military-id"]
-pattern: '[А-ЯЁ]{2}[ №-]{0,3}\d{7}'
-max_match_bytes: 20
+pattern: "[А-ЯЁ]{2}[ №\u00A0\u202F\\n-]{0,4}\\d{7}"
+max_match_bytes: 24
 boundary: "WordUnicode"
 normalizer: "TrimWhitespace"
 normalizer_version: 1
@@ -23,6 +23,7 @@ scoring:
   pattern_llr: 0.5
   full_cell_llr: 0.5
   field_weights:
+    ru_military_id: 6.0
     military_id: 6.0
     военный_билет: 6.0
     улв: 5.5
@@ -40,7 +41,6 @@ scoring:
     created: -4.0
     order: -4.0
     sku: -5.0
-    id: -3.0
     цена: -5.0
     стоимость: -5.0
     сумма: -5.0
@@ -72,6 +72,7 @@ scoring:
     улв: 5.5
     военкомат: 4.0
     military_id: 5.8
+    military id: 5.8
     загс: -4.0
     api_key: -4.0
     token: -4.0
@@ -88,6 +89,10 @@ tests:
       context: "Военный билет"
     - text: "ВГ 7654321"
       field: "military_id"
+    - text: "НП\n№\u00A08942040"
+      field: "ru_military_id"
+    - text: "military ID АБ 3794841"
+      context: "military ID"
   fp:
     - text: "АБ 0000000"
     - text: "АБ 1234567"
