@@ -4,8 +4,8 @@ severity: "high"
 category: "pii"
 jurisdiction: "ru"
 tags: ["pii", "ru", "sberbook", "bank-account"]
-pattern: '423\d{2}[ -]?(?:810|643|840|978|156|826|756|392)[ -]?\d[ -]?\d{4}[ -]?\d{7}'
-max_match_bytes: 24
+pattern: "4230[0-7][ \u00A0\u202F\\n-]?(?:810|643|840|978|156|826|756|392)[ \u00A0\u202F\\n-]?\\d[ \u00A0\u202F\\n-]?\\d{4}[ \u00A0\u202F\\n-]?\\d{7}"
+max_match_bytes: 32
 boundary: "WordUnicode"
 normalizer: "DigitsOnly"
 normalizer_version: 1
@@ -19,8 +19,9 @@ scoring:
   report_threshold: 0.70
   high_recall_threshold: 0.50
   pattern_llr: 0.5
-  full_cell_llr: 0.5
+  full_cell_llr: 4.0
   field_weights:
+    ru_sberbook: 6.0
     sberbook: 6.0
     сберкнижка: 6.0
     номер_сберкнижки: 6.0
@@ -29,6 +30,7 @@ scoring:
   field_token_weights:
     sberbook: 6.0
     сберкнижка: 6.0
+    сберкнижки: 6.0
     сберегательная: 5.0
     книжка: 4.5
     price: -6.0
@@ -68,6 +70,11 @@ scoring:
     сберегательной книжки: 6.0
     сберегательная книжка: 6.0
     sberbook: 5.5
+    savings book: 5.5
+    лицевой счет: 4.0
+    лицевой счёт: 4.0
+    банковский счет: 4.0
+    банковский счёт: 4.0
     api_key: -4.0
     token: -4.0
     secret: -4.0
@@ -84,6 +91,17 @@ tests:
       context: "сберкнижки"
     - text: "42301810000001234567"
       field: "sberbook"
+    - text: "savings book 42301\u00A0810\n5\u00A00000\u00A09218882"
+      context: "savings book"
+    - text: "42301810000001234567"
+      field: "bank_account"
+    - text: "42301810000001234567"
+      field: "счет_сберкнижки"
+    - text: "Лицевой счёт: 42301810000001234567"
+      context: "Лицевой счёт"
+    - text: "42301810000001234567"
+      field: ""
+      medium: "cell"
   fp:
     - text: "42301999000001234567"
     - text: "42301810000001234567"
@@ -92,3 +110,6 @@ tests:
       field: "order_timestamp"
     - text: "42301810000001234567ж"
       field: "sberbook"
+    - text: "42308810000001234567"
+      field: ""
+      medium: "cell"

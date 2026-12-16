@@ -21,6 +21,7 @@ scoring:
   pattern_llr: 0.0
   full_cell_llr: 0.0
   field_weights:
+    us_dod_id: 6.0
     dod_id: 6.0
     edipi: 6.0
     deers_id: 6.0
@@ -42,7 +43,6 @@ scoring:
     phone: -6.0
     inn: -6.0
     npi: -6.0
-    id: -3.0
     цена: -5.0
     стоимость: -5.0
     сумма: -5.0
@@ -96,6 +96,8 @@ tests:
       field: "edipi"
     - text: "EDIPI 1482930571"
       context: "EDIPI"
+    - text: "1482930571"
+      field: "us_dod_id"
   fp:
     - text: "0000000000"
     - text: "1482930571"

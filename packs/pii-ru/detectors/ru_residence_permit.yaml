@@ -4,8 +4,8 @@ severity: "high"
 category: "pii"
 jurisdiction: "ru"
 tags: ["pii", "ru", "residence-permit", "vnzh"]
-pattern: '8\d[ №-]{0,3}\d{7}'
-max_match_bytes: 18
+pattern: "8\\d[ №\u00A0\u202F\\n-]{0,3}\\d{7}"
+max_match_bytes: 20
 boundary: "WordUnicode"
 normalizer: "DigitsOnly"
 normalizer_version: 1

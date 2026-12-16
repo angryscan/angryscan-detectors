@@ -4,8 +4,8 @@ severity: "medium"
 category: "pii"
 jurisdiction: "global"
 tags: ["pii", "geo", "location"]
-pattern: '-?(?:90(?:\.0{1,8})?|[1-8]?\d\.\d{3,8}),[ \t]{0,3}-?(?:180(?:\.0{1,8})?|1[0-7]\d\.\d{3,8}|[1-9]?\d\.\d{3,8})'
-max_match_bytes: 29
+pattern: "(?:-?(?:90(?:\\.0{1,8})?|[1-8]?\\d\\.\\d{3,8}),[ \\t\u00A0\u202F\\n]{0,3}-?(?:180(?:\\.0{1,8})?|1[0-7]\\d\\.\\d{3,8}|[1-9]?\\d\\.\\d{3,8})|(?:90(?:\\.0{1,8})?|[1-8]?\\d\\.\\d{3,8})°[ \\t\u00A0\u202F\\n]{0,2}[NSns],[ \\t\u00A0\u202F\\n]{0,3}(?:180(?:\\.0{1,8})?|1[0-7]\\d\\.\\d{3,8}|[1-9]?\\d\\.\\d{3,8})°[ \\t\u00A0\u202F\\n]{0,2}[EWew])"
+max_match_bytes: 56
 boundary: "Alnum"
 normalizer: "TrimWhitespace"
 normalizer_version: 1
@@ -21,6 +21,7 @@ scoring:
   pattern_llr: 1.5
   full_cell_llr: 2.0
   field_weights:
+    pii_geo_coords: 4.5
     coords: 4.5
     coordinates: 4.5
     geo: 4.5
@@ -77,6 +78,10 @@ tests:
     - text: "55.755800, 37.617300"
       field: ""
       medium: "cell"
+    - text: "GPS coordinates: 55.7558° N, 37.6173° E"
+      context: "GPS"
+    - text: "-26.513543,\u202F-4.230408"
+      field: "pii_geo_coords"
   fp:
     - text: "price: 12.50, 19.99"
     - text: "0.000, 0.000"

@@ -4,8 +4,8 @@ severity: "high"
 category: "pii"
 jurisdiction: "us"
 tags: ["pii", "us", "medicare", "mbi", "healthcare"]
-pattern: '[1-9][AC-HJKMNPQRT-Y][0-9AC-HJKMNPQRT-Y]\d-?[AC-HJKMNPQRT-Y][0-9AC-HJKMNPQRT-Y]\d-?[AC-HJKMNPQRT-Y]{2}\d{2}'
-max_match_bytes: 13
+pattern: "[1-9][AC-HJKMNPQRT-Y][0-9AC-HJKMNPQRT-Y]\\d(?:[ \u00A0\u202F]?[- \u00A0\u202F][ \u00A0\u202F\\n]?)?[AC-HJKMNPQRT-Y][0-9AC-HJKMNPQRT-Y]\\d(?:[ \u00A0\u202F]?[- \u00A0\u202F][ \u00A0\u202F\\n]?)?[AC-HJKMNPQRT-Y]{2}\\d{2}"
+max_match_bytes: 29
 boundary: "Alnum"
 normalizer: "StripSeparators"
 normalizer_version: 1
@@ -97,6 +97,8 @@ tests:
     - text: "1EG4-TE5-MK72"
       medium: "text"
       profile: "high_recall"
+    - text: "Medicare MBI: 3W88-\nTU9-JA74"
+      context: "Medicare"
   fp:
     - text: "1SG4-TE5-MK72"
     - text: "0EG4-TE5-MK72"

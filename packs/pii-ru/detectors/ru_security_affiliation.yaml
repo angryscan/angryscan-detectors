@@ -4,8 +4,8 @@ severity: "medium"
 category: "pii"
 jurisdiction: "ru"
 tags: ["pii", "ru", "security-affiliation", "law-enforcement"]
-pattern: '[А-ЯЁа-яё-]{2,30}(?:[ \t]{1,4}[А-ЯЁа-яё-]{2,30}){0,3}'
-max_match_bytes: 252
+pattern: "[А-ЯЁа-яё-]{2,30}(?:[ \\t\\r\\n\u00A0\u202F]{1,4}[А-ЯЁа-яё-]{2,30}){0,4}"
+max_match_bytes: 384
 boundary: "WordUnicode"
 normalizer: "TrimWhitespace"
 normalizer_version: 1
@@ -23,6 +23,7 @@ scoring:
   pattern_llr: 1.1
   full_cell_llr: 1.5
   field_weights:
+    ru_security_affiliation: 4.5
     security_affiliation: 4.5
     affiliation: 3.5
     ведомство: 4.0
@@ -33,6 +34,7 @@ scoring:
     ведомство: 3.5
     служба: 2.5
   context_weights:
+    agency: 2.5
     место службы: 3.0
     ведомство: 2.5
     сотрудник: 2.5
@@ -60,6 +62,8 @@ tests:
   tp:
     - text: "Сотрудник ФСБ России"
     - text: "Место службы: ФСБ России"
+    - text: "Ведомство: Федеральная служба безопасности России"
+    - text: "agency: Федеральная служба безопасности Российской Федерации"
     - text: "федеральная служба безопасности"
       profile: "high_recall"
     - text: "Министерство внутренних дел"

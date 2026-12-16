@@ -4,8 +4,8 @@ severity: "high"
 category: "pii"
 jurisdiction: "ru"
 tags: ["pii", "ru", "driver-license"]
-pattern: '\d{2}[ ]?(?:\d{2}|[АВЕКМНОРСТУХавекмнорстухABEKMHOPCTYXabekmhopctyx]{2})[ ]?\d{6}'
-max_match_bytes: 14
+pattern: "\\d{2}[ \u00A0\u202F\\n]?(?:\\d{2}|[АВЕКМНОРСТУХавекмнорстухABEKMHOPCTYXabekmhopctyx]{2})[ №\u00A0\u202F\\n-]{0,4}\\d{6}"
+max_match_bytes: 28
 boundary: "WordUnicode"
 normalizer: "StripSeparators"
 normalizer_version: 1
@@ -20,6 +20,7 @@ scoring:
   pattern_llr: 0.5
   full_cell_llr: 0.5
   field_weights:
+    ru_driver_license: 5.5
     driver_license: 5.5
     vu: 5.5
     ву: 5.5
@@ -73,6 +74,7 @@ scoring:
     водительское удостоверение: 5.5
     driver_license: 5.5
     driver license: 5.5
+    водительского удостоверения: 5.5
     гибдд: 3.5
     паспорт: -4.0
     api_key: -4.0
@@ -93,6 +95,10 @@ tests:
       field: "driver_license"
     - text: "ВУ 9901 123456"
       context: "ВУ"
+    - text: "77 45 № 726186"
+      field: "ru_driver_license"
+    - text: "Водительское удостоверение 54\u00A0КК\n272536"
+      context: "Водительское"
   fp:
     - text: "00 00 000000"
     - text: "77 12 345678"

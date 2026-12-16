@@ -4,8 +4,8 @@ severity: "high"
 category: "pii"
 jurisdiction: "ru"
 tags: ["pii", "ru", "bank-account", "legal-entity", "finance"]
-pattern: '(?:40[1-7]\d{2}|30[12]\d{2}|40802)(?:810|643|840|978|156|826|756|392|933|980|398|036|124)\d{12}'
-max_match_bytes: 20
+pattern: "(?:40[1-7]\\d{2}|30[12]\\d{2}|40802)[ \u00A0\u202F\\n]?(?:810|643|840|978|156|826|756|392|933|980|398|036|124)[ \u00A0\u202F\\n]?\\d[ \u00A0\u202F\\n]?\\d{4}[ \u00A0\u202F\\n]?\\d{7}"
+max_match_bytes: 32
 boundary: "WordUnicode"
 normalizer: "DigitsOnly"
 normalizer_version: 1
@@ -21,6 +21,7 @@ scoring:
   pattern_llr: 1.5
   full_cell_llr: 1.5
   field_weights:
+    ru_bank_account_le: 4.5
     bank_account_le: 4.5
     settlement_account: 4.5
     rasschet_schet: 4.5
@@ -80,6 +81,7 @@ scoring:
     инн: 2.0
     огрн: 2.0
     account: 3.0
+    corporate account: 4.0
     api_key: -4.0
     token: -4.0
     secret: -4.0
@@ -104,6 +106,11 @@ tests:
       profile: "high_recall"
     - text: "Номер счета 40802810335300540583"
       context: "Номер счета"
+    - text: "40702 643 8 2392 5220974"
+      field: "ru_bank_account_le"
+    - text: "40702\u00A0643\n8\u202F2392\u00A05220974"
+      field: ""
+      medium: "cell"
   fp:
     - text: "40702999000000123456"
     - text: "40702810900000123456"

@@ -4,8 +4,8 @@ severity: "low"
 category: "pii"
 jurisdiction: "ru"
 tags: ["pii", "ru", "military-rank"]
-pattern: '[А-ЯЁа-яё0-9-]{3,25}(?:[ \t]{1,4}[А-ЯЁа-яё0-9-]{1,25}){0,3}'
-max_match_bytes: 212
+pattern: "(?:[А-ЯЁа-яё0-9-]{3,25}|[А-ЯЁа-яё]{2,4}\\.)(?:[ \\t\\r\\n\u00A0\u202F]{1,4}[А-ЯЁа-яё0-9-]{1,25}){0,3}"
+max_match_bytes: 240
 boundary: "WordUnicode"
 normalizer: "TrimWhitespace"
 normalizer_version: 1
@@ -23,6 +23,7 @@ scoring:
   pattern_llr: 1.1
   full_cell_llr: 1.5
   field_weights:
+    ru_military_rank: 4.5
     military_rank: 4.5
     rank: 3.5
     воинское_звание: 4.5
@@ -35,6 +36,7 @@ scoring:
     чин: 3.5
   context_weights:
     воинское звание: 3.0
+    military rank: 3.0
     звание: 2.5
     чин: 2.0
     военнослужащий: 2.0
@@ -67,6 +69,12 @@ tests:
       profile: "high_recall"
     - text: "капитан 1-го ранга"
       field: "military_rank"
+    - text: "Воинское звание: ст. лейтенант"
+      context: "Воинское звание"
+    - text: "подполковник полиции"
+      field: "ru_military_rank"
+    - text: "Military rank: подполковник"
+      context: "military rank"
   fp:
     - text: "генерал-майор"
     - text: "инженер-программист первой категории"

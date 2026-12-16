@@ -4,8 +4,8 @@ severity: "high"
 category: "pii"
 jurisdiction: "ru"
 tags: ["pii", "ru", "inn", "tax", "individual"]
-pattern: '(?:\d{12}|\d{2} \d{2} \d{6} \d{2}|\d{4} \d{6} \d{2}|\d{4} \d{8})'
-max_match_bytes: 15
+pattern: "(?:\\d{12}|\\d{2}[ \u00A0\u202F\\n]\\d{2}[ \u00A0\u202F\\n]\\d{6}[ \u00A0\u202F\\n]\\d{2}|\\d{4}[ \u00A0\u202F\\n]\\d{6}[ \u00A0\u202F\\n]\\d{2}|\\d{4}[ \u00A0\u202F\\n]\\d{8})"
+max_match_bytes: 21
 boundary: "WordUnicode"
 normalizer: "DigitsOnly"
 normalizer_version: 1
