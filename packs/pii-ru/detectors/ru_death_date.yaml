@@ -93,8 +93,11 @@ scoring:
     погибла: 4.5
     дата рождения: -6.0
     родился: -6.0
+    родилась: -6.0
     birth_date: -6.0
     dob: -6.0
+    born on: -6.0
+    born: -6.0
   left_ctx: 48
   right_ctx: 24
 mask_default:
@@ -121,5 +124,9 @@ tests:
       medium: "text"
     - text: "Дата рождения: 12.03.1980"
       context: "Дата рождения"
+    - text: "Born on 21 августа 1959 г."
+      context: "Born on"
+    - text: "Родилась 21 августа 1959 г."
+      context: "Родилась"
     - text: "2020-09-14ж"
       field: "death_date"

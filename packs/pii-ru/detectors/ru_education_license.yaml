@@ -16,7 +16,7 @@ validators:
       max_zero_ratio_bp: 6500
 recognizer:
   kind: "prefix_anchored"
-  prefixes: ["Л035", "Л 035", "L035", "L 035"]
+  prefixes: ["Л035", "Л 035", "Л\u00A0035", "Л\u202F035", "Л\n035", "L035", "L 035", "L\u00A0035", "L\u202F035", "L\n035"]
   case_insensitive: true
 scoring:
   prior: -0.5
@@ -74,6 +74,7 @@ tests:
     - text: "Лицензия Рособрнадзора Л035-01298-77/00180123"
     - text: "Л 035-12345-77 / 12345678"
       field: "education_license"
+    - text: "Л\u00A0035-01298-77/00180123"
   fp:
     - text: "Л035-00000-00/00000000"
     - text: "Л036-01298-77/00180123"
