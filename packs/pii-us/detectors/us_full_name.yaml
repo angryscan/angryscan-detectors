@@ -116,6 +116,21 @@ mask_default:
   keep_first: 2
   keep_last: 0
   mask_char: "*"
+external:
+  allow_standalone: true
+  standalone_prior: -2.0
+  standalone_llr_weight: 1.0
+  standalone_threshold_override: 0.70
+  standalone_high_recall_threshold_override: 0.45
+  standalone_validators:
+    - "NotDegenerate"
+    - SequenceQuality:
+        min_letters: 3
+    - TokenStats:
+        min_tokens: 1
+        max_tokens: 6
+        min_unique_tokens: 1
+  standalone_validator_strength: "StructuralOrDictionary"
 tests:
   tp:
     - text: "Customer: John Smith"
