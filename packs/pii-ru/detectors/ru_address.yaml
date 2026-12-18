@@ -81,6 +81,8 @@ mask_default:
   keep_first: 6
   keep_last: 0
   mask_char: "*"
+external:
+  allow_standalone: false
 tests:
   tp:
     - text: "г. Москва, ул. Тверская, д. 12, кв. 45"
