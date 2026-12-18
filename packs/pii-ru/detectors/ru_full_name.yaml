@@ -94,10 +94,10 @@ mask_default:
   mask_char: "*"
 external:
   allow_standalone: true
-  standalone_prior: -2.0
+  standalone_prior: -1.735
   standalone_llr_weight: 1.0
-  standalone_threshold_override: 0.70
-  standalone_high_recall_threshold_override: 0.45
+  standalone_threshold_override: 0.50
+  standalone_high_recall_threshold_override: 0.30
   standalone_validators:
     - "NotDegenerate"
     - SequenceQuality:

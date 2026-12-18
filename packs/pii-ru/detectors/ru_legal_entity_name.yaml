@@ -60,9 +60,9 @@ mask_default:
   mask_char: "*"
 external:
   allow_standalone: true
-  standalone_prior: -2.2
-  standalone_llr_weight: 1.0
-  standalone_threshold_override: 0.75
+  standalone_prior: -2.168
+  standalone_llr_weight: 1.25
+  standalone_threshold_override: 0.55
   standalone_high_recall_threshold_override: 0.50
   standalone_validators:
     - "NotDegenerate"
